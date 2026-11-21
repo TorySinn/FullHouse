@@ -1,0 +1,61 @@
+# Unity-проект лежит в папке FullHouse/ — правила работают на любой глубине.
+
+# Кэш и временные файлы Unity (пересоздаются автоматически)
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+
+# Файлы IDE и решения (Unity генерирует их сама)
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Сборки и пакеты
+*.apk
+*.aab
+*.unitypackage
+*.app
+sysinfo.txt
+crashlytics-build.properties
+
+# Исполняемые файлы и установщики не храним в репозитории
+*.exe
+*.exe.meta
+*.msi
+*.msi.meta
+
+# Unity Version Control (Plastic) — отдельная система, в Git не нужна
+.plastic/
+**/.plastic/
+**/ignore.conf
+
+# Локальные настройки Claude Code (личные разрешения)
+.claude/settings.local.json
+
+# Мусор ОС
+.DS_Store
+Thumbs.db
+desktop.ini

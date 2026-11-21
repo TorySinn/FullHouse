@@ -1,0 +1,152 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using TMPro;
+
+// Ходьба на WASD в сторону взгляда камеры.
+// В начале игрок прикован цепью: ходить нельзя, пока не найден ключ.
+[RequireComponent(typeof(CharacterController))]
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("Камера (направление ходьбы)")]
+    public Transform cameraTransform;
+
+    [Header("Движение")]
+    public float walkSpeed = 3f;
+    public float gravity = -20f;
+
+    [Header("Приседание (зажать Ctrl)")]
+    public float standHeight = 2.7f;      // высота коллайдера стоя
+    public float crouchHeight = 1.55f;    // высота коллайдера в приседе
+    public float standEyeHeight = 2.5f;   // высота камеры стоя
+    public float crouchEyeHeight = 1.4f;  // высота камеры в приседе
+    public float crouchSpeedMultiplier = 0.5f;
+    public float crouchTransitionTime = 0.25f;
+
+    // Для модели тела: насколько присели (0 — стоим, 1 — сидим) и скорость по горизонтали.
+    public float CrouchAmount { get; private set; }
+    public float HorizontalSpeed { get; private set; }
+
+    [Header("Цепь")]
+    public bool isChained = true;
+    public GameObject chainVisual; // модель цепи, исчезает при освобождении
+
+    [Header("Подсказки на экране")]
+    public TextMeshProUGUI hintText;
+    public string chainedHintKey = "hint.chained"; // ключи локализации (Loc)
+    public string freedHintKey = "hint.freed";
+
+    private CharacterController controller;
+    private float verticalVelocity;
+    private float hintHideTime;
+
+    void Awake()
+    {
+        controller = GetComponent<CharacterController>();
+        if (hintText != null) hintText.gameObject.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (hintText != null && hintText.gameObject.activeSelf && Time.time > hintHideTime)
+        {
+            hintText.gameObject.SetActive(false);
+        }
+
+        UpdateCrouch();
+
+        Vector2 input = ReadMoveInput();
+
+        if (isChained)
+        {
+            HorizontalSpeed = 0f;
+            if (input.sqrMagnitude > 0f && !InteractionInput.IsUIOpen && Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
+            {
+                ShowHint(Loc.T(chainedHintKey), 2.5f);
+            }
+            return;
+        }
+
+        // Пока открыта панель (например, вводим код двери), не ходим.
+        if (InteractionInput.IsUIOpen) input = Vector2.zero;
+
+        Transform view = cameraTransform != null ? cameraTransform : transform;
+        Vector3 forward = Vector3.ProjectOnPlane(view.forward, Vector3.up).normalized;
+        Vector3 right = Vector3.ProjectOnPlane(view.right, Vector3.up).normalized;
+        Vector3 move = (forward * input.y + right * input.x);
+        if (move.sqrMagnitude > 1f) move.Normalize();
+
+        if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
+        verticalVelocity += gravity * Time.deltaTime;
+
+        float speed = walkSpeed * Mathf.Lerp(1f, crouchSpeedMultiplier, CrouchAmount);
+        Vector3 velocity = move * speed + Vector3.up * verticalVelocity;
+        Vector3 before = transform.position;
+        controller.Move(velocity * Time.deltaTime);
+        Vector3 moved = transform.position - before;
+        moved.y = 0f;
+        HorizontalSpeed = Time.deltaTime > 0f ? moved.magnitude / Time.deltaTime : 0f;
+    }
+
+    private void UpdateCrouch()
+    {
+        var kb = Keyboard.current;
+        bool wantCrouch = kb != null && !InteractionInput.IsUIOpen && (kb.leftCtrlKey.isPressed || kb.rightCtrlKey.isPressed);
+
+        // Под низким препятствием встать нельзя — остаёмся в приседе.
+        if (!wantCrouch && CrouchAmount > 0f && !CanStandUp()) wantCrouch = true;
+
+        CrouchAmount = Mathf.MoveTowards(CrouchAmount, wantCrouch ? 1f : 0f, Time.deltaTime / crouchTransitionTime);
+        float t = Mathf.SmoothStep(0f, 1f, CrouchAmount);
+
+        float h = Mathf.Lerp(standHeight, crouchHeight, t);
+        controller.height = h;
+        controller.center = new Vector3(0f, h * 0.5f, 0f);
+
+        if (cameraTransform != null)
+        {
+            Vector3 lp = cameraTransform.localPosition;
+            lp.y = Mathf.Lerp(standEyeHeight, crouchEyeHeight, t);
+            cameraTransform.localPosition = lp;
+        }
+    }
+
+    private bool CanStandUp()
+    {
+        float r = controller.radius * 0.9f;
+        float extra = standHeight - controller.height;
+        if (extra <= 0.01f) return true;
+        Vector3 start = transform.position + Vector3.up * (controller.height - r);
+        return !Physics.SphereCast(start, r, Vector3.up, out _, extra, ~0, QueryTriggerInteraction.Ignore);
+    }
+
+    private Vector2 ReadMoveInput()
+    {
+        var kb = Keyboard.current;
+        if (kb == null) return Vector2.zero;
+
+        float x = 0f, y = 0f;
+        if (kb.wKey.isPressed) y += 1f;
+        if (kb.sKey.isPressed) y -= 1f;
+        if (kb.dKey.isPressed) x += 1f;
+        if (kb.aKey.isPressed) x -= 1f;
+        return new Vector2(x, y);
+    }
+
+    public void Unchain()
+    {
+        if (!isChained) return;
+
+        isChained = false;
+        if (chainVisual != null) chainVisual.SetActive(false);
+        ShowHint(Loc.T(freedHintKey), 4f);
+        Debug.Log("Цепь снята, игрок может ходить");
+    }
+
+    public void ShowHint(string message, float seconds)
+    {
+        if (hintText == null) return;
+        hintText.text = message;
+        hintText.gameObject.SetActive(true);
+        hintHideTime = Time.time + seconds;
+    }
+}
