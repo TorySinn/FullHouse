@@ -13,6 +13,10 @@
 | Материал (URP/Lit) | `Assets/Materials/Dealer/M_DealerMannequin.mat` |
 | Текстуры | `Assets/Textures/Dealer/` |
 | Настройки импорта и сборка | `Assets/Scripts/Editor/DealerMannequinSetup.cs` |
+| Исходник с высокой детализацией (Blender) | `art/DealerMannequin/Dealer_Mannequin_highpoly.blend` |
+| Исходник игровой версии с ригом (Blender) | `art/DealerMannequin/Dealer_Mannequin_game.blend` |
+
+Папка `art/` лежит в корне репозитория, вне Unity-проекта, поэтому Unity её не импортирует.
 
 Материал и префаб пересобираются через **Tools → FullHouse → Build Dealer Mannequin**.
 
