@@ -15,6 +15,10 @@ public class CabinetPuzzle : MonoBehaviour
 
     [Header("Интерфейс ввода (4 барабана с цифрами)")]
     public TextMeshProUGUI[] digitDisplays;
+    public Color digitColor = new Color(0.12f, 0.09f, 0.06f);
+    public Color wrongColor = new Color(0.85f, 0.15f, 0.12f);
+    public RectTransform shakeTarget;   // что трясти при неверном коде
+    public TMP_Text wrongText;          // «Не подходит»
 
     [Header("Записка (показывается после решения)")]
     public GameObject noteItemObject; 
@@ -102,18 +106,25 @@ public class CabinetPuzzle : MonoBehaviour
         }
     }
 
+    // Неверный код: окно остаётся открытым — цифры мигают красным, панель вздрагивает,
+    // на секунду появляется «Не подходит».
     private System.Collections.IEnumerator FlashWrong()
     {
-        if (digitDisplays == null) yield break;
-        var normal = new Color[digitDisplays.Length];
-        for (int i = 0; i < digitDisplays.Length; i++) if (digitDisplays[i] != null) normal[i] = digitDisplays[i].color;
-        for (int blink = 0; blink < 2; blink++)
+        if (wrongText != null) { wrongText.text = Loc.T("cab.wrong"); wrongText.gameObject.SetActive(true); }
+        Vector2 basePos = shakeTarget != null ? shakeTarget.anchoredPosition : Vector2.zero;
+        float t = 0f;
+        while (t < 0.45f)
         {
-            foreach (var d in digitDisplays) if (d != null) d.color = new Color(0.9f, 0.2f, 0.15f);
-            yield return new WaitForSecondsRealtime(0.15f);
-            for (int i = 0; i < digitDisplays.Length; i++) if (digitDisplays[i] != null) digitDisplays[i].color = normal[i];
-            yield return new WaitForSecondsRealtime(0.1f);
+            t += Time.unscaledDeltaTime;
+            bool red = Mathf.Repeat(t, 0.2f) < 0.12f;
+            foreach (var d in digitDisplays) if (d != null) d.color = red ? wrongColor : digitColor;
+            if (shakeTarget != null) shakeTarget.anchoredPosition = basePos + new Vector2(Mathf.Sin(t * 70f) * 10f * (1f - t / 0.45f), 0f);
+            yield return null;
         }
+        foreach (var d in digitDisplays) if (d != null) d.color = digitColor;
+        if (shakeTarget != null) shakeTarget.anchoredPosition = basePos;
+        yield return new WaitForSecondsRealtime(0.8f);
+        if (wrongText != null) wrongText.gameObject.SetActive(false);
     }
 
     private void Solve()

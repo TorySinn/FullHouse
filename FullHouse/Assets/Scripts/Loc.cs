@@ -37,6 +37,12 @@ public static class Loc
         { "hint.freed",         new[] { "The chain is off! You can walk now (WASD).", "Цепь снята! Теперь можно ходить (WASD)." } },
         { "hint.door_opened",   new[] { "The lock clicks — the door is open!", "Замок щёлкнул — дверь открыта!" } },
         { "hint.level_done",    new[] { "Location complete!", "Локация пройдена!" } },
+        // Замок шкафа
+        { "cab.title",          new[] { "Cabinet lock", "Замок шкафа" } },
+        { "cab.open",           new[] { "Open", "Открыть" } },
+        { "cab.wrong",          new[] { "Doesn't fit", "Не подходит" } },
+        { "cab.esc",            new[] { "Esc — close", "Esc — закрыть" } },
+
         // Инвентарь записок
         { "inv.title",          new[] { "Notes", "Записки" } },
         { "inv.counter",        new[] { "Notes: {0} / {1}   [Tab]", "Записки: {0} / {1}   [Tab]" } },
