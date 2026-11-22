@@ -143,7 +143,9 @@ public static class Loc
         { "hero.rl_card",       new[] { "The king of hearts. Two kings now.", "Червовый король. Уже два короля." } },
         { "hero.cashier_locked",new[] { "The cashier's closed. No winnings — no entry.", "Касса закрыта. Без выигрыша сюда не пускают." } },
         { "hero.cashier_open",  new[] { "The cashier's door opened. By itself.", "Дверь кассы открылась. Сама." } },
-        { "hero.door_slam",     new[] { "The door slammed behind me. No way back.", "Дверь захлопнулась. Обратно пути нет." } },
+        { "hero.casino_wake1",  new[] { "Light… Where am I? I was just in the corridor.", "Свет… Где я? Я же только что был в коридоре." } },
+        { "hero.casino_wake2",  new[] { "How did I get here?..", "Как я тут оказался?.." } },
+        { "hero.casino_door",   new[] { "Locked. I didn't come in through here… did I?", "Заперто. Я ведь не входил через эту дверь… или входил?" } },
         { "casino.cashier",     new[] { "CASHIER", "КАССА" } },
         { "note.journal",       new[] { "Croupier's log", "Журнал крупье" } },
         { "note.journal.text",  new[] {

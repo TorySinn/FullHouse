@@ -40,6 +40,9 @@ public class StageLights : MonoBehaviour
         Set(1f);
     }
 
+    // Для затемнения при переходе: 0 — всё погасло (лампочки тоже), 1 — полный свет.
+    public void SetLevel(float k) => Set(k);
+
     private void Set(float k)
     {
         for (int i = 0; i < lights.Length; i++) if (lights[i] != null) lights[i].intensity = intensities[i] * k;
