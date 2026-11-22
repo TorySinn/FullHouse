@@ -48,6 +48,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3934214145446291111, guid: 7933fcd4d5a972c4d8d4adb5be1402fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 29896cdae34a6854ca3498e5df00f3a8, type: 2}
+    - target: {fileID: -3934214145446291111, guid: 7933fcd4d5a972c4d8d4adb5be1402fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c4f5567b884bffe488a6eb586d5ad34b, type: 2}
     - target: {fileID: 919132149155446097, guid: 7933fcd4d5a972c4d8d4adb5be1402fc, type: 3}
       propertyPath: m_Name
       value: DealerMannequin
@@ -56,6 +64,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 47141d1a5fb0d784f886317600ca2ae4, type: 2}
+    - target: {fileID: 7034269596908003418, guid: 7933fcd4d5a972c4d8d4adb5be1402fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 29896cdae34a6854ca3498e5df00f3a8, type: 2}
+    - target: {fileID: 7034269596908003418, guid: 7933fcd4d5a972c4d8d4adb5be1402fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c4f5567b884bffe488a6eb586d5ad34b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

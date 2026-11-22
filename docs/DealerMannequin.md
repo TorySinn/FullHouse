@@ -1,8 +1,8 @@
 # Манекен-крупье
 
 Риггованная модель для второй комнаты: манекен на штативе, в рубашке с закатанными рукавами,
-чёрном жилете, красной бабочке и зелёном козырьке. 15,6 тыс. треугольников, 39 костей,
-один материал, текстуры 2048 px.
+чёрном жилете, красной бабочке и зелёном козырьке, с глазами-камерами. 16,1 тыс. треугольников,
+39 костей. Тело — один материал, текстуры 2048 px; глаза — два маленьких материала, текстура 512 px.
 
 ## Файлы
 
@@ -11,6 +11,7 @@
 | Префаб | `Assets/Prefabs/Dealer/DealerMannequin.prefab` |
 | Модель | `Assets/Models/Dealer/Dealer_Mannequin.fbx` |
 | Материал (URP/Lit) | `Assets/Materials/Dealer/M_DealerMannequin.mat` |
+| Материалы глаз (URP/Lit) | `Assets/Materials/Dealer/M_DealerEye_Lens.mat`, `M_DealerEye_LED.mat` |
 | Текстуры | `Assets/Textures/Dealer/` |
 | Настройки импорта и сборка | `Assets/Scripts/Editor/DealerMannequinSetup.cs` |
 | Исходник с высокой детализацией (Blender) | `art/DealerMannequin/Dealer_Mannequin_highpoly.blend` |
@@ -23,8 +24,32 @@
 ## Что ещё не сделано
 
 - Манекен **не поставлен** в `Room2_Casino`: заглушка `Croupier` не тронута.
-- По `GameDesign.md` в глазах манекена должны быть красные камеры. На этой модели глаз пока нет.
 - Анимаций пока нет, есть только T-поза.
+- Глаза есть только в игровой версии. В исходнике с высокой детализацией их нет.
+
+## Глаза-камеры
+
+`Eye.L` и `Eye.R` — отдельные объекты с `MeshRenderer`, дочерние к кости `Head`, поэтому поворачиваются
+вместе с головой. `Eye.L` находится на -X. Диаметр 2,56 см, глаза чуть утоплены в лицо, по 216 треугольников.
+
+Издалека это стеклянные кукольные глаза. Вблизи видно объектив и крошечный красный диод.
+
+| Слот материала | Материал | Что это |
+| --- | --- | --- |
+| 0 | `M_DealerEye_Lens` | оправа, радужка, объектив |
+| 1 | `M_DealerEye_LED` | диод |
+
+В префабе диод почти выключен. Keyword `_EMISSION` уже включён, поэтому яркость задаётся из кода
+через `_EmissionColor`. `MaterialPropertyBlock` меняет только один глаз и не создаёт копий материала:
+
+```csharp
+var block = new MaterialPropertyBlock();
+eyeRenderer.GetPropertyBlock(block, 1);
+block.SetColor("_EmissionColor", new Color(1f, 0.04f, 0.025f) * 5f); // включён
+eyeRenderer.SetPropertyBlock(block, 1);
+```
+
+Выключить: тот же код с `new Color(0.02f, 0.001f, 0.001f)`.
 
 ## Риг
 
@@ -39,7 +64,7 @@ Root
   Stand
     Spine                     поворот на зажиме штатива; несёт торс и раму
       Neck
-        Head                  несёт козырёк и усы
+        Head                  несёт козырёк, усы и глаза Eye.L / Eye.R
       UpperArm.L / .R
         Forearm.L / .R
           Hand.L / .R
