@@ -44,7 +44,7 @@ public class BlackjackPuzzle : MonoBehaviour
         if (chip != null) chip.gameObject.SetActive(false);
         if (hitButton != null) hitButton.onClick = () => Decide(true);
         if (standButton != null) standButton.onClick = () => Decide(false);
-        if (shoeTarget != null) shoeTarget.onClick = () => Hero.Think("hero.bj_shoe");
+        // подсказки про шуз нет — метку на колоде игрок находит сам
         Deal();
     }
 

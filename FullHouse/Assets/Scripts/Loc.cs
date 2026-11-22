@@ -147,7 +147,7 @@ public static class Loc
         { "hero.casino_wake2",  new[] { "How did I get here?..", "Как я тут оказался?.." } },
         { "hero.casino_door",   new[] { "Locked. I didn't come in through here… did I?", "Заперто. Я ведь не входил через эту дверь… или входил?" } },
         { "hint.seat_roulette", new[] { "Roulette: click a number to place your chip, then pull the croupier's lever.\n[Space] — stand up", "Рулетка: клик по номеру — поставить фишку, потом дёрни рычаг крупье.\n[Пробел] — встать" } },
-        { "hint.seat_blackjack",new[] { "Blackjack: HIT — take a card, STAND — stop. Take a close look at the shoe (RMB — zoom).\n[Space] — stand up", "Блэкджек: ЕЩЁ — взять карту, ХВАТИТ — остановиться. Присмотрись к шузу (ПКМ — приблизить).\n[Пробел] — встать" } },
+        { "hint.seat_blackjack",new[] { "Blackjack: HIT — take a card, STAND — stop.\n[Space] — stand up", "Блэкджек: ЕЩЁ — взять карту, ХВАТИТ — остановиться.\n[Пробел] — встать" } },
         { "hint.seat_bar",      new[] { "Bar: click the glasses and read the cocktail menu.\n[Space] — stand up", "Бар: кликай по бокалам и почитай меню коктейлей.\n[Пробел] — встать" } },
         { "hint.seat",          new[] { "[Space] — stand up", "[Пробел] — встать" } },
         { "casino.cashier",     new[] { "CASHIER", "КАССА" } },

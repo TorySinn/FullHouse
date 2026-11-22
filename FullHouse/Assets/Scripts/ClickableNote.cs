@@ -8,6 +8,7 @@ public class ClickableNote : MonoBehaviour
     public string noteId = "note";
     public string noteTitleKey = "note.cabinet"; // ключ локализации заголовка (Loc)
     public string noteContentKey = "";           // для сюжетных записок: текст целиком из Loc
+    public Texture image;                        // картинка находки в инвентаре (необязательно)
 
     // Текст строится в момент показа, чтобы менялся вместе с языком.
     private System.Func<string> content = () => "";
@@ -50,7 +51,7 @@ public class ClickableNote : MonoBehaviour
             // Если это игральная карта — в инвентаре она показывается картой.
             var card = GetComponent<PlayingCardView>();
             string cardId = card != null ? card.cardId : null;
-            NoteInventory.Instance.Add(noteId, noteTitleKey, content, cardId);
+            NoteInventory.Instance.Add(noteId, noteTitleKey, content, cardId, image);
         }
         gameObject.SetActive(false);
     }

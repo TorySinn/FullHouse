@@ -31,7 +31,8 @@ public class NoteInventory : MonoBehaviour
     public Color slotSelected = new Color(0.36f, 0.28f, 0.17f, 1f);
     public Color slotEmpty = new Color(0.10f, 0.09f, 0.08f, 1f);
 
-    private class Entry { public string id, titleKey, cardId; public System.Func<string> content; }
+    private class Entry { public string id, titleKey, cardId; public System.Func<string> content; public Texture image; }
+    public RawImage noteImage;           // картинка находки (например, фишки) над текстом
     private readonly List<Entry> entries = new List<Entry>();
     private int selected = -1;
 
@@ -71,18 +72,19 @@ public class NoteInventory : MonoBehaviour
     public int Count => entries.Count;
 
     // cardId — если находка является игральной картой (показывается картой, а не текстом).
-    public void Add(string id, string titleKey, System.Func<string> content, string cardId = null)
+    public void Add(string id, string titleKey, System.Func<string> content, string cardId = null, Texture image = null)
     {
         int index = entries.FindIndex(e => e.id == id);
         if (index < 0)
         {
-            entries.Add(new Entry { id = id, titleKey = titleKey, content = content, cardId = cardId });
+            entries.Add(new Entry { id = id, titleKey = titleKey, content = content, cardId = cardId, image = image });
             index = entries.Count - 1;
         }
         else
         {
             entries[index].content = content;
             entries[index].cardId = cardId;
+            entries[index].image = image;
         }
         Refresh();
         Open(index);
@@ -142,6 +144,15 @@ public class NoteInventory : MonoBehaviour
             if (!string.IsNullOrEmpty(selectedCard)) bigCard.SetCard(selectedCard);
         }
 
+        if (noteImage != null)
+        {
+            var tex = selected >= 0 && string.IsNullOrEmpty(selectedCard) ? entries[selected].image : null;
+            noteImage.texture = tex;
+            var holder = noteImage.transform.parent != null && noteImage.transform.parent.name == "NoteImage"
+                ? noteImage.transform.parent.gameObject : noteImage.gameObject;
+            holder.SetActive(tex != null);
+        }
+
         if (titleText != null && bodyText != null)
         {
             if (selected >= 0)
@@ -159,6 +170,8 @@ public class NoteInventory : MonoBehaviour
         for (int i = 0; i < slots.Length; i++)
         {
             bool has = i < entries.Count;
+            // строк ровно столько, сколько находок в комнате — лишние пустые «???» не путают игрока
+            slots[i].gameObject.SetActive(i < Mathf.Max(totalNotes, entries.Count));
             slots[i].interactable = has;
             if (i < slotLabels.Length && slotLabels[i] != null)
             {

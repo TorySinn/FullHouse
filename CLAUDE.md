@@ -130,7 +130,9 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
 - `PlayerMovement` — WASD, присед (Ctrl, нельзя встать под препятствием), подсказки на экране.
 - `NoteInventory` — инвентарь записок (Tab). `ClickableNote` хранит ключ заголовка и функцию текста,
   текст строится при показе (меняется вместе с языком). Текст записки листается колёсиком
-  (`Paper/BodyScroll`, `bodyScroll`). Карты в инвентаре (`UICardView`) — текстуры художника
+  (`Paper/BodyScroll`, `bodyScroll`). У находки может быть картинка над текстом
+  (`ClickableNote.image` → `NoteImage/Picture`; фишка — `Assets/Textures/Room2/ChipIcon.png`,
+  рендер модели художника). Строк в списке ровно `totalNotes` — лишние пустые скрыты. Карты в инвентаре (`UICardView`) — текстуры художника
   `Assets/Textures/PlayingCards/` (лицо, рубашка, портреты королей).
 - `Loc` + `LocalizedText` — локализация EN/RU. **Все строки для игрока — только через ключи в `Loc.cs`**,
   язык по умолчанию английский.
