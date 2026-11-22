@@ -53,6 +53,24 @@
 var item = Instantiate(garnishPrefab, glass.transform.Find("Anchor_Inside"), false);
 ```
 
+### Подключение к `BarPuzzle`
+
+Порядок префабов совпадает с enum: `glassPrefabs` по `GlassType`, `garnishPrefabs` по `Garnish` (индекс 0, `None`, пустой).
+
+**Важно:** сейчас `BarPuzzle.BuildGlasses` ставит каждое украшение в `(0, rimY, 0)`. Для префабов этого набора так нельзя:
+у большинства pivot внизу, и они повиснут над бокалом. Нужно ставить их в точки крепления:
+
+```csharp
+// вместо Instantiate(glassPrefab, go.transform, false);
+var glassInstance = Instantiate(glassPrefab, go.transform, false);
+
+// при установке украшения из префаба:
+var anchorName = d.garnish == Garnish.Lemon ? "Anchor_Rim" : "Anchor_Inside";
+Instantiate(gp, glassInstance.transform.Find(anchorName), false);
+```
+
+`glassInstance` нужно объявить до ветки `if (glassPrefab != null)`, а для заглушек оставить старый вариант.
+
 ## Украшения
 
 | Префаб | Pivot | Треугольники | Подходит |
