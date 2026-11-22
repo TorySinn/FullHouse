@@ -43,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         if (hintText != null) hintText.gameObject.SetActive(false);
+        PreventSeeThroughWalls();
     }
 
     void Update()
@@ -87,6 +88,20 @@ public class PlayerMovement : MonoBehaviour
         Vector3 moved = transform.position - before;
         moved.y = 0f;
         HorizontalSpeed = Time.deltaTime > 0f ? moved.magnitude / Time.deltaTime : 0f;
+    }
+
+    // Чтобы, упёршись в стену или предмет, нельзя было заглянуть сквозь него: камера должна
+    // рисовать ближе, чем герой может подойти к поверхности. Ближняя плоскость отсечения ≤ 5 см,
+    // а радиус героя — с запасом больше расстояния до углов этой плоскости.
+    // Работает в любой комнате автоматически (у каждой комнаты свой Player).
+    private void PreventSeeThroughWalls()
+    {
+        const float near = 0.05f;
+        var cam = cameraTransform != null ? cameraTransform.GetComponent<Camera>() : null;
+        if (cam != null && cam.nearClipPlane > near) cam.nearClipPlane = near;
+        float n = cam != null ? cam.nearClipPlane : near;
+        float minRadius = n * 2f + controller.skinWidth;   // угол ближней плоскости ≈ 1.3 × near
+        if (controller.radius < minRadius) controller.radius = minRadius;
     }
 
     private void UpdateCrouch()
