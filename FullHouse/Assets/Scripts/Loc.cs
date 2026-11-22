@@ -96,6 +96,12 @@ public static class Loc
         { "hero.door",          new[] { "It opened. Too easy. Do they actually want me to get out?", "Открылась. Слишком просто. Они что, хотят, чтобы я вышел?" } },
         { "hero.card",          new[] { "King of spades. Somebody left it here just for me.", "Король пик. Его оставили здесь специально для меня." } },
         { "hero.forgot_card",   new[] { "Wait. That card back there… I shouldn't leave it.", "Стоп. Та карта… Не стоит её оставлять." } },
+
+        // Комната 2 — казино «Золотой туз»
+        { "casino.sign",        new[] { "GOLDEN ACE", "ЗОЛОТОЙ ТУЗ" } },
+        { "casino.welcome",     new[] { "Welcome\nback!", "Добро пожаловать\nобратно!" } },
+        { "hero.casino_1",      new[] { "No… That's impossible. It's the same hall.", "Это невозможно… Это же тот самый зал." } },
+        { "hero.casino_2",      new[] { "Everything's exactly like that night. Too exactly.", "Всё точь-в-точь как в ту ночь. Слишком точно." } },
     };
 
     public static string T(string key)

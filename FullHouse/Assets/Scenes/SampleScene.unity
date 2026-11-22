@@ -60899,6 +60899,8 @@ MonoBehaviour:
   messageKey: hint.level_done
   requiredCard: KS
   missingCardLineKey: hero.forgot_card
+  nextScene: Room2_Casino
+  nextDelay: 1.5
 --- !u!65 &2142440373
 BoxCollider:
   m_ObjectHideFlags: 0
