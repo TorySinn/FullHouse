@@ -61,7 +61,13 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
 Зеркало полок матовее и темнее только в этой сцене (`SmoothnessOverride` на `Bar/Modules`) —
 иначе в нём ярким пятном отражалась люстра. Стулья у столов высокие (сиденье 0.72, глаза сидя 1.45),
 карты блэкджека на столе ×1.5 (`tableCardScale`), в шузе — настоящего размера.
-Остальное (стулья-модели, часы, фишки) — пока примитивы.
+Мебель (`Furniture_Chair` ×1.25 по высоте — высокие стулья, `Furniture_BarStool`, пиджак
+`Furniture_HeroJacket` на `HeroChair`) стоит дочерней к старым объектам стульев: у старых примитивов
+выключены только MeshRenderer, коллайдеры и `SeatSpot` остались. Часы — `WallClock/CasinoClock`,
+стрелки `HandsMount/HourHand|MinuteHand` (их крутит `CasinoCCTV`; у заглушки время было зеркальным).
+Фишки — `CasinoChips`: стопки у крупье (`Roulette/ChipStacks`), в лотке блэкджека (`TrayChips`),
+награда `PrizeDrawer/RewardChip` (Chip_5, красная), ставка на рулетке — `betChipPrefab`.
+Все заказанные модели комнаты 2 стоят.
 Сукно модели стола на 0.90 (у заглушек было 0.93). Материалы — `Assets/Materials/Room2/`, текстуры
 (ковёр, бархат, колесо и разметка рулетки) — `Assets/Textures/Room2/`, пост-обработка —
 `Assets/Settings/Room2CasinoProfile.asset`. Игрок и игровой UI (Canvas, Pause, Fade, инвентарь)

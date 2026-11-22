@@ -33,6 +33,7 @@ public class RoulettePuzzle : MonoBehaviour
     public Transform lightsRoot;         // свет зала мигает при выигрыше
     public BlackjackPuzzle blackjack;
     public Material chipMaterial;
+    public GameObject betChipPrefab;     // фишка художника (Chip_5), без неё — цилиндр-заглушка
 
     public int Bet { get; private set; } = -1;
     public bool Solved { get; private set; }
@@ -89,15 +90,25 @@ public class RoulettePuzzle : MonoBehaviour
         Bet = n;
         if (betChip == null)
         {
-            betChip = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            if (betChipPrefab != null)
+            {
+                betChip = Instantiate(betChipPrefab, transform, false);   // pivot — центр низа
+                foreach (var c in betChip.GetComponentsInChildren<Collider>()) Destroy(c);
+            }
+            else
+            {
+                betChip = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                Destroy(betChip.GetComponent<Collider>());
+                betChip.transform.SetParent(transform, false);
+                betChip.transform.localScale = new Vector3(0.039f, 0.0017f, 0.039f);
+                if (chipMaterial != null) betChip.GetComponent<MeshRenderer>().sharedMaterial = chipMaterial;
+            }
             betChip.name = "BetChip";
-            Destroy(betChip.GetComponent<Collider>());
-            betChip.transform.SetParent(transform, false);
-            betChip.transform.localScale = new Vector3(0.039f, 0.0017f, 0.039f);
-            if (chipMaterial != null) betChip.GetComponent<MeshRenderer>().sharedMaterial = chipMaterial;
         }
         var cell = transform.Find("BetCells/Cell_" + n);
-        betChip.transform.localPosition = cell.localPosition + new Vector3(0.02f, 0.0002f, -0.02f);
+        var pos = cell.localPosition + new Vector3(0.02f, 0f, -0.02f);
+        pos.y = betChipPrefab != null ? layoutHeight : layoutHeight + 0.0017f;
+        betChip.transform.localPosition = pos;
         Hero.Think(() => Loc.F("hero.rl_bet", n));
     }
 
