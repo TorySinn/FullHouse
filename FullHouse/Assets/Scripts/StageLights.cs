@@ -28,12 +28,15 @@ public class StageLights : MonoBehaviour
 
     IEnumerator Start()
     {
+        // Включается, когда герой уже приоткрыл глаза (см. WakeUpEffect), чтобы «Мотор!» было видно.
         yield return new WaitForSeconds(delay);
-        // щелчок — вспышка — пауза — полный свет
-        Set(0.35f); yield return new WaitForSeconds(0.07f);
-        Set(0f); yield return new WaitForSeconds(0.12f);
-        Set(0.8f); yield return new WaitForSeconds(0.05f);
-        Set(0.2f); yield return new WaitForSeconds(0.08f);
+        // щелчок — вспышка — темнота — неуверенное мигание — полный свет (~1 с)
+        Set(0.45f); yield return new WaitForSeconds(0.12f);
+        Set(0f); yield return new WaitForSeconds(0.32f);
+        Set(0.85f); yield return new WaitForSeconds(0.09f);
+        Set(0.25f); yield return new WaitForSeconds(0.14f);
+        Set(0.7f); yield return new WaitForSeconds(0.07f);
+        Set(0.1f); yield return new WaitForSeconds(0.2f);
         Set(1f);
     }
 

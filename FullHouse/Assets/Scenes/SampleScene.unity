@@ -3481,7 +3481,7 @@ MonoBehaviour:
   - {r: 6, g: 4.56, b: 2.8799999, a: 6}
   - {r: 6, g: 4.56, b: 2.8799999, a: 6}
   - {r: 4, g: 3.68, b: 3.12, a: 4}
-  delay: 1.2
+  delay: 3
 --- !u!4 &145282041
 Transform:
   m_ObjectHideFlags: 0

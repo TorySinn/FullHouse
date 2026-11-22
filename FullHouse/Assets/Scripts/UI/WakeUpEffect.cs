@@ -21,20 +21,21 @@ public class WakeUpEffect : MonoBehaviour
     private float t;
     private bool done;
 
-    public float Duration => 5.6f;
+    public float Duration => 6.2f;
 
     void Awake()
     {
         // Кривые: насколько открыты глаза (0 — закрыты, 1 — открыты).
+        // Свет «Мотор!» включается на 3.0 с (StageLights.delay) — глаза в это время приоткрыты.
         open = new AnimationCurve(
             new Keyframe(0f, 0f), new Keyframe(1.0f, 0f),
-            new Keyframe(1.45f, 0.2f), new Keyframe(1.8f, 0.18f),     // приоткрыл
-            new Keyframe(2.0f, 0f), new Keyframe(2.35f, 0f),          // зажмурился
-            new Keyframe(2.95f, 0.45f), new Keyframe(3.45f, 0.42f),   // открыл сильнее
-            new Keyframe(3.58f, 0.05f), new Keyframe(3.7f, 0.08f),    // моргнул
-            new Keyframe(4.6f, 1f));                                   // открыл
-        headUp = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(2.8f, 0.08f), new Keyframe(5.4f, 1f));
-        blur = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(2.9f, 0.9f), new Keyframe(5.4f, 0f));
+            new Keyframe(1.45f, 0.2f), new Keyframe(1.8f, 0.18f),     // приоткрыл — темнота
+            new Keyframe(2.0f, 0f), new Keyframe(2.3f, 0f),           // зажмурился
+            new Keyframe(2.8f, 0.5f), new Keyframe(4.3f, 0.52f),      // открыл — и тут вспыхивает свет
+            new Keyframe(4.42f, 0.05f), new Keyframe(4.55f, 0.1f),    // моргнул от света
+            new Keyframe(5.3f, 1f));                                   // открыл
+        headUp = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(3.2f, 0.08f), new Keyframe(6.0f, 1f));
+        blur = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(3.0f, 0.85f), new Keyframe(6.0f, 0f));
         foreach (var c in new[] { open, headUp, blur })
             for (int i = 0; i < c.keys.Length; i++) c.SmoothTangents(i, 0f);
 
