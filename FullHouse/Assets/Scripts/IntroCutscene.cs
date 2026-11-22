@@ -18,6 +18,7 @@ public class IntroCutscene : MonoBehaviour
     public Transform ball;                // RouletteWheel/Ball (координаты — в системе колеса)
     public Transform heroChips;           // последняя стопка героя на 17
     public TMP_Text resultBoard;
+    public Transform rake;                // лопатка крупье: тянется к стопке и сгребает её
     public int heroNumber = 17, resultNumber = 25;
 
     [Header("Люди господина К.")]
@@ -185,12 +186,33 @@ public class IntroCutscene : MonoBehaviour
     {
         if (chips == null) yield break;
         Vector3 a = chips.position, b = a + chips.parent.forward * 0.55f;
+        // лопатка тянется от крупье к стопке
+        Vector3 rakeHome = rake != null ? rake.position : a;
+        Vector3 rakeAtChips = a + chips.parent.forward * 0.06f;
+        if (rake != null)
+            for (float t = 0; t < 1f; t += Time.deltaTime / 0.8f)
+            {
+                rake.position = Vector3.Lerp(rakeHome, rakeAtChips, Mathf.SmoothStep(0, 1, t));
+                yield return null;
+            }
+        // и сгребает её к себе
         for (float t = 0; t < 1f; t += Time.deltaTime / time)
         {
-            chips.position = Vector3.Lerp(a, b, Mathf.SmoothStep(0, 1, t));
+            float k = Mathf.SmoothStep(0, 1, t);
+            chips.position = Vector3.Lerp(a, b, k);
+            if (rake != null) rake.position = Vector3.Lerp(rakeAtChips, rakeAtChips + (b - a), k);
             yield return null;
         }
         chips.gameObject.SetActive(false);
+        if (rake != null)
+        {
+            Vector3 from = rake.position;
+            for (float t = 0; t < 1f; t += Time.deltaTime / 0.6f)
+            {
+                rake.position = Vector3.Lerp(from, rakeHome, Mathf.SmoothStep(0, 1, t));
+                yield return null;
+            }
+        }
     }
 
     private IEnumerator Dim(float to, float time)
