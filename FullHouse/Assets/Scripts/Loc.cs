@@ -130,6 +130,30 @@ public static class Loc
             "A red chip, heavy, with a golden ace in the center.\nEngraved on the back: \"For Mr. K's guest.\"",
             "Красная фишка, тяжёлая, в центре золотой туз.\nНа обороте гравировка: «Гостю господина К.»" } },
 
+        // Кадр с камеры, рулетка, касса
+        { "hero.cctv",          new[] { "Camera 03… That's me. My chips are on the {0}.", "Камера 03… Это же я. Мои фишки — на {0}." } },
+        { "dozen.1",            new[] { "first dozen, 1 to 12", "первой дюжине, от 1 до 12" } },
+        { "dozen.2",            new[] { "second dozen, 13 to 24", "второй дюжине, от 13 до 24" } },
+        { "dozen.3",            new[] { "third dozen, 25 to 36", "третьей дюжине, от 25 до 36" } },
+        { "hero.rl_nochip",     new[] { "I've got nothing to bet with.", "Мне нечего ставить." } },
+        { "hero.rl_nobet",      new[] { "First the bet. Then the lever.", "Сначала ставка. Потом рычаг." } },
+        { "hero.rl_bet",        new[] { "On {0}. Like that night…", "На {0}. Как в ту ночь…" } },
+        { "hero.rl_win",        new[] { "I… won? For the first time in my life.", "Я… выиграл? Впервые в жизни." } },
+        { "hero.rl_lose",       new[] { "{0}. Missed. The chip's gone… and the blackjack table deals again.", "{0}. Мимо. Фишки больше нет… А за блэкджеком снова раздают." } },
+        { "hero.rl_card",       new[] { "The king of hearts. Two kings now.", "Червовый король. Уже два короля." } },
+        { "hero.cashier_locked",new[] { "The cashier's closed. No winnings — no entry.", "Касса закрыта. Без выигрыша сюда не пускают." } },
+        { "hero.cashier_open",  new[] { "The cashier's door opened. By itself.", "Дверь кассы открылась. Сама." } },
+        { "hero.door_slam",     new[] { "The door slammed behind me. No way back.", "Дверь захлопнулась. Обратно пути нет." } },
+        { "casino.cashier",     new[] { "CASHIER", "КАССА" } },
+        { "note.journal",       new[] { "Croupier's log", "Журнал крупье" } },
+        { "note.journal.text",  new[] {
+            "Table 3. Night shift.\n\n02:10 — client K. lost his stake. Credit approved by Mr. K.\n02:55 — lost again. Credit approved.\n03:30 — client asks for \"the last one\". Approved.\n03:46 — last bet.\n\n<i>Do not stop the client. Orders from above.</i>",
+            "Стол 3. Ночная смена.\n\n02:10 — клиент К. проиграл ставку. Кредит одобрен господином К.\n02:55 — снова проигрыш. Кредит одобрен.\n03:30 — клиент просит «последнюю». Одобрено.\n03:46 — последняя ставка.\n\n<i>Клиента не останавливать. Распоряжение сверху.</i>" } },
+        { "note.jacket",        new[] { "Note in the jacket pocket", "Записка в кармане пиджака" } },
+        { "note.jacket.text",   new[] {
+            "It's not my handwriting.\n\n\"They let me win here.\nDon't trust the win.\nIt's not a reward. It's a shot for the camera.\"",
+            "Почерк не мой.\n\n«Здесь они дали мне выиграть.\nНе верь выигрышу.\nЭто не награда. Это кадр.»" } },
+
         { "glass.Highball",     new[] { "a tall highball glass", "высокий стакан-хайбол" } },
         { "glass.Rocks",        new[] { "a low rocks glass", "низкий стакан-рокс" } },
         { "glass.Martini",      new[] { "a cone cocktail glass", "коктейльный бокал-конус" } },

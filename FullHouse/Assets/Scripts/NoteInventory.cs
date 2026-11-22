@@ -87,6 +87,18 @@ public class NoteInventory : MonoBehaviour
         Open(index);
     }
 
+    // Убрать находку (например, фишку, которую забрал крупье).
+    public void Remove(string id)
+    {
+        int index = entries.FindIndex(e => e.id == id);
+        if (index < 0) return;
+        entries.RemoveAt(index);
+        if (selected >= entries.Count) selected = entries.Count - 1;
+        Refresh();
+    }
+
+    public bool Has(string id) => entries.Exists(e => e.id == id);
+
     public void Open(int index)
     {
         InteractionInput.CloseAllPanels(); // закрыть другие панели (например, код шкафа)

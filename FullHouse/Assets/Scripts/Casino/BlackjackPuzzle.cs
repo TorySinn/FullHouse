@@ -55,6 +55,16 @@ public class BlackjackPuzzle : MonoBehaviour
         }
     }
 
+    // Фишку проиграли на рулетке — стол снова раздаёт, фишку можно выиграть заново.
+    public void ResetForNewChip()
+    {
+        StopAllCoroutines();
+        Solved = false; busy = false; chipShown = false; chipTaken = false;
+        if (prizeDrawer != null) prizeDrawer.localPosition = drawerIn;
+        if (chip != null) chip.gameObject.SetActive(false);
+        Deal();
+    }
+
     // ---------- раздача: сначала решаем, какой ход верный, потом подбираем карты ----------
 
     private void Deal()
