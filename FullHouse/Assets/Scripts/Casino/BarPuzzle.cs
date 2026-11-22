@@ -206,29 +206,45 @@ public class BarPuzzle : MonoBehaviour
         }
     }
 
-    // Токарный меш: профиль вращается вокруг Y, рисуется с обеих сторон (стекло видно и изнутри).
+    // Токарный меш: профиль вращается вокруг Y. Стекло видно и изнутри, поэтому внутренняя сторона —
+    // отдельные вершины с перевёрнутыми нормалями (если делить вершины между сторонами, нормали
+    // взаимно гасятся до нуля — получаются NaN, чёрные точки и огромное свечение).
     private static Mesh Lathe(Vector2[] pts, int seg)
     {
-        var verts = new List<Vector3>();
-        var tris = new List<int>();
+        var outer = new List<Vector3>();
+        var normals = new List<Vector3>();
         int n = pts.Length;
         for (int s = 0; s <= seg; s++)
         {
             float a = s * Mathf.PI * 2f / seg;
             float c = Mathf.Cos(a), sn = Mathf.Sin(a);
-            foreach (var p in pts) verts.Add(new Vector3(p.x * c, p.y, p.x * sn));
+            for (int i = 0; i < n; i++)
+            {
+                var p = pts[i];
+                outer.Add(new Vector3(p.x * c, p.y, p.x * sn));
+                // нормаль профиля: перпендикуляр к касательной (r, y) → (dy, −dr), повёрнутый вокруг Y
+                Vector2 prev = pts[Mathf.Max(i - 1, 0)], next = pts[Mathf.Min(i + 1, n - 1)];
+                Vector2 tan = (next - prev).normalized;
+                Vector2 nr = new Vector2(tan.y, -tan.x);
+                if (p.x < 1e-4f || nr.sqrMagnitude < 1e-6f) nr = new Vector2(0f, -1f);   // центр донышка
+                normals.Add(new Vector3(nr.x * c, nr.y, nr.x * sn).normalized);
+            }
         }
+        int count = outer.Count;
+        var verts = new List<Vector3>(outer); verts.AddRange(outer);
+        var norms = new List<Vector3>(normals); foreach (var v in normals) norms.Add(-v);
+        var tris = new List<int>();
         for (int s = 0; s < seg; s++)
             for (int i = 0; i < n - 1; i++)
             {
                 int a = s * n + i, b = (s + 1) * n + i;
                 tris.AddRange(new[] { a, a + 1, b, b, a + 1, b + 1 });
-                tris.AddRange(new[] { a, b, a + 1, b, b + 1, a + 1 });
+                tris.AddRange(new[] { count + a, count + b, count + a + 1, count + b, count + b + 1, count + a + 1 });
             }
         var m = new Mesh { name = "GlassLathe" };
         m.SetVertices(verts);
+        m.SetNormals(norms);
         m.SetTriangles(tris, 0);
-        m.RecalculateNormals();
         m.RecalculateBounds();
         return m;
     }

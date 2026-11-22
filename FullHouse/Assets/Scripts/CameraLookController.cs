@@ -65,6 +65,14 @@ public class CameraLookController : MonoBehaviour
         cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetFOV, Time.deltaTime * zoomSmoothSpeed);
     }
 
+    // Повернуть взгляд (например, когда герой садится за стол).
+    public void SetLook(float newYaw, float newPitch)
+    {
+        yaw = newYaw;
+        pitch = Mathf.Clamp(newPitch, -maxPitch, maxPitch);
+        transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
+    }
+
     void OnDisable()
     {
         Cursor.lockState = CursorLockMode.None;

@@ -65,7 +65,7 @@ public class RoulettePuzzle : MonoBehaviour
         Cell(root, 0, Texel(56, 216), new Vector2(80, 240));
         // подписи дюжин
         for (int d = 0; d < 3; d++)
-            Label(root, (d * 12 + 1) + "-" + (d * 12 + 12), Texel(96 + d * 288 + 144, 56), 0.32f, new Color(0.9f, 0.86f, 0.7f));
+            Label(root, (d * 12 + 1) + " - " + (d * 12 + 12), Texel(96 + d * 288 + 144, 56), 0.6f, new Color(1f, 0.82f, 0.4f));
     }
 
     private void Cell(Transform root, int n, Vector3 pos, Vector2 texels)
@@ -79,7 +79,7 @@ public class RoulettePuzzle : MonoBehaviour
         int num = n;
         ct.onClick = () => PlaceBet(num);
         var col = n == 0 ? new Color(0.9f, 0.95f, 0.85f) : Color.white;
-        Label(g.transform, n.ToString(), Vector3.up * 0.002f, 0.4f, col);
+        Label(g.transform, n.ToString(), Vector3.up * 0.002f, 0.58f, col);
     }
 
     private void Label(Transform p, string text, Vector3 pos, float size, Color c)
@@ -93,7 +93,10 @@ public class RoulettePuzzle : MonoBehaviour
         t.text = text; t.fontSize = size; t.color = c; t.fontStyle = FontStyles.Bold;
         t.alignment = TextAlignmentOptions.Center;
         t.textWrappingMode = TextWrappingModes.NoWrap;
-        t.rectTransform.sizeDelta = new Vector2(0.2f, 0.06f);
+        t.rectTransform.sizeDelta = new Vector2(0.3f, 0.08f);
+        // тёмная обводка — цифры читаются и на светлом сукне под лампой
+        t.outlineWidth = 0.28f;
+        t.outlineColor = new Color32(10, 12, 8, 255);
     }
 
     // ---------- ставка ----------

@@ -52,6 +52,8 @@ public class PlayerMovement : MonoBehaviour
             hintText.gameObject.SetActive(false);
         }
 
+        if (IsSeated) { UpdateSeated(); return; }
+
         UpdateCrouch();
 
         Vector2 input = ReadMoveInput();
@@ -130,6 +132,51 @@ public class PlayerMovement : MonoBehaviour
         if (kb.dKey.isPressed) x += 1f;
         if (kb.aKey.isPressed) x -= 1f;
         return new Vector2(x, y);
+    }
+
+    // ---------- сидеть на стуле (казино: за столами) ----------
+
+    public bool IsSeated { get; private set; }
+    private Vector3 standUpPosition;
+    private float seatedEyeHeight;
+    private float seatedAt;
+
+    public void Sit(Vector3 feetPosition, float eyeHeight, Vector3 standUpAt)
+    {
+        IsSeated = true;
+        seatedAt = Time.time;
+        standUpPosition = standUpAt;
+        seatedEyeHeight = eyeHeight;
+        CrouchAmount = 0f;
+        HorizontalSpeed = 0f;
+        controller.enabled = false;
+        transform.position = feetPosition;
+    }
+
+    public void StandUp()
+    {
+        if (!IsSeated) return;
+        IsSeated = false;
+        transform.position = standUpPosition;
+        controller.enabled = true;
+        controller.height = standHeight;
+        controller.center = new Vector3(0f, standHeight * 0.5f, 0f);
+        if (hintText != null) hintText.gameObject.SetActive(false);
+    }
+
+    private void UpdateSeated()
+    {
+        if (cameraTransform != null)
+        {
+            Vector3 lp = cameraTransform.localPosition;
+            lp.y = Mathf.MoveTowards(lp.y, seatedEyeHeight, Time.deltaTime * 3f);
+            cameraTransform.localPosition = lp;
+        }
+        var kb = Keyboard.current;
+        if (kb == null || InteractionInput.IsUIOpen || Time.time - seatedAt < 0.3f) return;
+        if (kb.spaceKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame
+            || kb.aKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame)
+            StandUp();
     }
 
     public void Unchain()
