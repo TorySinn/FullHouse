@@ -64,7 +64,8 @@ public static class SlotMachineSetup
         var bulbs = LoadMaterial("Bulbs", lit, new Color(1f, 0.86f, 0.55f), 0f, 0.7f);
         bulbs.EnableKeyword("_EMISSION");
         bulbs.SetColor("_EmissionColor", new Color(1f, 0.72f, 0.32f) * 1.6f);
-        bulbs.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+        // С флагом None URP при сохранении снимает _EMISSION, и лампочки перестают светиться.
+        bulbs.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         var screen = LoadMaterial("Screen", unlit, new Color(0.03f, 0.07f, 0.06f), 0f, 0f);
         foreach (var m in new[] { body, chrome, bulbs, screen }) EditorUtility.SetDirty(m);
 
