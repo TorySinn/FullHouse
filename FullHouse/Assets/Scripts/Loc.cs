@@ -113,6 +113,23 @@ public static class Loc
             "«ЗОЛОТОЙ ТУЗ» — БАР\nСтолик {0}\n\nНапитков: {1}\nИтого: <i>(цифры залиты виски)</i>\n\n«Запишите на господина К.»" } },
         { "hero.glass",         new[] { "{0}. Did I drink this that night?", "{0}. Это я пил в ту ночь?" } },
 
+        // Блэкджек: «Последняя раздача»
+        { "bj.hit",             new[] { "HIT", "ЕЩЁ" } },
+        { "bj.stand",           new[] { "STAND", "ХВАТИТ" } },
+        { "bj.rules",           new[] { "BLACKJACK PAYS 3 TO 2 · DEALER MUST STAND ON 17", "БЛЭКДЖЕК 3 К 2 · ДИЛЕР ОСТАНАВЛИВАЕТСЯ НА 17" } },
+        { "hero.bj_shoe",       new[] { "The top card in the shoe… something's scratched on its back.", "Верхняя карта в шузе… На рубашке что-то нацарапано." } },
+        { "hero.bj_win21",      new[] { "Twenty-one… That night I was never this lucky.", "Двадцать одно… В ту ночь мне так не везло." } },
+        { "hero.bj_win",        new[] { "I won… That night luck wasn't on my side.", "Выиграл… В ту ночь удача была не на моей стороне." } },
+        { "hero.bj_win_stand",  new[] { "The dealer busted. That night I took a card — and lost everything.", "Дилер перебрал. А в ту ночь я взял карту — и спустил всё." } },
+        { "hero.bj_bust",       new[] { "Bust. Just like that night.", "Перебор. Как в ту ночь." } },
+        { "hero.bj_lose",       new[] { "The dealer wins. Again.", "Дилер выиграл. Опять." } },
+        { "hero.bj_redeal",     new[] { "The cards are dealt again. By themselves.", "Карты снова розданы. Сами собой." } },
+        { "hero.bj_chip",       new[] { "A chip. One bet — one chance.", "Фишка. Одна ставка — один шанс." } },
+        { "casino.chip",        new[] { "Golden Ace chip", "Фишка «Золотой туз»" } },
+        { "casino.chip.text",   new[] {
+            "A red chip, heavy, with a golden ace in the center.\nEngraved on the back: \"For Mr. K's guest.\"",
+            "Красная фишка, тяжёлая, в центре золотой туз.\nНа обороте гравировка: «Гостю господина К.»" } },
+
         { "glass.Highball",     new[] { "a tall highball glass", "высокий стакан-хайбол" } },
         { "glass.Rocks",        new[] { "a low rocks glass", "низкий стакан-рокс" } },
         { "glass.Martini",      new[] { "a cone cocktail glass", "коктейльный бокал-конус" } },
