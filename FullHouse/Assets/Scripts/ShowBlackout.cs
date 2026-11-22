@@ -13,11 +13,22 @@ public class ShowBlackout : MonoBehaviour
     public float darkHold = 1.4f;          // полная темнота перед загрузкой
     public StageLights stageLights;        // гасит и лампочки-эмиссивы
 
+    [Tooltip("true — затемнение сразу, как только у героя карта; false — ждать Begin() (например, вход в кассу)")]
+    public bool startOnCard = true;
+
     private bool started;
 
     void Update()
     {
-        if (!started && GameProgress.HasCard(requiredCard)) { started = true; StartCoroutine(Run()); }
+        if (startOnCard && !started && GameProgress.HasCard(requiredCard)) Begin();
+    }
+
+    public void Begin(float delay = -1f)
+    {
+        if (started) return;
+        started = true;
+        if (delay >= 0f) delayAfterCard = delay;
+        StartCoroutine(Run());
     }
 
     private IEnumerator Run()

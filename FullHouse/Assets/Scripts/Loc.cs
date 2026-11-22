@@ -103,6 +103,16 @@ public static class Loc
         { "hero.casino_1",      new[] { "No… That's impossible. It's the same hall.", "Это невозможно… Это же тот самый зал." } },
         { "hero.casino_2",      new[] { "Everything's exactly like that night. Too exactly.", "Всё точь-в-точь как в ту ночь. Слишком точно." } },
 
+        // Комната 3 — задняя комната «Золотого туза»
+        { "hero.room3_wake1",   new[] { "Dark again… What is this place?", "Опять темнота… Где я теперь?" } },
+        { "hero.room3_wake2",   new[] { "The back room. I came here when the chips ran out.", "Задняя комната. Сюда я пошёл, когда кончились фишки." } },
+        { "hero.room3_1",       new[] { "Slot machines… I fed my last tokens into them.", "Автоматы… Я скормил им последние жетоны." } },
+        { "hero.room3_door",    new[] { "Locked. Of course.", "Заперто. Кто бы сомневался." } },
+        { "room3.jackpot",      new[] { "JACKPOT OF THE DAY", "ДЖЕКПОТ ДНЯ" } },
+        { "room3.rating",       new[] { "CONTESTANT #7\nRATING 82%", "УЧАСТНИК №7\nРЕЙТИНГ 82%" } },
+        { "room3.change",       new[] { "CHANGE", "РАЗМЕН" } },
+        { "room3.slots",        new[] { "SLOTS", "АВТОМАТЫ" } },
+
         // Вступительная катсцена
         { "intro.1",            new[] { "The last stack. Everything I have left.", "Последняя стопка. Всё, что у меня осталось." } },
         { "intro.2",            new[] { "Come on… Seventeen. Just once.", "Ну же… Семнадцать. Хоть раз." } },

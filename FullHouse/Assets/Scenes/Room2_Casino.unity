@@ -31849,7 +31849,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1215891866}
   - component: {fileID: 1215891868}
-  - component: {fileID: 1215891867}
+  - component: {fileID: 1215891869}
   m_Layer: 0
   m_Name: Exit
   m_TagString: Untagged
@@ -31872,23 +31872,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2010567295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1215891867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1215891865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b96f6dd21f6bd844a89215d8b0a8d916, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelExit
-  messageKey: hint.level_done
-  requiredCard: KH
-  missingCardLineKey: hero.forgot_card
-  nextScene: 
-  nextDelay: 1.5
 --- !u!65 &1215891868
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31910,6 +31893,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.8, y: 2, z: 0.8}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1215891869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215891865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ceccffa306c98744971794e8006b86d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlackoutZone
+  blackout: {fileID: 1338547361}
+  requiredCard: KH
+  delay: 0.4
+  missingCardLineKey: hero.forgot_card
 --- !u!1 &1222179164
 GameObject:
   m_ObjectHideFlags: 0
@@ -35086,6 +35085,56 @@ MonoBehaviour:
   leanIn: 0.08
   clickDistance: 2.6
   hintKey: hint.seat_bar
+--- !u!1 &1338547360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1338547362}
+  - component: {fileID: 1338547361}
+  m_Layer: 0
+  m_Name: ShowBlackout
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1338547361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338547360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f88dee9b08e214a408439f8112ed456b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowBlackout
+  requiredCard: KH
+  nextScene: Room3_Backroom
+  delayAfterCard: 2.4
+  darkHold: 1.4
+  stageLights: {fileID: 0}
+  startOnCard: 0
+--- !u!4 &1338547362
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338547360}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1340264419
 GameObject:
   m_ObjectHideFlags: 0
@@ -54351,3 +54400,4 @@ SceneRoots:
   - {fileID: 901003173}
   - {fileID: 2054424413}
   - {fileID: 850103255}
+  - {fileID: 1338547362}

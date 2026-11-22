@@ -23,6 +23,16 @@
   Если меняется казино, катсцену пересобрать (скрипт сборки копирует зал целиком).
 - `Assets/Scenes/SampleScene.unity` — первая локация (камера).
 - `Assets/Scenes/Room2_Casino.unity` — вторая локация, казино «Золотой туз» (пока блокаут без загадок).
+- `Assets/Scenes/Room3_Backroom.unity` — третья локация, задняя комната «Золотого туза»
+  (**сырой блокаут без загадок**, план — `docs/GameDesign.md` → «Комната 3», модели заказаны #12–#16).
+  Кислотный неоновый подвал 14×10×3.2 м: 6 автоматов `SlotMachines/SlotMachine_1..6` с табуретами,
+  стол для костей `CrapsTable` с 5 кубиками, табло `JackpotBoard` и `RatingBoard`, разменная касса
+  `ChangeBooth` (будущий выход), камера под потолком `CeilingCamera`, запертая дверь в южной стене.
+  Материалы — `Assets/Materials/Room3/`, пост-обработка — `Assets/Settings/Room3BackroomProfile.asset`.
+  Игрок и интерфейс скопированы из казино; появление — тот же `CasinoArrival` (объект `Arrival`,
+  луч `ArrivalSpot` на героя у автомата №4), мысли `hero.room3_*`.
+  **Переход из казино:** герой с K♥ заходит в открывшуюся кассу → `BlackoutZone` на `Cashier/Exit`
+  запускает `ShowBlackout` (`startOnCard = false`) → свет гаснет → `Room3_Backroom`.
 - В редакторе Play всегда стартует с MainMenu (`Assets/Scripts/Editor/PlayFromMainMenu.cs`,
   отключается в меню Tools → FullHouse → Play From Main Menu).
 
