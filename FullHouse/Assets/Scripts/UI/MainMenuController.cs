@@ -51,6 +51,7 @@ public class MainMenuController : MonoBehaviour
     {
         if (starting) return;
         starting = true;
+        GameProgress.NewGame(); // новая игра — карты в руке сбрасываются
         // Между меню и игрой будет катсцена: она запускается уже в сцене уровня (IntroSequence).
         if (ScreenFader.Instance != null) ScreenFader.Instance.FadeOut(() => SceneManager.LoadScene(gameSceneName));
         else SceneManager.LoadScene(gameSceneName);

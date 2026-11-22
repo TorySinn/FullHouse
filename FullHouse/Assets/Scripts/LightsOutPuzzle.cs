@@ -28,7 +28,7 @@ public class LightsOutPuzzle : MonoBehaviour
 
     void Start()
     {
-        symbolForDoor = GenerateRandomSymbol();
+        symbolForDoor = Cards.Draw(); // карта для кода двери
 
         cam = Camera.main;
         GenerateGrid();
@@ -40,12 +40,6 @@ public class LightsOutPuzzle : MonoBehaviour
         }
     }
 
-    private string GenerateRandomSymbol()
-    {
-        const string allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        int randomIndex = Random.Range(0, allowedChars.Length);
-        return allowedChars[randomIndex].ToString();
-    }
 
     private void GenerateGrid()
     {
@@ -151,15 +145,17 @@ public class LightsOutPuzzle : MonoBehaviour
         if (noteItemObject != null)
         {
             noteItemObject.SetActive(true);
+            Cards.ShowOn(noteItemObject, symbolForDoor);
         }
 
         if (noteScript != null)
         {
             string symbol = symbolForDoor;
-            noteScript.SetNoteContent(() => Loc.F("note.symbol", symbol));
+            noteScript.SetNoteContent(() => Cards.BigDisplay(symbol));
         }
 
-        Debug.Log("Головоломка решена! Символ для двери: " + symbolForDoor);
+        Hero.Think("hero.lights");
+        Debug.Log("Головоломка решена! Карта для двери: " + symbolForDoor);
         OnSolved?.Invoke(symbolForDoor);
     }
 }

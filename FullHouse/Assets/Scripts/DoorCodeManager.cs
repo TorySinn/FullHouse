@@ -2,44 +2,41 @@ using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
 
+// Собирает карты, которые дают загадки комнаты, — из них складывается код двери.
 public class DoorCodeManager : MonoBehaviour
 {
-    [Header("Головоломки, дающие символы")]
+    [Header("Головоломки, дающие карты")]
     public CabinetPuzzle cabinetPuzzle;
     public ClockPuzzle clockPuzzle;
     public LightsOutPuzzle lightsOutPuzzle;
 
-    private Dictionary<string, char> collectedSymbols = new Dictionary<string, char>();
+    // источник ("cabinet", "clock", "lights") -> карта ("8H")
+    private Dictionary<string, string> collectedCards = new Dictionary<string, string>();
 
     [Header("UI индикатор прогресса (не обязательно)")]
     public TextMeshProUGUI progressText;
 
+    void Awake()
+    {
+        // Новая комната — новая «колода»: карты загадок не повторяются.
+        Cards.ResetDeck();
+    }
+
     void Start()
     {
-        if (cabinetPuzzle != null)
-        {
-            cabinetPuzzle.OnSolved += (symbol) => OnSymbolReceived("cabinet", symbol);
-        }
-
-        if (clockPuzzle != null)
-        {
-            clockPuzzle.OnSolved += (symbol) => OnSymbolReceived("clock", symbol);
-        }
-
-        if (lightsOutPuzzle != null)
-        {
-            lightsOutPuzzle.OnSolved += (symbol) => OnSymbolReceived("lights", symbol);
-        }
+        if (cabinetPuzzle != null) cabinetPuzzle.OnSolved += (card) => OnCardReceived("cabinet", card);
+        if (clockPuzzle != null) clockPuzzle.OnSolved += (card) => OnCardReceived("clock", card);
+        if (lightsOutPuzzle != null) lightsOutPuzzle.OnSolved += (card) => OnCardReceived("lights", card);
 
         UpdateProgressText();
     }
 
-    private void OnSymbolReceived(string source, string symbol)
+    private void OnCardReceived(string source, string card)
     {
-        if (symbol.Length == 0) return;
+        if (string.IsNullOrEmpty(card)) return;
 
-        collectedSymbols[source] = symbol[0];
-        Debug.Log("Получен символ от " + source + ": " + symbol);
+        collectedCards[source] = card;
+        Debug.Log("Получена карта от " + source + ": " + card);
 
         UpdateProgressText();
     }
@@ -48,17 +45,17 @@ public class DoorCodeManager : MonoBehaviour
     {
         if (progressText != null)
         {
-            progressText.text = "Собрано символов: " + collectedSymbols.Count + " / 3";
+            progressText.text = collectedCards.Count + " / 3";
         }
     }
 
-    public Dictionary<string, char> GetCollectedSymbols()
+    public Dictionary<string, string> GetCollectedSymbols()
     {
-        return collectedSymbols;
+        return collectedCards;
     }
 
     public bool AllSymbolsCollected()
     {
-        return collectedSymbols.Count >= 3;
+        return collectedCards.Count >= 3;
     }
 }

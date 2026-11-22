@@ -7,11 +7,21 @@ public class ClickableNote : MonoBehaviour
     [Header("Записка")]
     public string noteId = "note";
     public string noteTitleKey = "note.cabinet"; // ключ локализации заголовка (Loc)
+    public string noteContentKey = "";           // для сюжетных записок: текст целиком из Loc
 
     // Текст строится в момент показа, чтобы менялся вместе с языком.
     private System.Func<string> content = () => "";
 
     private Camera cam;
+
+    void Awake()
+    {
+        if (!string.IsNullOrEmpty(noteContentKey))
+        {
+            string key = noteContentKey;
+            content = () => Loc.T(key);
+        }
+    }
 
     void Start()
     {

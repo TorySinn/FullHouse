@@ -20,6 +20,8 @@ public class NoteInventory : MonoBehaviour
     public TMP_Text[] slotLabels;
     public TMP_Text titleText;
     public TMP_Text bodyText;
+    public TMP_Text cardsText;          // строка «Карты в руке: K♠ ? ? ? ?»
+    public int handSize = 5;            // фулл-хаус — пять карт
 
     [Header("Цвета слотов")]
     public Color slotNormal = new Color(0.16f, 0.13f, 0.09f, 1f);
@@ -42,8 +44,8 @@ public class NoteInventory : MonoBehaviour
         Refresh();
     }
 
-    void OnEnable() { Loc.Changed += OnLanguageChanged; }
-    void OnDisable() { Loc.Changed -= OnLanguageChanged; }
+    void OnEnable() { Loc.Changed += OnLanguageChanged; GameProgress.Changed += OnLanguageChanged; }
+    void OnDisable() { Loc.Changed -= OnLanguageChanged; GameProgress.Changed -= OnLanguageChanged; }
 
     void Start()
     {
@@ -99,6 +101,17 @@ public class NoteInventory : MonoBehaviour
     private void Refresh()
     {
         if (counterText != null) counterText.text = Loc.F("inv.counter", entries.Count, totalNotes);
+
+        if (cardsText != null)
+        {
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < handSize; i++)
+            {
+                if (i > 0) sb.Append("   ");
+                sb.Append(i < GameProgress.CollectedCards.Count ? Cards.Display(GameProgress.CollectedCards[i]) : "<color=#5a554c>?</color>");
+            }
+            cardsText.text = Loc.F("inv.cards", sb.ToString());
+        }
 
         if (titleText != null && bodyText != null)
         {

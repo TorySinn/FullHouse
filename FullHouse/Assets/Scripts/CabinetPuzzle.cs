@@ -37,7 +37,7 @@ public class CabinetPuzzle : MonoBehaviour
 
     void Start()
     {
-        symbolForDoor = GenerateRandomSymbol();
+        symbolForDoor = Cards.Draw(); // карта для кода двери, например "8H"
 
         if (floorGrid != null)
         {
@@ -57,13 +57,6 @@ public class CabinetPuzzle : MonoBehaviour
         {
             chainKeyObject.SetActive(false);
         }
-    }
-
-    private string GenerateRandomSymbol()
-    {
-        const string allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        int randomIndex = Random.Range(0, allowedChars.Length);
-        return allowedChars[randomIndex].ToString();
     }
 
     public void IncreaseDigit(int digitIndex)
@@ -100,7 +93,23 @@ public class CabinetPuzzle : MonoBehaviour
         }
         else
         {
-            Debug.Log("Неверный код шкафа, попробуй ещё раз");
+            // Неверный код: цифры коротко вспыхивают красным.
+            StopAllCoroutines();
+            StartCoroutine(FlashWrong());
+        }
+    }
+
+    private System.Collections.IEnumerator FlashWrong()
+    {
+        if (digitDisplays == null) yield break;
+        var normal = new Color[digitDisplays.Length];
+        for (int i = 0; i < digitDisplays.Length; i++) if (digitDisplays[i] != null) normal[i] = digitDisplays[i].color;
+        for (int blink = 0; blink < 2; blink++)
+        {
+            foreach (var d in digitDisplays) if (d != null) d.color = new Color(0.9f, 0.2f, 0.15f);
+            yield return new WaitForSecondsRealtime(0.15f);
+            for (int i = 0; i < digitDisplays.Length; i++) if (digitDisplays[i] != null) digitDisplays[i].color = normal[i];
+            yield return new WaitForSecondsRealtime(0.1f);
         }
     }
 
@@ -137,7 +146,8 @@ public class CabinetPuzzle : MonoBehaviour
             chainKeyObject.SetActive(true);
         }
 
-        Debug.Log("Шкаф открыт! Символ: " + symbolForDoor);
+        Hero.Think("hero.cabinet");
+        Debug.Log("Шкаф открыт! Карта: " + symbolForDoor);
 
         OnSolved?.Invoke(symbolForDoor);
     }
@@ -146,7 +156,8 @@ public class CabinetPuzzle : MonoBehaviour
     {
         if (noteItemObject != null)
         {
-            noteItemObject.SetActive(true); 
+            noteItemObject.SetActive(true);
+            Cards.ShowOn(noteItemObject, symbolForDoor);
         }
 
         string timeText = clockPuzzle != null ? clockPuzzle.GetFormattedTargetTime() : "??:??";
@@ -154,7 +165,8 @@ public class CabinetPuzzle : MonoBehaviour
         if (noteScript != null)
         {
             string symbol = symbolForDoor;
-            noteScript.SetNoteContent(() => Loc.F("note.symbol", symbol) + "\n" + Loc.F("note.time", timeText));
+            // Карта из шкафа; на обороте нацарапано время для часов.
+            noteScript.SetNoteContent(() => Cards.BigDisplay(symbol) + "\n\n" + Loc.F("card.back_time", timeText));
         }
     }
 

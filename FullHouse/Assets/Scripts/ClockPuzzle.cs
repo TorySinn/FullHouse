@@ -41,7 +41,7 @@ public class ClockPuzzle : MonoBehaviour
     void Start()
     {
         cam = Camera.main;
-        symbolForDoor = GenerateRandomSymbol();
+        symbolForDoor = Cards.Draw(); // карта для кода двери
         GenerateTargetTime();
 
         // Стартуем со случайного времени, далёкого от правильного, и так,
@@ -60,12 +60,6 @@ public class ClockPuzzle : MonoBehaviour
         if (noteItemObject != null) noteItemObject.SetActive(false);
     }
 
-    private string GenerateRandomSymbol()
-    {
-        const string allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        int randomIndex = Random.Range(0, allowedChars.Length);
-        return allowedChars[randomIndex].ToString();
-    }
 
     private void GenerateTargetTime()
     {
@@ -233,11 +227,12 @@ public class ClockPuzzle : MonoBehaviour
         if (pendulum != null) pendulum.Stop();
         if (caseDoorHinge != null) StartCoroutine(OpenCaseDoor());
 
-        if (noteItemObject != null) noteItemObject.SetActive(true);
+        if (noteItemObject != null) { noteItemObject.SetActive(true); Cards.ShowOn(noteItemObject, symbolForDoor); }
         string symbol = symbolForDoor;
-        if (noteScript != null) noteScript.SetNoteContent(() => Loc.F("note.symbol", symbol));
+        if (noteScript != null) noteScript.SetNoteContent(() => Cards.BigDisplay(symbol));
 
-        Debug.Log("Часы выставлены верно! Символ для двери: " + symbolForDoor);
+        Hero.Think("hero.clock");
+        Debug.Log("Часы выставлены верно! Карта для двери: " + symbolForDoor);
         OnSolved?.Invoke(symbolForDoor);
     }
 }

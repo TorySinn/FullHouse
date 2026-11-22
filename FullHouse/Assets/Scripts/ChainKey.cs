@@ -30,6 +30,7 @@ public class ChainKey : MonoBehaviour
     public void PickUp()
     {
         if (player != null) player.Unchain();
+        Hero.Think("hero.key");
         gameObject.SetActive(false);
     }
 }

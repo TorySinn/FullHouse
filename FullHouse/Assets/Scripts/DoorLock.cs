@@ -74,6 +74,7 @@ public class DoorLock : MonoBehaviour
 
         if (player != null) player.ShowHint(Loc.T(openedHintKey), 4f);
         if (doorHinge != null) StartCoroutine(SwingOpen());
+        Hero.Think("hero.door");
 
         Debug.Log("Дверь открыта! Уровень пройден!");
     }

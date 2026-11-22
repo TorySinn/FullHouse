@@ -46,8 +46,51 @@ public static class Loc
         { "note.cabinet",       new[] { "Note from the cabinet", "Записка из шкафа" } },
         { "note.lights",        new[] { "Note from behind the lever", "Записка из-за рычага" } },
         { "note.clock",         new[] { "Note from the clock", "Записка из часов" } },
-        { "note.symbol",        new[] { "Symbol: {0}", "Символ: {0}" } },
+        { "card.cabinet",       new[] { "Card from the cabinet", "Карта из шкафа" } },
+        { "card.lights",        new[] { "Card from behind the lever", "Карта из-за рычага" } },
+        { "card.clock",         new[] { "Card from the clock", "Карта из часов" } },
+        { "card.back_time",     new[] { "Scratched on the back: {0}", "На обороте нацарапано: {0}" } },
+        { "note.card",          new[] { "Card: {0}", "Карта: {0}" } },
         { "note.time",          new[] { "Time: {0}", "Время: {0}" } },
+        { "inv.cards",          new[] { "Cards in hand:   {0}", "Карты в руке:   {0}" } },
+        { "hint.card_found",    new[] { "You found a card: {0}", "Найдена карта: {0}" } },
+
+        // Сюжетные записки
+        { "note.iou",           new[] { "IOU", "Долговая расписка" } },
+        { "note.iou.text",      new[] {
+            "I, the undersigned, have received from Mr. K the sum of 2,000,000 (two million) and promise to return it by Friday, with interest.\n\nSignature: <i>illegible</i>\n\nFriday was yesterday.\n\n<size=70%><color=#7a6a55>This IOU is brought to you by Kind Uncle Loans — money without questions!</color></size>",
+            "Я, нижеподписавшийся, получил от господина К. сумму в 2 000 000 (два миллиона) и обязуюсь вернуть её до пятницы вместе с процентами.\n\nПодпись: <i>неразборчиво</i>\n\nПятница была вчера.\n\n<size=70%><color=#7a6a55>Спонсор расписки — займы «Добрый дядя». Деньги без лишних вопросов!</color></size>" } },
+        { "note.threat",        new[] { "Note on the door", "Записка на двери" } },
+        { "note.threat.text",   new[] {
+            "Sit tight.\n\nWant out? There is a way out. If you can find it.\n\nDebt isn't scary. Not paying it back is.\n\n— K.",
+            "Сиди тихо.\n\nХочешь выйти? Выход есть. Если сможешь его найти.\n\nДолг — это не страшно. Страшно — не отдавать.\n\n— К." } },
+        { "note.previous",      new[] { "Someone's note", "Чья-то записка" } },
+        { "note.previous.text", new[] {
+            "If you're reading this, you're next.\n\nEvery morning the radio says it's sunny outside. There are no windows here. How does it know when I wake up?\n\nI made it to the third door. Beyond it…",
+            "Если ты это читаешь — значит, ты следующий.\n\nКаждое утро радио говорит, что на улице солнечно. Здесь нет окон. Откуда оно знает, когда я просыпаюсь?\n\nЯ дошёл до третьей двери. Дальше…" } },
+
+        // Радио «Удача»
+        { "speaker.radio",      new[] { "Lucky Radio", "Радио «Удача»" } },
+        { "radio.intro_1",      new[] { "Good morning, dear listeners! This is Lucky Radio — the station for everyone who's bound to get lucky today!", "Доброе утро, дорогие слушатели! С вами радио «Удача» — радио для тех, кому сегодня обязательно повезёт!" } },
+        { "radio.intro_2",      new[] { "The weather: sunny outside, not a cloud in the sky. A perfect day for a fresh start!", "Погода: на улице солнечно, ни облачка. Идеальный день, чтобы начать всё сначала!" } },
+        { "radio.react_cabinet",new[] { "And we have our first caller! Word is, someone out there is pretty good at chess today. Bravo!", "А у нас первый звонок в студию! Говорят, кто-то сегодня неплохо разбирается в шахматах. Браво!" } },
+        { "radio.react_lights", new[] { "The power company reminds you: save electricity! Unless you've earned it. Some of you have.", "Энергосбыт напоминает: свет нужно экономить! Если только вы его не заслужили. Некоторые заслужили." } },
+        { "radio.react_clock",  new[] { "The exact time is… exactly what you set it to. Just kidding! Or am I?", "Точное время — ровно то, которое вы выставили. Шучу! Или нет?" } },
+        { "radio.ad_loans",     new[] { "Need money right now? Kind Uncle Loans: no paperwork, no questions, no paying back… kidding! With paying back.", "Нужны деньги прямо сейчас? Займы «Добрый дядя»: без справок, без вопросов, без возврата… шучу! С возвратом." } },
+        { "radio.ad_casino",    new[] { "Golden Ace Casino: bets accepted until your very last chip! Luck loves the brave.", "Казино «Золотой туз»: ставки принимаются до последней фишки! Удача любит смелых." } },
+        { "radio.tip_watched",  new[] { "Today's handy tip: if it feels like someone is watching you — relax. It's all in your head. Probably.", "Рубрика «Полезный совет»: если вам кажется, что за вами следят, — расслабьтесь. Вам кажется. Наверное." } },
+        { "radio.music",        new[] { "And now, our hit of the week — \"Everything Will Be Fine\"! …Oh, the tape got chewed. Well, you get the idea.", "А теперь — хит недели, «Всё будет хорошо»! …Ой, кассету зажевало. Ну, вы поняли." } },
+
+        // Мысли героя
+        { "hero.wake_1",        new[] { "My head is splitting… Where am I?", "Голова раскалывается… Где я?" } },
+        { "hero.wake_2",        new[] { "A chain on my leg. Great. So they found me after all.", "Цепь на ноге. Отлично. Значит, всё-таки нашли." } },
+        { "hero.cabinet",       new[] { "A key… That easy? Who keeps the key to a chain in a cabinet with a code lock?", "Ключ… Неужели так просто? Кто вообще хранит ключ от цепи в шкафу с кодом?" } },
+        { "hero.key",           new[] { "Free. Well, almost.", "Свободен. Ну, почти." } },
+        { "hero.lights",        new[] { "A card behind a lever. Somebody really likes hide-and-seek.", "Карта за рычагом. Кто-то очень любит прятки." } },
+        { "hero.clock",         new[] { "A stash inside a clock… This isn't a cell, it's some kind of quest.", "Тайник в часах… Это не камера, а какой-то квест." } },
+        { "hero.door",          new[] { "It opened. Too easy. Do they actually want me to get out?", "Открылась. Слишком просто. Они что, хотят, чтобы я вышел?" } },
+        { "hero.card",          new[] { "King of spades. Somebody left it here just for me.", "Король пик. Его оставили здесь специально для меня." } },
+        { "hero.forgot_card",   new[] { "Wait. That card back there… I shouldn't leave it.", "Стоп. Та карта… Не стоит её оставлять." } },
     };
 
     public static string T(string key)
