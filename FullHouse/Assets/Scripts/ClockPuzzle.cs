@@ -21,7 +21,11 @@ public class ClockPuzzle : MonoBehaviour
     public Transform caseDoorHinge;
     public float caseDoorOpenAngle = -110f;
 
-    [Header("Записка в корпусе (появляется после решения)")]
+    [Header("Потайной ящичек под корпусом (выезжает после решения, внутри — карта)")]
+    public Transform secretDrawer;
+    public float drawerTravel = 0.2f;
+
+    [Header("Карта в ящичке (появляется после решения)")]
     public GameObject noteItemObject;
     public ClickableNote noteScript;
 
@@ -201,6 +205,21 @@ public class ClockPuzzle : MonoBehaviour
             t += Time.deltaTime / 0.9f;
             float e = 1f - Mathf.Pow(1f - Mathf.Clamp01(t), 3f);
             caseDoorHinge.localRotation = Quaternion.Slerp(from, to, e);
+            yield return null;
+        }
+        if (secretDrawer != null) yield return OpenDrawer();
+    }
+
+    // Потайной ящичек под корпусом выезжает вперёд — внутри карта.
+    private System.Collections.IEnumerator OpenDrawer()
+    {
+        yield return new WaitForSeconds(0.3f);
+        Vector3 from = secretDrawer.localPosition, to = from + Vector3.forward * drawerTravel;
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / 0.7f;
+            secretDrawer.localPosition = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
             yield return null;
         }
     }
