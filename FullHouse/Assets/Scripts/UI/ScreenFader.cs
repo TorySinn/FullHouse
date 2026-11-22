@@ -36,6 +36,12 @@ public class ScreenFader : MonoBehaviour
         StartCoroutine(Fade(group.alpha, 1f, done));
     }
 
+    public void FadeIn(System.Action done = null)
+    {
+        StopAllCoroutines();
+        StartCoroutine(Fade(group.alpha, 0f, done));
+    }
+
     // Мгновенно: true — чёрный экран, false — сцена видна.
     public void SetBlack(bool black)
     {

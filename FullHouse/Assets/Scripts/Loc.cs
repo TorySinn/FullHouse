@@ -103,6 +103,15 @@ public static class Loc
         { "hero.casino_1",      new[] { "No… That's impossible. It's the same hall.", "Это невозможно… Это же тот самый зал." } },
         { "hero.casino_2",      new[] { "Everything's exactly like that night. Too exactly.", "Всё точь-в-точь как в ту ночь. Слишком точно." } },
 
+        // Вступительная катсцена
+        { "intro.1",            new[] { "The last stack. Everything I have left.", "Последняя стопка. Всё, что у меня осталось." } },
+        { "intro.2",            new[] { "Come on… Seventeen. Just once.", "Ну же… Семнадцать. Хоть раз." } },
+        { "intro.3",            new[] { "Twenty-five. Right next to it.", "Двадцать пять. Совсем рядом." } },
+        { "intro.4",            new[] { "That wasn't my money. It was Mr. K's money.", "Это были не мои деньги. Это были деньги господина К." } },
+        { "intro.5",            new[] { "They're already here.", "Они уже здесь." } },
+        { "intro.6",            new[] { "Wait! I'll pay it all back! I swear!", "Подождите! Я всё верну! Клянусь!" } },
+        { "intro.skip",         new[] { "[Space] — skip", "[Пробел] — пропустить" } },
+
         // Бар: «Что я пил в ту ночь?»
         { "casino.menu",        new[] { "Cocktail menu", "Меню коктейлей" } },
         { "casino.menu_sign",   new[] { "COCKTAILS", "КОКТЕЙЛИ" } },

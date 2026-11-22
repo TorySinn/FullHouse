@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     [Header("Сцена первой локации")]
-    public string gameSceneName = "SampleScene";
+    public string gameSceneName = "Intro";   // катсцена, она сама грузит первую комнату
 
     [Header("Кнопки")]
     public Button newGameButton;
@@ -52,7 +52,7 @@ public class MainMenuController : MonoBehaviour
         if (starting) return;
         starting = true;
         GameProgress.NewGame(); // новая игра — карты в руке сбрасываются
-        // Между меню и игрой будет катсцена: она запускается уже в сцене уровня (IntroSequence).
+        // Меню → катсцена Intro (IntroCutscene) → первая комната.
         if (ScreenFader.Instance != null) ScreenFader.Instance.FadeOut(() => SceneManager.LoadScene(gameSceneName));
         else SceneManager.LoadScene(gameSceneName);
     }

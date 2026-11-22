@@ -285,7 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e76904bc2314ad41b8a9aa1c56c5ce4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  gameSceneName: SampleScene
+  gameSceneName: Intro
   newGameButton: {fileID: 2131124662}
   settingsButton: {fileID: 2087056987}
   exitButton: {fileID: 1740059505}
