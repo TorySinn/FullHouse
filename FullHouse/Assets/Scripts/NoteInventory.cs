@@ -20,15 +20,17 @@ public class NoteInventory : MonoBehaviour
     public TMP_Text[] slotLabels;
     public TMP_Text titleText;
     public TMP_Text bodyText;
-    public TMP_Text cardsText;          // строка «Карты в руке: K♠ ? ? ? ?»
+    public TMP_Text cardsText;          // подпись «Карты в руке:»
     public int handSize = 5;            // фулл-хаус — пять карт
+    public UICardView bigCard;          // крупная карта, если выбранная находка — карта
+    public UICardView[] handCards;      // маленькие карты «в руке»; ненайденные — рубашкой вверх
 
     [Header("Цвета слотов")]
     public Color slotNormal = new Color(0.16f, 0.13f, 0.09f, 1f);
     public Color slotSelected = new Color(0.36f, 0.28f, 0.17f, 1f);
     public Color slotEmpty = new Color(0.10f, 0.09f, 0.08f, 1f);
 
-    private class Entry { public string id, titleKey; public System.Func<string> content; }
+    private class Entry { public string id, titleKey, cardId; public System.Func<string> content; }
     private readonly List<Entry> entries = new List<Entry>();
     private int selected = -1;
 
@@ -67,17 +69,19 @@ public class NoteInventory : MonoBehaviour
 
     public int Count => entries.Count;
 
-    public void Add(string id, string titleKey, System.Func<string> content)
+    // cardId — если находка является игральной картой (показывается картой, а не текстом).
+    public void Add(string id, string titleKey, System.Func<string> content, string cardId = null)
     {
         int index = entries.FindIndex(e => e.id == id);
         if (index < 0)
         {
-            entries.Add(new Entry { id = id, titleKey = titleKey, content = content });
+            entries.Add(new Entry { id = id, titleKey = titleKey, content = content, cardId = cardId });
             index = entries.Count - 1;
         }
         else
         {
             entries[index].content = content;
+            entries[index].cardId = cardId;
         }
         Refresh();
         Open(index);
@@ -102,15 +106,22 @@ public class NoteInventory : MonoBehaviour
     {
         if (counterText != null) counterText.text = Loc.F("inv.counter", entries.Count, totalNotes);
 
-        if (cardsText != null)
+        if (cardsText != null) cardsText.text = Loc.T("inv.cards");
+        if (handCards != null)
         {
-            var sb = new System.Text.StringBuilder();
-            for (int i = 0; i < handSize; i++)
+            for (int i = 0; i < handCards.Length; i++)
             {
-                if (i > 0) sb.Append("   ");
-                sb.Append(i < GameProgress.CollectedCards.Count ? Cards.Display(GameProgress.CollectedCards[i]) : "<color=#5a554c>?</color>");
+                if (handCards[i] == null) continue;
+                if (i < GameProgress.CollectedCards.Count) handCards[i].SetCard(GameProgress.CollectedCards[i]);
+                else handCards[i].SetHidden();
             }
-            cardsText.text = Loc.F("inv.cards", sb.ToString());
+        }
+
+        string selectedCard = selected >= 0 ? entries[selected].cardId : null;
+        if (bigCard != null)
+        {
+            bigCard.gameObject.SetActive(!string.IsNullOrEmpty(selectedCard));
+            if (!string.IsNullOrEmpty(selectedCard)) bigCard.SetCard(selectedCard);
         }
 
         if (titleText != null && bodyText != null)
@@ -118,7 +129,7 @@ public class NoteInventory : MonoBehaviour
             if (selected >= 0)
             {
                 titleText.text = Loc.T(entries[selected].titleKey);
-                bodyText.text = entries[selected].content();
+                bodyText.text = string.IsNullOrEmpty(selectedCard) ? entries[selected].content() : "";
             }
             else
             {

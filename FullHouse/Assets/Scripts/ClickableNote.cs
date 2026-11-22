@@ -47,7 +47,10 @@ public class ClickableNote : MonoBehaviour
     {
         if (NoteInventory.Instance != null)
         {
-            NoteInventory.Instance.Add(noteId, noteTitleKey, content);
+            // Если это игральная карта — в инвентаре она показывается картой.
+            var card = GetComponent<PlayingCardView>();
+            string cardId = card != null ? card.cardId : null;
+            NoteInventory.Instance.Add(noteId, noteTitleKey, content, cardId);
         }
         gameObject.SetActive(false);
     }

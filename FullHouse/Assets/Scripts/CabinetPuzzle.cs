@@ -20,6 +20,9 @@ public class CabinetPuzzle : MonoBehaviour
     public GameObject noteItemObject; 
     public ClickableNote noteScript;
 
+    [Header("Нацарапанное время для часов (на задней стенке шкафа)")]
+    public ScratchedText scratchedTime;
+
     [Header("Ключ от цепи (появляется в шкафу после решения)")]
     public GameObject chainKeyObject;
 
@@ -165,8 +168,13 @@ public class CabinetPuzzle : MonoBehaviour
         if (noteScript != null)
         {
             string symbol = symbolForDoor;
-            // Карта из шкафа; на обороте нацарапано время для часов.
-            noteScript.SetNoteContent(() => Cards.BigDisplay(symbol) + "\n\n" + Loc.F("card.back_time", timeText));
+            noteScript.SetNoteContent(() => Cards.BigDisplay(symbol));
+        }
+
+        // Время для часов нацарапано на задней стенке шкафа.
+        if (scratchedTime != null)
+        {
+            scratchedTime.SetText(timeText);
         }
     }
 

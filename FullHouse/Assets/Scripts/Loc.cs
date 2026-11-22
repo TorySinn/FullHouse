@@ -49,10 +49,9 @@ public static class Loc
         { "card.cabinet",       new[] { "Card from the cabinet", "Карта из шкафа" } },
         { "card.lights",        new[] { "Card from behind the lever", "Карта из-за рычага" } },
         { "card.clock",         new[] { "Card from the clock", "Карта из часов" } },
-        { "card.back_time",     new[] { "Scratched on the back: {0}", "На обороте нацарапано: {0}" } },
         { "note.card",          new[] { "Card: {0}", "Карта: {0}" } },
         { "note.time",          new[] { "Time: {0}", "Время: {0}" } },
-        { "inv.cards",          new[] { "Cards in hand:   {0}", "Карты в руке:   {0}" } },
+        { "inv.cards",          new[] { "Cards in hand:", "Карты в руке:" } },
         { "hint.card_found",    new[] { "You found a card: {0}", "Найдена карта: {0}" } },
 
         // Сюжетные записки
