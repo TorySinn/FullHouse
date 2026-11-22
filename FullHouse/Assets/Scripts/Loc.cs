@@ -102,6 +102,48 @@ public static class Loc
         { "casino.welcome",     new[] { "Welcome\nback!", "Добро пожаловать\nобратно!" } },
         { "hero.casino_1",      new[] { "No… That's impossible. It's the same hall.", "Это невозможно… Это же тот самый зал." } },
         { "hero.casino_2",      new[] { "Everything's exactly like that night. Too exactly.", "Всё точь-в-точь как в ту ночь. Слишком точно." } },
+
+        // Бар: «Что я пил в ту ночь?»
+        { "casino.menu",        new[] { "Cocktail menu", "Меню коктейлей" } },
+        { "casino.menu_sign",   new[] { "COCKTAILS", "КОКТЕЙЛИ" } },
+        { "bar.menu_line",      new[] { "<b>{0}</b> — {1} ........ ${2}", "<b>{0}</b> — {1} ........ ${2}" } },
+        { "note.bill",          new[] { "Bar bill", "Счёт из бара" } },
+        { "note.bill.text",     new[] {
+            "GOLDEN ACE — BAR\nTable {0}\n\nDrinks: {1}\nTotal: <i>(the numbers are soaked in whisky)</i>\n\n\"Put it on Mr. K's tab.\"",
+            "«ЗОЛОТОЙ ТУЗ» — БАР\nСтолик {0}\n\nНапитков: {1}\nИтого: <i>(цифры залиты виски)</i>\n\n«Запишите на господина К.»" } },
+        { "hero.glass",         new[] { "{0}. Did I drink this that night?", "{0}. Это я пил в ту ночь?" } },
+
+        { "glass.Highball",     new[] { "a tall highball glass", "высокий стакан-хайбол" } },
+        { "glass.Rocks",        new[] { "a low rocks glass", "низкий стакан-рокс" } },
+        { "glass.Martini",      new[] { "a cone cocktail glass", "коктейльный бокал-конус" } },
+        { "glass.Wine",         new[] { "a wine glass", "винный бокал" } },
+        { "glass.Flute",        new[] { "a champagne flute", "узкий бокал-флюте" } },
+        { "glass.Coupe",        new[] { "a wide coupe", "широкая чаша-купе" } },
+        { "glass.Shot",         new[] { "a shot glass", "стопка" } },
+        { "glass.Mug",          new[] { "a beer mug", "пивная кружка" } },
+
+        { "garnish.Olive",      new[] { "olive", "оливка" } },
+        { "garnish.Lemon",      new[] { "lemon slice", "долька лимона" } },
+        { "garnish.Cherry",     new[] { "cherry", "вишня" } },
+        { "garnish.Umbrella",   new[] { "paper umbrella", "бумажный зонтик" } },
+        { "garnish.Mint",       new[] { "mint", "мята" } },
+        { "garnish.Ice",        new[] { "ice", "лёд" } },
+        { "garnish.Straw",      new[] { "straw", "трубочка" } },
+
+        { "drink.martini",      new[] { "Dry Martini", "Сухой мартини" } },
+        { "drink.cosmo",        new[] { "Cosmopolitan", "Космополитен" } },
+        { "drink.oldfashioned", new[] { "Old Fashioned", "Олд фэшн" } },
+        { "drink.whisky",       new[] { "Whisky on the rocks", "Виски со льдом" } },
+        { "drink.mojito",       new[] { "Mojito", "Мохито" } },
+        { "drink.lagoon",       new[] { "Blue Lagoon", "Голубая лагуна" } },
+        { "drink.gintonic",     new[] { "Gin & Tonic", "Джин-тоник" } },
+        { "drink.longisland",   new[] { "Long Island", "Лонг-Айленд" } },
+        { "drink.champagne",    new[] { "Champagne", "Шампанское" } },
+        { "drink.wine",         new[] { "Red wine", "Красное вино" } },
+        { "drink.tequila",      new[] { "Tequila shot", "Текила" } },
+        { "drink.manhattan",    new[] { "Manhattan", "Манхэттен" } },
+        { "drink.daiquiri",     new[] { "Daiquiri", "Дайкири" } },
+        { "drink.beer",         new[] { "Draft beer", "Разливное пиво" } },
     };
 
     public static string T(string key)
