@@ -7,6 +7,7 @@ public class SeatSpot : MonoBehaviour
     public Transform lookTarget;          // куда смотреть сидя (центр поля, бокалы)
     public float eyeHeight = 1.25f;       // глаза сидящего героя
     public float standUpDistance = 0.75f; // встаёт позади стула
+    public float leanIn = 0.08f;          // насколько сидящий ближе к столу, чем центр сиденья
     public float clickDistance = 2.6f;
     public string hintKey = "";
 
@@ -30,7 +31,8 @@ public class SeatSpot : MonoBehaviour
         Vector3 standAt = seat - flat * standUpDistance;
         standAt.y = player.transform.position.y;
 
-        player.Sit(new Vector3(seat.x, player.transform.position.y, seat.z) - flat * 0.08f, eyeHeight, standAt);
+        seat += flat * leanIn;
+        player.Sit(new Vector3(seat.x, player.transform.position.y, seat.z), eyeHeight, standAt);
 
         var look2 = cam.GetComponent<CameraLookController>();
         if (look2 != null)

@@ -20,6 +20,7 @@ public class NoteInventory : MonoBehaviour
     public TMP_Text[] slotLabels;
     public TMP_Text titleText;
     public TMP_Text bodyText;
+    public ScrollRect bodyScroll;        // длинные записки (меню коктейлей) листаются колёсиком
     public TMP_Text cardsText;          // подпись «Карты в руке:»
     public int handSize = 5;            // фулл-хаус — пять карт
     public UICardView bigCard;          // крупная карта, если выбранная находка — карта
@@ -110,6 +111,11 @@ public class NoteInventory : MonoBehaviour
     {
         selected = index >= 0 && index < entries.Count ? index : -1;
         Refresh();
+        if (bodyScroll != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            bodyScroll.verticalNormalizedPosition = 1f;   // новая записка — с начала
+        }
     }
 
     private void OnLanguageChanged() => Refresh();

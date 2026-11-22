@@ -20,9 +20,11 @@ public class BlackjackPuzzle : MonoBehaviour
     public TMP_FontAsset font;
     public GameObject cardPrefab;          // бланк карты художника (PlayingCard), без него — заглушки
 
-    public Vector3 playerCardsAt = new Vector3(-0.06f, 0.9065f, -0.35f);
-    public Vector3 dealerCardsAt = new Vector3(-0.08f, 0.9065f, 0.22f);
-    public Vector3 cardStep = new Vector3(0.075f, 0.0007f, 0.01f);
+    public Vector3 playerCardsAt = new Vector3(-0.09f, 0.9058f, -0.36f);
+    public Vector3 dealerCardsAt = new Vector3(-0.11f, 0.9058f, 0.2f);
+    public Vector3 cardStep = new Vector3(0.11f, 0.0007f, 0.012f);
+    [Tooltip("Карты на столе крупнее настоящих, чтобы их было видно со стула")]
+    public float tableCardScale = 1.5f;
 
     public bool HitIsCorrect { get; private set; }
     public bool Solved { get; private set; }
@@ -183,15 +185,17 @@ public class BlackjackPuzzle : MonoBehaviour
     {
         var from = transform.InverseTransformPoint(marked.transform.position);
         Destroy(marked);
-        var c = MakeCard(markedId, from, true, yaw);
+        var c = MakeCard(markedId, from, true, yaw, 1f);
         cards.Add(c);
         var to = slot;
         for (float t = 0; t < 1f; t += Time.deltaTime / 0.45f)
         {
+            c.transform.localScale = Vector3.one * Mathf.Lerp(1f, tableCardScale, t);
             c.transform.localPosition = Vector3.Lerp(from, to, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 0.06f;
             yield return null;
         }
         c.transform.localPosition = to;
+        c.transform.localScale = Vector3.one * tableCardScale;
         markedId = CardFor(Values[Random.Range(0, Values.Length)]);
         marked = MakeMarked(markedId);
     }
@@ -228,7 +232,7 @@ public class BlackjackPuzzle : MonoBehaviour
 
     private static Material backMat, faceMat;
 
-    private GameObject MakeCard(string id, Vector3 localPos, bool faceUp, float yaw)
+    private GameObject MakeCard(string id, Vector3 localPos, bool faceUp, float yaw, float scale = -1f)
     {
         if (backMat == null)
         {
@@ -260,6 +264,7 @@ public class BlackjackPuzzle : MonoBehaviour
         }
         root.transform.localPosition = localPos;
         root.transform.localRotation = Quaternion.Euler(0, yaw, faceUp ? 0 : 180f);
+        root.transform.localScale = Vector3.one * (scale > 0f ? scale : tableCardScale);
         return root;
     }
 
@@ -269,7 +274,7 @@ public class BlackjackPuzzle : MonoBehaviour
     private GameObject MakeMarked(string id)
     {
         if (deck == null) return new GameObject("Marked");
-        var root = MakeCard(id, Vector3.zero, false, 0f);
+        var root = MakeCard(id, Vector3.zero, false, 0f, 1f);   // в шузе — настоящего размера
         root.name = "MarkedTopCard";
         root.transform.SetParent(deck.parent, false);
         var deckR = deck.GetComponentInChildren<Renderer>();
