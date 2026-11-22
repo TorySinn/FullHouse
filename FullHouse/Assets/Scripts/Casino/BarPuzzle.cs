@@ -49,6 +49,26 @@ public class BarPuzzle : MonoBehaviour
     [Header("Модели художника (необязательно, индекс = GlassType / Garnish)")]
     public GameObject[] glassPrefabs;
     public GameObject[] garnishPrefabs;
+    public GameObject[] lipstickPrefabs;    // индекс = GlassType
+    public GameObject liquidPrefab;
+
+    private static Color DrinkColor(string key)
+    {
+        switch (key)
+        {
+            case "wine":        return new Color(0.32f, 0.02f, 0.05f, 0.85f);
+            case "cosmo":       return new Color(0.85f, 0.25f, 0.4f, 0.7f);
+            case "lagoon":      return new Color(0.1f, 0.45f, 0.85f, 0.7f);
+            case "mojito":      return new Color(0.75f, 0.9f, 0.6f, 0.45f);
+            case "beer":        return new Color(0.85f, 0.6f, 0.15f, 0.8f);
+            case "champagne":   return new Color(0.95f, 0.85f, 0.5f, 0.55f);
+            case "longisland":  return new Color(0.45f, 0.22f, 0.08f, 0.8f);
+            case "oldfashioned":
+            case "manhattan":   return new Color(0.55f, 0.2f, 0.06f, 0.8f);
+            case "tequila":     return new Color(0.95f, 0.8f, 0.45f, 0.6f);
+            default:            return new Color(0.9f, 0.92f, 0.85f, 0.35f);   // мартини, джин, дайкири
+        }
+    }
 
     public int Answer { get; private set; }
     public int[] Prices { get; private set; }
@@ -129,6 +149,7 @@ public class BarPuzzle : MonoBehaviour
     {
         if (glassesRoot == null) return;
         for (int i = glassesRoot.childCount - 1; i >= 0; i--) Destroy(glassesRoot.GetChild(i).gameObject);
+        int lipstickOn = Random.Range(0, Ordered.Count);
 
         for (int i = 0; i < Ordered.Count; i++)
         {
@@ -142,16 +163,32 @@ public class BarPuzzle : MonoBehaviour
             var glassPrefab = Pick(glassPrefabs, (int)d.glass);
             if (glassPrefab != null)
             {
-                Instantiate(glassPrefab, go.transform, false);
+                // модель художника: украшения — в точки крепления (docs/BarGlasses.md)
+                var glass = Instantiate(glassPrefab, go.transform, false);
                 Profile(d.glass, out rimY, out rimR);
+                var gp = d.garnish != Garnish.None ? Pick(garnishPrefabs, (int)d.garnish) : null;
+                if (gp != null)
+                {
+                    var anchor = glass.transform.Find(d.garnish == Garnish.Lemon ? "Anchor_Rim" : "Anchor_Inside");
+                    Instantiate(gp, anchor != null ? anchor : glass.transform, false);
+                }
+                // остатки напитка той ночи
+                var liquidAnchor = glass.transform.Find("Anchor_Liquid");
+                if (liquidPrefab != null && liquidAnchor != null && d.garnish != Garnish.Ice)
+                {
+                    var disc = Instantiate(liquidPrefab, liquidAnchor, false);
+                    var block = new MaterialPropertyBlock();
+                    block.SetColor("_BaseColor", DrinkColor(d.key));
+                    foreach (var r in disc.GetComponentsInChildren<MeshRenderer>()) r.SetPropertyBlock(block);
+                }
+                // след помады — на одном бокале за прохождение (кто-то пил с героем?)
+                if (i == lipstickOn) { var lp = Pick(lipstickPrefabs, (int)d.glass); if (lp != null) Instantiate(lp, glass.transform, false); }
+                foreach (var c in glass.GetComponentsInChildren<Collider>()) Destroy(c);
             }
-            else BuildPlaceholderGlass(go.transform, d.glass, out rimY, out rimR);
-
-            if (d.garnish != Garnish.None)
+            else
             {
-                var gp = Pick(garnishPrefabs, (int)d.garnish);
-                if (gp != null) { var g = Instantiate(gp, go.transform, false); g.transform.localPosition = new Vector3(0, rimY, 0); }
-                else BuildPlaceholderGarnish(go.transform, d.garnish, rimY, rimR);
+                BuildPlaceholderGlass(go.transform, d.glass, out rimY, out rimR);
+                if (d.garnish != Garnish.None) BuildPlaceholderGarnish(go.transform, d.garnish, rimY, rimR);
             }
 
             var col = go.AddComponent<BoxCollider>();

@@ -18,6 +18,7 @@ public class BlackjackPuzzle : MonoBehaviour
     public ClickTarget hitButton, standButton, shoeTarget;
     public ClickableNote chip;
     public TMP_FontAsset font;
+    public GameObject cardPrefab;          // бланк карты художника (PlayingCard), без него — заглушки
 
     public Vector3 playerCardsAt = new Vector3(-0.06f, 0.9065f, -0.35f);
     public Vector3 dealerCardsAt = new Vector3(-0.08f, 0.9065f, 0.22f);
@@ -234,20 +235,35 @@ public class BlackjackPuzzle : MonoBehaviour
             backMat = NewMat(new Color(0.45f, 0.05f, 0.07f));
             faceMat = NewMat(new Color(0.95f, 0.93f, 0.86f));
         }
-        var root = new GameObject("Card_" + id);
-        root.transform.SetParent(transform, false);
-        root.transform.localPosition = localPos;
-        root.transform.localRotation = Quaternion.Euler(0, yaw, faceUp ? 0 : 180f);
-
-        Box(root.transform, "Back", new Vector3(0, -0.00015f, 0), new Vector3(0.063f, 0.0003f, 0.088f), backMat);
-        Box(root.transform, "Face", new Vector3(0, 0.00015f, 0), new Vector3(0.062f, 0.0003f, 0.087f), faceMat);
-
+        GameObject root;
         string suit = Cards.Suit(id);
         var col = suit == "H" || suit == "D" ? new Color(0.78f, 0.1f, 0.1f) : new Color(0.08f, 0.08f, 0.09f);
-        Label(root.transform, Cards.Rank(id), new Vector3(-0.018f, 0.00035f, 0.029f), 0.24f, col);
-        Label(root.transform, Cards.SuitSprite(suit), new Vector3(0, 0.00035f, -0.006f), 0.5f, col);
+        if (cardPrefab != null)
+        {
+            // модель художника: ранг и масть в углах, большая масть в центре (docs/PlayingCards.md)
+            root = Instantiate(cardPrefab, transform, false);
+            root.name = "Card_" + id;
+            string corner = Cards.Rank(id) + "\n<size=80%>" + Cards.SuitSprite(suit) + "</size>";
+            Label(root.transform, corner, FacePoint(0.088f, 0.885f), 0.085f, col);
+            var br = Label(root.transform, corner, FacePoint(0.912f, 0.115f), 0.085f, col);
+            br.transform.localRotation = Quaternion.Euler(90f, 180f, 0f);
+            Label(root.transform, Cards.SuitSprite(suit), FacePoint(0.5f, 0.5f), 0.27f, col);
+        }
+        else
+        {
+            root = new GameObject("Card_" + id);
+            root.transform.SetParent(transform, false);
+            Box(root.transform, "Back", new Vector3(0, -0.00015f, 0), new Vector3(0.063f, 0.0003f, 0.088f), backMat);
+            Box(root.transform, "Face", new Vector3(0, 0.00015f, 0), new Vector3(0.062f, 0.0003f, 0.087f), faceMat);
+            Label(root.transform, Cards.Rank(id), new Vector3(-0.018f, 0.00035f, 0.029f), 0.24f, col);
+            Label(root.transform, Cards.SuitSprite(suit), new Vector3(0, 0.00035f, -0.006f), 0.5f, col);
+        }
+        root.transform.localPosition = localPos;
+        root.transform.localRotation = Quaternion.Euler(0, yaw, faceUp ? 0 : 180f);
         return root;
     }
+
+    private static Vector3 FacePoint(float u, float v) => new Vector3((u - 0.5f) * 0.063f, 0.00018f, (v - 0.5f) * 0.088f);
 
     // Верхняя карта в шузе рубашкой вверх; в углу рубашки — крошечная процарапанная метка ранга.
     private GameObject MakeMarked(string id)
@@ -256,10 +272,12 @@ public class BlackjackPuzzle : MonoBehaviour
         var root = MakeCard(id, Vector3.zero, false, 0f);
         root.name = "MarkedTopCard";
         root.transform.SetParent(deck.parent, false);
-        root.transform.localPosition = deck.localPosition + Vector3.up * (deck.localScale.y * 0.5f + 0.0004f);
-        root.transform.localRotation = deck.localRotation * Quaternion.Euler(0, 0, 180f);
+        var deckR = deck.GetComponentInChildren<Renderer>();
+        float top = deckR != null ? deckR.bounds.max.y : deck.position.y + deck.lossyScale.y * 0.5f;
+        root.transform.position = new Vector3(deck.position.x, top + 0.0003f, deck.position.z);
+        root.transform.rotation = deck.rotation * Quaternion.Euler(0, 0, 180f);
         // метка — на рубашке (после переворота рубашка сверху): ставим текст поверх неё
-        var mark = Label(root.transform, Cards.Rank(id), new Vector3(0.015f, -0.00045f, 0.026f), 0.27f, new Color(0.9f, 0.8f, 0.55f));
+        var mark = Label(root.transform, Cards.Rank(id), new Vector3(0.015f, -0.0004f, 0.026f), 0.2f, new Color(0.95f, 0.85f, 0.55f));
         mark.transform.localRotation = Quaternion.Euler(-90f, 0f, 180f);
         return root;
     }
@@ -299,6 +317,7 @@ public class BlackjackPuzzle : MonoBehaviour
         t.alignment = TextAlignmentOptions.Center;
         t.textWrappingMode = TextWrappingModes.NoWrap;
         t.rectTransform.sizeDelta = new Vector2(0.06f, 0.04f);
+        t.lineSpacing = -25f;
         return g;
     }
 }
