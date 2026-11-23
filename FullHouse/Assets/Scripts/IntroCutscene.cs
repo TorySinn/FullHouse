@@ -40,6 +40,7 @@ public class IntroCutscene : MonoBehaviour
 
     IEnumerator Start()
     {
+        AimRake(rakeRestTarget);
         Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
         foreach (var s in silhouettes) if (s != null) s.gameObject.SetActive(false);
         if (doorwayLight != null) doorwayLight.enabled = false;
@@ -181,37 +182,63 @@ public class IntroCutscene : MonoBehaviour
         }
     }
 
-    // Крупье сгребает фишки к себе (к +Z стола) — и их нет.
+    // ---------- живой крупье (модель художника, docs/CroupierHuman.md) ----------
+
+    [Header("Крупье")]
+    public Transform rightHand;           // кость RightHand
+    public Transform rakeGrip;            // RightHand/RakeGrip, лопатка — дочерняя к нему
+    public float rakeLength = 1.14f;      // от рукояти до латунной лопатки
+    private Vector3 rakeRestTarget;       // куда лопатка смотрит в покое (сукно у крупье)
+
+    // Навести лопатку на точку стола: кисть поворачивается на цель, а палка скользит в кулаке
+    // ровно настолько, чтобы лопатка легла на эту точку (так крупье и работают — тянут палку сквозь руку).
+    private void AimRake(Vector3 target)
+    {
+        if (rake == null || rightHand == null || rakeGrip == null) return;
+        for (int i = 0; i < 4; i++)
+            rightHand.rotation = Quaternion.FromToRotation(rakeGrip.forward, target - rakeGrip.position) * rightHand.rotation;
+        // палка не уходит за кулак дальше чем на 35 см (иначе торчит из-за плеча)
+        float slide = Mathf.Max(Vector3.Distance(rakeGrip.position, target) - rakeLength, -0.35f);
+        rake.localPosition = new Vector3(0, 0, slide);
+    }
+
+    void Awake()
+    {
+        // в покое лопатка лежит на сукне перед крупье, к герою
+        if (heroChips != null && rakeGrip != null)
+        {
+            var toHero = -heroChips.parent.forward;
+            var p = rakeGrip.position + toHero * 0.95f;
+            p.y = heroChips.position.y + 0.012f;
+            rakeRestTarget = p;
+        }
+    }
+
+    // Крупье дотягивается лопаткой до стопки героя и сгребает её к себе — и её нет.
     private IEnumerator Rake(Transform chips, float time)
     {
         if (chips == null) yield break;
-        Vector3 a = chips.position, b = a + chips.parent.forward * 0.55f;
-        // лопатка тянется от крупье к стопке
-        Vector3 rakeHome = rake != null ? rake.position : a;
-        Vector3 rakeAtChips = a + chips.parent.forward * 0.06f;
-        if (rake != null)
-            for (float t = 0; t < 1f; t += Time.deltaTime / 0.8f)
-            {
-                rake.position = Vector3.Lerp(rakeHome, rakeAtChips, Mathf.SmoothStep(0, 1, t));
-                yield return null;
-            }
-        // и сгребает её к себе
+        Vector3 a = chips.position, b = a + chips.parent.forward * 0.3f;
+        Vector3 felt = Vector3.up * 0.012f;
+        Vector3 behind = a + chips.parent.forward * 0.05f + felt;          // лопатка ложится за стопку
+        for (float t = 0; t < 1f; t += Time.deltaTime / 0.9f)
+        {
+            AimRake(Vector3.Lerp(rakeRestTarget, behind, Mathf.SmoothStep(0, 1, t)));
+            yield return null;
+        }
         for (float t = 0; t < 1f; t += Time.deltaTime / time)
         {
             float k = Mathf.SmoothStep(0, 1, t);
             chips.position = Vector3.Lerp(a, b, k);
-            if (rake != null) rake.position = Vector3.Lerp(rakeAtChips, rakeAtChips + (b - a), k);
+            AimRake(Vector3.Lerp(behind, b + chips.parent.forward * 0.05f + felt, k));
             yield return null;
         }
         chips.gameObject.SetActive(false);
-        if (rake != null)
+        Vector3 from = b + chips.parent.forward * 0.05f + felt;
+        for (float t = 0; t < 1f; t += Time.deltaTime / 0.7f)
         {
-            Vector3 from = rake.position;
-            for (float t = 0; t < 1f; t += Time.deltaTime / 0.6f)
-            {
-                rake.position = Vector3.Lerp(from, rakeHome, Mathf.SmoothStep(0, 1, t));
-                yield return null;
-            }
+            AimRake(Vector3.Lerp(from, rakeRestTarget, Mathf.SmoothStep(0, 1, t)));
+            yield return null;
         }
     }
 
