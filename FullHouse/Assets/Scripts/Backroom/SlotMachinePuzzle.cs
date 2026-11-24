@@ -187,13 +187,28 @@ public class SlotMachinePuzzle : MonoBehaviour
 
     private void ShowPrize()
     {
-        if (thankYouCard != null) thankYouCard.SetActive(true);
+        if (thankYouCard != null)
+        {
+            thankYouCard.SetActive(true);
+            // открытка стоит у задней стенки лотка, надписью к игроку
+            thankYouCard.transform.localPosition = new Vector3(0f, 0.046f, 0.03f);
+            thankYouCard.transform.localRotation = Quaternion.Euler(60f, 0f, 0f) * Quaternion.Euler(0f, 180f, 0f);
+            // надпись была выключена вместе с открыткой — пересобрать её сразу
+            foreach (var t in thankYouCard.GetComponentsInChildren<TMPro.TMP_Text>(true))
+            {
+                var lt = t.GetComponent<LocalizedText>();
+                if (lt != null) lt.Refresh();
+                t.transform.localPosition = new Vector3(0f, 0.006f, 0f);   // над изогнутой поверхностью открытки
+                t.ForceMeshUpdate();
+            }
+        }
         if (prizeCardPrefab != null && payoutTray != null)
         {
             var c = Instantiate(prizeCardPrefab, payoutTray, false);
             c.name = "PrizeCard_" + prizeCard;
-            c.transform.localPosition = new Vector3(0.02f, 0.0075f, 0.06f);
-            c.transform.localRotation = Quaternion.Euler(0f, 160f, 0f);
+            // карта стоит, прислонившись к задней стенке лотка, лицом к игроку
+            c.transform.localPosition = new Vector3(0f, 0.0075f, 0.10f);   // K♦ лежит перед открыткой, поперёк лотка
+            c.transform.localRotation = Quaternion.Euler(0f, 270f, 0f);
             var view = c.GetComponentInChildren<PlayingCardView>();
             if (view != null) view.SetCard(prizeCard);
             if (c.GetComponentInChildren<Collider>() == null)
