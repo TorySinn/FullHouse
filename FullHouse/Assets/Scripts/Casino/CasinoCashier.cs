@@ -10,12 +10,14 @@ public class CasinoCashier : MonoBehaviour
     public Vector3 hingeLocal;           // петля в координатах кассы
     public float openAngle = -100f;
     public ClickTarget doorTarget;
+    public string lockedLineKey = "hero.cashier_locked";
+    public string openLineKey = "hero.cashier_open";
 
     private bool open;
 
     void Start()
     {
-        if (doorTarget != null) doorTarget.onClick = () => { if (!open) Hero.Think("hero.cashier_locked"); };
+        if (doorTarget != null) doorTarget.onClick = () => { if (!open) Hero.Think(lockedLineKey); };
     }
 
     void Update()
@@ -27,7 +29,7 @@ public class CasinoCashier : MonoBehaviour
     {
         open = true;
         yield return new WaitForSeconds(1.5f);
-        Hero.Think("hero.cashier_open");
+        Hero.Think(openLineKey);
         var hinge = transform.TransformPoint(hingeLocal);
         float done = 0f;
         while (done < 1f)
