@@ -137,18 +137,67 @@ public class SlotMachinePuzzle : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         var round = BackroomRound.Instance;
         bool combo = round != null && Shown[0] == round.Combo[0] && Shown[1] == round.Combo[1] && Shown[2] == round.Combo[2];
-        if (combo && round.Machine == number)
+        if (combo && round.Machine == number && round.HasKToken)
         {
             yield return Win();
         }
+        else if (combo && round.Machine == number)
+        {
+            // «почти»: лампочки вспыхивают и гаснут — автомат ждал другой жетон
+            for (int k = 0; k < 4; k++)
+            {
+                if (bulbMat != null) bulbMat.SetColor(Emission, k % 2 == 0 ? bulbBase * 3f : bulbBase * 0.05f);
+                yield return new WaitForSeconds(0.12f);
+            }
+            if (bulbMat != null) bulbMat.SetColor(Emission, bulbBase);
+            Hero.Think("hero.slot_almost");
+            busy = false;
+            if (round.Tokens == 0) TokenSupply.Instance?.OnOutOfTokens();
+        }
+        else if (combo)
+        {
+            yield return Siren();
+            busy = false;
+            TokenSupply.Instance?.OnOutOfTokens();
+        }
         else
         {
-            if (combo) Hero.Think("hero.slot_wrong_machine");
+            if (Shown[0] == Shown[1] && Shown[1] == Shown[2]) Hero.Think("hero.slot_three");
             else if (Shown[0] == Shown[1] && Shown[1] == Shown[2]) Hero.Think("hero.slot_three");
             else Hero.Think(Random.value < 0.5f ? "hero.slot_lose1" : "hero.slot_lose2");
             busy = false;
             if (round != null && round.Tokens == 0) TokenSupply.Instance?.OnOutOfTokens();
         }
+    }
+
+    // Комбинация с табло на чужом автомате: сирена, весь свет гаснет, мигает только этот автомат красным,
+    // жетоны сгорают. (Звук сирены — когда в проекте появится аудио.)
+    private IEnumerator Siren()
+    {
+        var round = BackroomRound.Instance;
+        var lights = FindObjectsByType<Light>(FindObjectsSortMode.None);
+        var saved = new float[lights.Length];
+        for (int i = 0; i < lights.Length; i++) { saved[i] = lights[i].intensity; lights[i].intensity = 0f; }
+        Color amb = RenderSettings.ambientLight;
+        RenderSettings.ambientLight = amb * 0.15f;
+
+        var red = new GameObject("SirenLight").AddComponent<Light>();
+        red.type = LightType.Point; red.color = new Color(1f, 0.05f, 0.05f); red.range = 6f; red.shadows = LightShadows.None;
+        red.transform.position = transform.position + transform.forward * 0.6f + Vector3.up * 2.2f;
+        Hero.Think("hero.slot_siren");
+        for (float t = 0f; t < 5f; t += Time.deltaTime)
+        {
+            float on = Mathf.Sin(t * 12f) > 0f ? 1f : 0f;
+            red.intensity = 6f * on;
+            if (bulbMat != null) bulbMat.SetColor(Emission, new Color(1f, 0.05f, 0.05f) * 4f * on);
+            yield return null;
+        }
+        Destroy(red.gameObject);
+        if (bulbMat != null) bulbMat.SetColor(Emission, bulbBase);
+        for (int i = 0; i < lights.Length; i++) if (lights[i] != null) lights[i].intensity = saved[i];
+        RenderSettings.ambientLight = amb;
+        if (round != null) round.BurnTokens();
+        Hero.Think("hero.slot_burned");
     }
 
     private IEnumerator Win()

@@ -24,6 +24,9 @@ public class JackpotBoardFlash : MonoBehaviour
     private Renderer[] bulbs;
     private bool[] dead;
     private Renderer[] symbols;
+    public bool oneAtATime = true;
+    private readonly System.Collections.Generic.List<int> queue = new System.Collections.Generic.List<int>();
+    public int LastShownSlot { get; private set; } = -1;
     private Renderer[] frames = new Renderer[3];
     private MaterialPropertyBlock block;
     private bool showing;
@@ -133,8 +136,31 @@ public class JackpotBoardFlash : MonoBehaviour
         if (boardLight != null) boardLight.intensity = baseLight * 1.8f;
         SetBulbs(i => 1.8f);
         if (title != null) title.enabled = false;
-        foreach (var s in symbols) s.enabled = true;
-        foreach (var f in frames) if (f != null) f.enabled = true;
+        // За один показ — один символ на своём месте; остальные рамки тусклые и пустые.
+        // Места идут в случайном порядке, каждые три показа — все три символа.
+        if (oneAtATime)
+        {
+            if (queue.Count == 0)
+            {
+                queue.AddRange(new[] { 0, 1, 2 });
+                for (int i = 0; i < 3; i++) { int r = Random.Range(i, 3); (queue[i], queue[r]) = (queue[r], queue[i]); }
+            }
+            LastShownSlot = queue[0]; queue.RemoveAt(0);
+            for (int i = 0; i < 3; i++)
+            {
+                symbols[i].enabled = i == LastShownSlot;
+                if (frames[i] != null)
+                {
+                    frames[i].enabled = true;
+                    frames[i].sharedMaterial.SetColor("_BaseColor", i == LastShownSlot ? frameColor : frameColor * 0.18f);
+                }
+            }
+        }
+        else
+        {
+            foreach (var s in symbols) s.enabled = true;
+            foreach (var f in frames) if (f != null) f.enabled = true;
+        }
         TimesShown++;
         // первый раз, когда герой смотрит на табло во время показа, — подсказка, что это и есть комбинация
         var cam = Camera.main;

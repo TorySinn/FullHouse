@@ -27,6 +27,10 @@ public class BackroomRound : MonoBehaviour
     public int Tokens { get; private set; }
     public int Rating { get; private set; }
     public bool Won { get; set; }
+    public bool HasKToken { get; set; }       // золотой жетон «К» из размена — без него джекпот не платят
+
+    // Сирена за ложный джекпот — все жетоны сгорают.
+    public void BurnTokens() { Tokens = 0; ShowTokens(); }
 
     public event System.Action RatingChanged;
 

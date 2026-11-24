@@ -1,8 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
-// Жетоны: стаканчик у автомата №4 (герой с ним «проснулся») и горстка в лотке кассы.
-// Когда жетоны кончаются, касса молча выдаёт новые — шторка поднимается и опускается.
+// Жетоны: стаканчик у автомата №4 (герой с ним «проснулся»), горстка в лотке кассы и жетоны,
+// рассыпанные по полу. Когда жетоны кончаются, касса молча выдаёт новые — шторка поднимается.
+// Размен: клик по окошку кассы с exchangeCost жетонами — шторка поднимается, в лотке золотой
+// жетон «К». Только с ним автомат платит джекпот (SlotMachinePuzzle).
 public class TokenSupply : MonoBehaviour
 {
     public static TokenSupply Instance { get; private set; }
@@ -12,11 +14,20 @@ public class TokenSupply : MonoBehaviour
     public int cupAmount = 5;
     public ClickTarget[] boothTokens;     // жетоны в лотке кассы (любой клик — забрать все)
     public int boothAmount = 3;
+    public ClickTarget[] floorTokens;     // рассыпанные по полу, по одному
     public Transform shutter;             // шторка окошка кассы (поднимается на 0.35 по Y)
+
+    [Header("Размен на жетон «К»")]
+    public ClickTarget window;            // окошко кассы
+    public int exchangeCost = 5;
+    public ClickTarget goldToken;         // в лотке кассы, выключен до размена
 
     private bool cupTaken;
     private bool boothAvailable = true;
     private bool refilling;
+    private bool exchanging;
+    private bool goldGiven;
+    private bool floorLineSaid;
 
     void Awake() { Instance = this; }
     void OnDestroy() { if (Instance == this) Instance = null; }
@@ -25,6 +36,11 @@ public class TokenSupply : MonoBehaviour
     {
         if (cup != null) { cup.maxDistance = 3f; cup.onClick = TakeCup; }
         foreach (var t in boothTokens) if (t != null) { t.maxDistance = 3f; t.onClick = TakeBooth; }
+        if (floorTokens != null)
+            foreach (var t in floorTokens)
+                if (t != null) { var tok = t; tok.maxDistance = 3f; tok.onClick = () => TakeFloor(tok); }
+        if (window != null) { window.maxDistance = 3f; window.onClick = Exchange; }
+        if (goldToken != null) { goldToken.maxDistance = 3f; goldToken.onClick = TakeGold; goldToken.gameObject.SetActive(false); }
     }
 
     private void TakeCup()
@@ -45,6 +61,49 @@ public class TokenSupply : MonoBehaviour
         Hero.Think("hero.tokens_booth");
     }
 
+    private void TakeFloor(ClickTarget t)
+    {
+        t.gameObject.SetActive(false);
+        BackroomRound.Instance?.AddTokens(1);
+        if (!floorLineSaid) { floorLineSaid = true; Hero.Think("hero.tokens_floor"); }
+    }
+
+    private void Exchange()
+    {
+        var round = BackroomRound.Instance;
+        if (round == null || exchanging) return;
+        if (goldGiven) { Hero.Think(round.HasKToken ? "hero.exchange_done" : "hero.exchange_take"); return; }
+        if (round.Tokens < exchangeCost) { Hero.Think(() => Loc.F("hero.exchange_need", exchangeCost, round.Tokens)); return; }
+        StartCoroutine(ExchangeRoutine());
+    }
+
+    private IEnumerator ExchangeRoutine()
+    {
+        exchanging = true;
+        var round = BackroomRound.Instance;
+        for (int i = 0; i < exchangeCost; i++) round.UseToken();
+        Hero.Think("hero.exchange_in");
+        yield return new WaitForSeconds(1.2f);
+        yield return MoveShutter(true);
+        if (goldToken != null) goldToken.gameObject.SetActive(true);
+        goldGiven = true;
+        yield return new WaitForSeconds(0.8f);
+        yield return MoveShutter(false);
+        exchanging = false;
+    }
+
+    private void TakeGold()
+    {
+        var round = BackroomRound.Instance;
+        if (round == null) return;
+        round.HasKToken = true;
+        goldToken.gameObject.SetActive(false);
+        if (NoteInventory.Instance != null)
+            NoteInventory.Instance.Add("ktoken", "note.ktoken", () => Loc.T("note.ktoken.text"));
+        Hero.Think("hero.ktoken");
+        round.RaiseRating(87);
+    }
+
     // Жетоны кончились: если в стаканчике ещё есть — подсказка, иначе касса выдаёт новые.
     public void OnOutOfTokens()
     {
@@ -52,25 +111,32 @@ public class TokenSupply : MonoBehaviour
         StartCoroutine(Refill());
     }
 
+    private IEnumerator MoveShutter(bool up)
+    {
+        if (shutter == null) yield break;
+        float baseY = shutterBaseY ?? shutter.localPosition.y;
+        shutterBaseY = baseY;
+        var p = shutter.localPosition;
+        for (float t = 0f; t < 0.6f; t += Time.deltaTime)
+        {
+            float a = up ? t / 0.6f : 1f - t / 0.6f;
+            shutter.localPosition = new Vector3(p.x, baseY + 0.35f * a, p.z);
+            yield return null;
+        }
+        shutter.localPosition = new Vector3(p.x, baseY + (up ? 0.35f : 0f), p.z);
+    }
+    private float? shutterBaseY;
+
     private IEnumerator Refill()
     {
         refilling = true;
         yield return new WaitForSeconds(2.5f);
-        Vector3 p0 = shutter != null ? shutter.localPosition : Vector3.zero;
-        for (float t = 0f; t < 0.6f; t += Time.deltaTime)
-        {
-            if (shutter != null) shutter.localPosition = p0 + Vector3.up * 0.35f * (t / 0.6f);
-            yield return null;
-        }
+        while (exchanging) yield return null;
+        yield return MoveShutter(true);
         foreach (var t in boothTokens) if (t != null) t.gameObject.SetActive(true);
         boothAvailable = true;
         yield return new WaitForSeconds(0.8f);
-        for (float t = 0f; t < 0.6f; t += Time.deltaTime)
-        {
-            if (shutter != null) shutter.localPosition = p0 + Vector3.up * 0.35f * (1f - t / 0.6f);
-            yield return null;
-        }
-        if (shutter != null) shutter.localPosition = p0;
+        yield return MoveShutter(false);
         Hero.Think("hero.tokens_refill");
         refilling = false;
     }
