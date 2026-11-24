@@ -11,7 +11,7 @@ public class DicePuzzle : MonoBehaviour
 {
     public Transform[] dice;              // 5 штук, дети стола
     public Transform cup;
-    [Range(0f, 1f)] public float weightedChance = 0.5f;
+    [Range(0f, 1f)] public float weightedChance = 0.6f;
 
     [Header("Раскладка (локально, в координатах стола)")]
     public float feltY = 0.835f;          // центр кубика на сукне
@@ -141,6 +141,16 @@ public class DicePuzzle : MonoBehaviour
             if (Random.value < weightedChance) return face;
             int r = Random.Range(1, 6);           // одна из пяти других граней
             return r >= face ? r + 1 : r;
+        }
+        // Честные кубики не «залипают»: одно число — не больше 2 раз среди видимых отметок,
+        // иначе случайно выходит второй «утяжелённый» и непонятно, какой автомат брать.
+        var h = history[die];
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            int v = Random.Range(1, 7);
+            int recent = 0;
+            for (int k = Mathf.Max(0, h.Count - (maxMarks - 1)); k < h.Count; k++) if (h[k] == v) recent++;
+            if (recent < 2) return v;
         }
         return Random.Range(1, 7);
     }

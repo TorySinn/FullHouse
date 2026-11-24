@@ -21349,7 +21349,7 @@ MonoBehaviour:
   - {fileID: 1490698480}
   - {fileID: 1077513913}
   cup: {fileID: 729061240}
-  weightedChance: 0.5
+  weightedChance: 0.6
   feltY: 0.835
   landMinXZ: {x: 0.3, y: -0.34}
   landMaxXZ: {x: 0.95, y: 0.34}
