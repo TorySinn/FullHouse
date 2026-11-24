@@ -21,7 +21,15 @@ public class DicePuzzle : MonoBehaviour
     public float marksTopZ = 0.22f;
     public int maxMarks = 8;
     public float markSize = 0.6f;
-    public Material backing;              // тёмная полоска под отметками
+    public Material backing;              // тёмная полоска под отметками (если нет табло)
+
+    [Header("Табло истории бросков (если задано — отметки на нём, а не на сукне)")]
+    public Transform historyBoard;        // корень табло (модель JackpotBoard), смотрит вдоль +Z
+    public TMP_FontAsset historyFont;
+    public Material historyMaterial;      // светящийся материал шрифта
+    public Material historyBarMaterial;   // цветная полоска над столбцом (unlit)
+    public float historyColumnStep = 0.3f;
+    public float historyTopY = 0.2f;
     public TMP_FontAsset markFont;
     public Color markColor = new Color(1f, 0.93f, 0.72f, 0.9f);
 
@@ -76,8 +84,60 @@ public class DicePuzzle : MonoBehaviour
         }
     }
 
+    private Color DieColor(int i)
+    {
+        var dm = dice[i].GetComponent<Renderer>() != null ? dice[i].GetComponent<Renderer>().sharedMaterial : null;
+        Color dc = dm != null && dm.HasProperty("_BaseColor") ? dm.GetColor("_BaseColor") : markColor;
+        if (dm != null) dc = DieTint(dm.name, dc);
+        return dc;
+    }
+
+    // Столбик на табло «история бросков» (стойка у края стола). Столбцы слева направо — как кубики.
+    private TextMeshPro MakeBoardColumn(int i)
+    {
+        int n = dice.Length;
+        // у табло, как у автоматов, +X — слева для зрителя
+        float x = ((n - 1) * 0.5f - i) * historyColumnStep;
+        Color dc = DieColor(i);
+
+        var bar = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        bar.name = "HistoryBar_" + (i + 1);
+        Destroy(bar.GetComponent<Collider>());
+        bar.transform.SetParent(historyBoard, false);
+        bar.transform.localPosition = new Vector3(x, historyTopY + 0.03f, 0.076f);
+        bar.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        bar.transform.localScale = new Vector3(historyColumnStep * 0.6f, 0.022f, 1f);
+        var br = bar.GetComponent<Renderer>();
+        if (historyBarMaterial != null)
+        {
+            var m = new Material(historyBarMaterial);
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", dc * 1.6f);
+            br.sharedMaterial = m;
+        }
+        br.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+
+        var go = new GameObject("History_" + (i + 1));
+        go.transform.SetParent(historyBoard, false);
+        var tmp = go.AddComponent<TextMeshPro>();
+        if (historyFont != null) tmp.font = historyFont;
+        if (historyMaterial != null) tmp.fontSharedMaterial = historyMaterial;
+        tmp.fontSize = markSize;
+        tmp.color = dc;
+        tmp.alignment = TextAlignmentOptions.Top;
+        tmp.lineSpacing = 22f;
+        tmp.textWrappingMode = TextWrappingModes.NoWrap;
+        var rt = tmp.rectTransform;
+        rt.pivot = new Vector2(0.5f, 1f);
+        rt.sizeDelta = new Vector2(historyColumnStep, 0.6f);
+        go.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        go.transform.localPosition = new Vector3(x, historyTopY, 0.077f);
+        tmp.text = "";
+        return tmp;
+    }
+
     private TextMeshPro MakeMarks(int i)
     {
+        if (historyBoard != null) return MakeBoardColumn(i);
         float feltTop = feltY - 0.015f;
         // тёмная полоска под столбиком — цифры читаются поверх пёстрой разметки сукна
         if (backing != null)
@@ -252,7 +312,15 @@ public class DicePuzzle : MonoBehaviour
         var h = history[die];
         h.Add(value);
         if (h.Count > maxMarks) h.RemoveAt(0);
-        marks[die].text = string.Join("\n", h);
+        // последний бросок — внизу и белым, остальные цветом кубика
+        var sb = new System.Text.StringBuilder();
+        for (int k = 0; k < h.Count; k++)
+        {
+            if (k > 0) sb.Append('\n');
+            if (k == h.Count - 1 && historyBoard != null) sb.Append("<color=#FFFFFF>").Append(h[k]).Append("</color>");
+            else sb.Append(h[k]);
+        }
+        marks[die].text = sb.ToString();
     }
 
     // После нескольких бросков герой замечает, что кости «нечестные» (но не говорит какой кубик).
