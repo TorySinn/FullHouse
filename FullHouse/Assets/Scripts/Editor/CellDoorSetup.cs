@@ -89,7 +89,7 @@ public static class CellDoorSetup
             AddMesh("Up_" + i, door, meshes["ButtonUp"], body, false).localPosition = new Vector3(WheelX[i], LockY + 0.155f, -0.15f);
             AddMesh("Down_" + i, door, meshes["ButtonDown"], body, false).localPosition = new Vector3(WheelX[i], LockY - 0.155f, -0.15f);
         }
-        AddMesh("StatusLight", door, meshes["StatusLight"], light, false).localPosition = new Vector3(1.885f, 1.585f, -0.159f);
+        AddMesh("StatusLight", door, meshes["StatusLight"], light, false).localPosition = new Vector3(1.89f, 1.59f, -0.159f);
         PrefabUtility.SaveAsPrefabAsset(root, PrefabFolder + "CellDoor.prefab");
         Object.DestroyImmediate(root);
 
