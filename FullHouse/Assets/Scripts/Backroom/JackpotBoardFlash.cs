@@ -14,13 +14,17 @@ public class JackpotBoardFlash : MonoBehaviour
     public float symbolSize = 0.5f;
     public float symbolGap = 0.68f;
     public float interval = 20f;
-    public float showTime = 0.5f;
+    public float alertTime = 1.2f;        // огни часто мигают перед показом
+    public float showTime = 1.2f;
+    public Light boardLight;
+    public Color frameColor = new Color(1f, 0.25f, 0.85f);
     public float firstDelay = 8f;
     public Color bulbColor = new Color(1f, 0.72f, 0.32f);
 
     private Renderer[] bulbs;
     private bool[] dead;
     private Renderer[] symbols;
+    private Renderer[] frames = new Renderer[3];
     private MaterialPropertyBlock block;
     private bool showing;
     private static readonly int Emission = Shader.PropertyToID("_EmissionColor");
@@ -69,6 +73,25 @@ public class JackpotBoardFlash : MonoBehaviour
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             r.enabled = false;
             symbols[i] = r;
+
+            // светящаяся рамка за символом — неоновая, как всё в зале
+            var f = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            f.name = "JackpotFrame_" + (i + 1);
+            Destroy(f.GetComponent<Collider>());
+            f.transform.SetParent(transform, false);
+            f.transform.localPosition = new Vector3((i - 1) * symbolGap, 0f, 0.0765f);
+            f.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            f.transform.localScale = new Vector3(symbolSize + 0.07f, symbolSize + 0.07f, 1f);
+            var fr = f.GetComponent<Renderer>();
+            var fm = display != null ? new Material(display.sharedMaterial) : new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            fm.mainTexture = null;
+            if (fm.HasProperty("_BaseMap")) fm.SetTexture("_BaseMap", null);
+            if (fm.HasProperty("_BaseColor")) fm.SetColor("_BaseColor", frameColor);
+            fm.color = frameColor;
+            fr.sharedMaterial = fm;
+            fr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            fr.enabled = false;
+            frames[i] = fr;
         }
     }
 
@@ -92,18 +115,45 @@ public class JackpotBoardFlash : MonoBehaviour
         }
     }
 
-    // Показать комбинацию (вызывается и из отладки).
+    // Показать комбинацию (вызывается и из отладки). Сначала табло «зовёт»: огни часто мигают,
+    // подсветка вспыхивает — чтобы игрок успел повернуться; потом символы в светящихся рамках.
     public IEnumerator Show()
     {
         showing = true;
-        SetBulbs(i => 1.6f);
+        float baseLight = boardLight != null ? boardLight.intensity : 0f;
+        for (float t = 0f; t < alertTime; t += 0.09f)
+        {
+            bool on = Mathf.FloorToInt(t / 0.09f) % 2 == 0;
+            SetBulbs(i => on ? 1.8f : 0f);
+            if (boardLight != null) boardLight.intensity = baseLight * (on ? 2.2f : 0.6f);
+            yield return new WaitForSeconds(0.09f);
+        }
+        if (boardLight != null) boardLight.intensity = baseLight * 1.8f;
+        SetBulbs(i => 1.8f);
         if (title != null) title.enabled = false;
         foreach (var s in symbols) s.enabled = true;
+        foreach (var f in frames) if (f != null) f.enabled = true;
         TimesShown++;
+        yield return ShowSymbolsOnly();
+        if (boardLight != null) boardLight.intensity = baseLight;
+        showing = false;
+    }
+
+    private IEnumerator ShowSymbolsOnly()
+    {
         yield return new WaitForSeconds(showTime);
         foreach (var s in symbols) s.enabled = false;
+        foreach (var f in frames) if (f != null) f.enabled = false;
         if (title != null) title.enabled = true;
-        showing = false;
+    }
+
+    // Для скриншотов: символы сразу, без предупреждения.
+    public void ShowNow()
+    {
+        if (title != null) title.enabled = false;
+        foreach (var s in symbols) s.enabled = true;
+        foreach (var f in frames) if (f != null) f.enabled = true;
+        SetBulbs(i => 1.8f);
     }
 
     private void SetBulbs(System.Func<int, float> level)

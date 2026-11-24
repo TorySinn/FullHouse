@@ -17,7 +17,7 @@ public class SlotMachinePuzzle : MonoBehaviour
     public GameObject thankYouCard;                // в лотке, выключена
     public GameObject prizeCardPrefab;             // PlayingCard_KD
     public string prizeCard = "KD";
-    public float[] revPerSecond = { 0.75f, 0.95f, 1.2f };
+    public float[] revPerSecond = { 0.3f, 0.36f, 0.42f };   // оборотов в секунду; 8 символов на оборот
 
     private float[] angle = new float[3];
     private bool[] spinning = new bool[3];

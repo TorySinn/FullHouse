@@ -123,6 +123,7 @@ public static class Loc
         { "slot.sym_diamond",   new[] { "diamond", "бубна" } },
         { "slot.sym_crown",     new[] { "crown", "корона" } },
         { "hint.tokens",        new[] { "Tokens: {0}", "Жетонов: {0}" } },
+        { "hint.seat_slot",     new[] { "Slot machine: click it with a token to pull the lever,\nthen click again to stop each reel.\n[Space] — stand up", "Автомат: клик с жетоном — рычаг,\nдальше каждый клик останавливает барабан.\n[Пробел] — встать" } },
         { "hint.slot_stop",     new[] { "Click the machine to stop the next reel", "Клик по автомату — остановить следующий барабан" } },
         { "hero.dice_first",    new[] { "Five dice. Ordinary ones… by the look of them.", "Пять кубиков. Обычные… на вид." } },
         { "hero.dice_notice",   new[] { "One of these dice keeps showing the same thing. Too often.", "Один из кубиков всё время показывает одно и то же. Слишком часто." } },
