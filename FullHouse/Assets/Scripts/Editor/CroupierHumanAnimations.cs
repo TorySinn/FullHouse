@@ -40,7 +40,8 @@ public static class CroupierHumanAnimations
     {
         var clip = new AnimationClip { name = name, frameRate = Fps };
         var curves = p.Bones.ToDictionary(b => b, b => new AnimationCurve[4] { new AnimationCurve(), new AnimationCurve(), new AnimationCurve(), new AnimationCurve() });
-        var hipPos = new AnimationCurve[3] { new AnimationCurve(), new AnimationCurve(), new AnimationCurve() };
+        var moved = new[] { p.Hips, p.Grip };                       // the only transforms whose position changes
+        var pos = moved.ToDictionary(b => b, b => new AnimationCurve[3] { new AnimationCurve(), new AnimationCurve(), new AnimationCurve() });
         int frames = Mathf.RoundToInt(length * Fps);
         for (int f = 0; f <= frames; f++)
         {
@@ -51,7 +52,7 @@ public static class CroupierHumanAnimations
                 var q = b.localRotation; var c = curves[b];
                 c[0].AddKey(t, q.x); c[1].AddKey(t, q.y); c[2].AddKey(t, q.z); c[3].AddKey(t, q.w);
             }
-            var h = p.Hips.localPosition; hipPos[0].AddKey(t, h.x); hipPos[1].AddKey(t, h.y); hipPos[2].AddKey(t, h.z);
+            foreach (var b in moved) { var h = b.localPosition; pos[b][0].AddKey(t, h.x); pos[b][1].AddKey(t, h.y); pos[b][2].AddKey(t, h.z); }
         }
         foreach (var b in p.Bones)
         {
@@ -59,8 +60,11 @@ public static class CroupierHumanAnimations
             string[] k = { "x", "y", "z", "w" };
             for (int i = 0; i < 4; i++) clip.SetCurve(path, typeof(Transform), "m_LocalRotation." + k[i], curves[b][i]);
         }
-        string hp = AnimationUtility.CalculateTransformPath(p.Hips, p.Root);
-        clip.SetCurve(hp, typeof(Transform), "m_LocalPosition.x", hipPos[0]); clip.SetCurve(hp, typeof(Transform), "m_LocalPosition.y", hipPos[1]); clip.SetCurve(hp, typeof(Transform), "m_LocalPosition.z", hipPos[2]);
+        foreach (var b in moved)
+        {
+            string hp = AnimationUtility.CalculateTransformPath(b, p.Root);
+            clip.SetCurve(hp, typeof(Transform), "m_LocalPosition.x", pos[b][0]); clip.SetCurve(hp, typeof(Transform), "m_LocalPosition.y", pos[b][1]); clip.SetCurve(hp, typeof(Transform), "m_LocalPosition.z", pos[b][2]);
+        }
         clip.EnsureQuaternionContinuity();
         var settings = AnimationUtility.GetAnimationClipSettings(clip); settings.loopTime = loop; AnimationUtility.SetAnimationClipSettings(clip, settings);
         string assetPath = ClipFolder + "Croupier_" + name + ".anim";
@@ -76,12 +80,13 @@ public static class CroupierHumanAnimations
         public readonly Transform Root, Hips; public readonly List<Transform> Bones;
         readonly Dictionary<Transform, (Quaternion r, Vector3 p)> rest = new Dictionary<Transform, (Quaternion, Vector3)>();
         readonly Transform head, neck, spine, chest, upperChest, grip;
+        public Transform Grip => grip;
         readonly Vector3 headFwd, gripOffset; readonly Quaternion gripLocal;
 
         public Poser(GameObject man)
         {
             Root = man.transform;
-            Bones = Root.GetComponentsInChildren<Transform>().Where(t => t != Root && t.GetComponent<Renderer>() == null && t.name != "RakeGrip" && t.GetComponentsInParent<Transform>().Any(a => a.name == "Hips")).ToList();
+            Bones = Root.GetComponentsInChildren<Transform>().Where(t => t != Root && t.GetComponent<Renderer>() == null && t.GetComponentsInParent<Transform>().Any(a => a.name == "Hips")).ToList();
             foreach (var b in Bones) rest[b] = (b.localRotation, b.localPosition);
             Hips = B("Hips"); head = B("Head"); neck = B("Neck"); spine = B("Spine"); chest = B("Chest"); upperChest = B("UpperChest"); grip = B("RakeGrip", true);
             headFwd = Quaternion.Inverse(head.rotation) * Vector3.forward;
@@ -145,10 +150,10 @@ public static class CroupierHumanAnimations
         }
 
         // Right hand holds the rake: palm at `palm`, the blade goes toward `blade`, the blade stays upright (flat on the felt).
-        public Vector3 Rake(Vector3 blade, Vector3 palm)
+        public Vector3 Rake(Vector3 blade, Vector3 palm, Vector3? upHint = null)
         {
             var d = (blade - palm).normalized;
-            var gripRot = Quaternion.LookRotation(d, Vector3.ProjectOnPlane(Vector3.up, d));
+            var gripRot = Quaternion.LookRotation(d, Vector3.ProjectOnPlane(upHint ?? Vector3.up, d));
             var gripPos = blade - d * BladeReach;
             var handRot = gripRot * Quaternion.Inverse(gripLocal);
             var wrist = gripPos - handRot * gripOffset;
@@ -228,24 +233,60 @@ public static class CroupierHumanAnimations
             Rake(blade, RakePalm(blade, aim));
         }
 
+        // Closes a hand into a fist the same way CroupierHumanSetup closes the right hand. Call it in the rest pose.
+        void Fist(string side)
+        {
+            var hand = B(side + "Hand"); var middle = B(side + "MiddleProximal");
+            var across = (B(side + "LittleProximal").position - B(side + "IndexProximal").position).normalized;
+            var toPalm = Vector3.ProjectOnPlane(chest.position - hand.position, across).normalized;
+            var along = (middle.position - hand.position).normalized;
+            float sign = Vector3.Dot(Quaternion.AngleAxis(30f, across) * along, toPalm) > Vector3.Dot(Quaternion.AngleAxis(-30f, across) * along, toPalm) ? 1f : -1f;
+            foreach (var f in new[] { "Index", "Middle", "Ring", "Little" })
+            {
+                B(side + f + "Proximal").Rotate(across, sign * 58f, Space.World);
+                B(side + f + "Intermediate").Rotate(across, sign * 68f, Space.World);
+                B(side + f + "Distal").Rotate(across, sign * 42f, Space.World);
+            }
+            B(side + "ThumbIntermediate").Rotate(across, sign * 24f, Space.World);
+            B(side + "ThumbDistal").Rotate(across, sign * 28f, Space.World);
+        }
+
+        // Hammer grip on an upright pole: forearm level, thumb on top, the shaft runs through the fist from index to little finger.
+        void PoleFist(string side, Vector3 fistCentre, float inward)
+        {
+            float s = side == "Right" ? 1f : -1f;
+            var hand = B(side + "Hand");
+            var along0 = Along(side); var across0 = (B(side + "LittleProximal").position - B(side + "IndexProximal").position).normalized;
+            var toPalm0 = Vector3.ProjectOnPlane(chest.position - hand.position, across0).normalized;
+            var along1 = new Vector3(-s * inward, 0, Mathf.Sqrt(1 - inward * inward));       // fingers point forward and in, round the shaft
+            var q = Quaternion.LookRotation(along1, Vector3.down) * Quaternion.Inverse(Quaternion.LookRotation(along0, Vector3.ProjectOnPlane(across0, along0)));
+            var handRot = q * hand.rotation;
+            var wrist = fistCentre - (q * along0) * .075f - (q * toPalm0) * .022f;
+            Arm(side, wrist, B(side + "Shoulder").position + new Vector3(s * .55f, -.4f, -.35f), .1f);
+            HandRotation(side, handRot);
+        }
+
         public void Watch(float t)
         {
             float w = Mathf.PI * 2f / 4f;
+            Fist("Left");
             Lean(1.5f + .6f * Mathf.Sin(w * t), 0, 0);
             Look(Hero + new Vector3(.35f * Mathf.Sin(w * t * .5f), 0, 0), .9f);
-            // Rake upright in front of him, both hands on the shaft at the belt.
-            var palm = new Vector3(0.0f, 1.0f, 0.24f);
-            var blade = palm + new Vector3(-.06f, -.71f, .07f);
-            var gripPos = Rake(blade, palm);
-            var leftPalm = palm + new Vector3(-.01f, .075f, .0f);
-            var hand = B("LeftHand");
-            var d = (blade - palm).normalized;
-            var fwd = Vector3.ProjectOnPlane(-Vector3.right, d).normalized;
-            var q = Quaternion.LookRotation(fwd, -Vector3.forward) * Quaternion.Inverse(Quaternion.LookRotation(Along("Left"), Vector3.Cross(Along("Left"), Across("Left"))));
-            var handRot = q * hand.rotation;
-            Arm("Left", leftPalm - fwd * .06f + new Vector3(0, 0, .02f), B("LeftShoulder").position + new Vector3(-.5f, -.3f, -.2f), .1f);
-            HandRotation("Left", handRot);
-            Curl("Left", 55f);
+            // Rake straight up and down in front of him, right fist on the shaft at the belt and the left fist just above it.
+            var shaft = new Vector3(0.0f, 0.99f, 0.26f);
+            foreach (var side in new[] { "Left", "Right" })                     // thumbs wrap over the fingers instead of pointing up
+            {
+                var across = (B(side + "LittleProximal").position - B(side + "IndexProximal").position).normalized;
+                float sgn = Vector3.Dot(Vector3.Cross(Along(side), across), chest.position - B(side + "Hand").position) > 0 ? 1f : -1f;
+                float k = side == "Right" ? 1f : -1f;
+                B(side + "ThumbProximal").Rotate(Along(side), sgn * k * 20f, Space.World);
+                B(side + "ThumbIntermediate").Rotate(across, 30f, Space.World);
+                B(side + "ThumbDistal").Rotate(across, 35f, Space.World);
+            }
+            PoleFist("Right", shaft, .55f);
+            PoleFist("Left", shaft + Vector3.up * .095f, .55f);
+            // Only in this clip the rake is set through the fist: RakeGrip (the rake's handle end) sits 0.42 above the right fist.
+            grip.SetPositionAndRotation(shaft + Vector3.up * CroupierHumanSetup.RakeChoke, Quaternion.LookRotation(Vector3.down, Vector3.forward));
         }
     }
 }
