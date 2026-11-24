@@ -262,8 +262,26 @@ public static class CroupierHumanAnimations
             var q = Quaternion.LookRotation(along1, Vector3.down) * Quaternion.Inverse(Quaternion.LookRotation(along0, Vector3.ProjectOnPlane(across0, along0)));
             var handRot = q * hand.rotation;
             var wrist = fistCentre - (q * along0) * .075f - (q * toPalm0) * .022f;
-            Arm(side, wrist, B(side + "Shoulder").position + new Vector3(s * .55f, -.4f, -.35f), .1f);
+            var pole = B(side + "Shoulder").position + new Vector3(s * .55f, -.4f, -.35f);
+            Arm(side, wrist, pole, .1f);
             HandRotation(side, handRot);
+            // Move the hand until the hole inside the curled fingers sits on the shaft.
+            for (int i = 0; i < 4; i++)
+            {
+                wrist += fistCentre - FistHole(side);
+                Arm(side, wrist, pole, 0f);
+                HandRotation(side, handRot);
+            }
+        }
+
+        // Centre of the circle the curled fingers wrap: knuckle, middle and last joints of the four fingers.
+        public Vector3 FistHole(string side)
+        {
+            Vector3 Mean(string joint) => new[] { "Index", "Middle", "Ring", "Little" }.Aggregate(Vector3.zero, (acc, f) => acc + B(side + f + joint).position) / 4f;
+            Vector3 a = Mean("Proximal"), b = Mean("Intermediate"), c = Mean("Distal");
+            Vector3 ab = b - a, ac = c - a, n = Vector3.Cross(ab, ac);
+            if (n.sqrMagnitude < 1e-10f) return (a + c) / 2f;
+            return a + (Vector3.Cross(n, ab) * ac.sqrMagnitude + Vector3.Cross(ac, n) * ab.sqrMagnitude) / (2f * n.sqrMagnitude);
         }
 
         public void Watch(float t)
