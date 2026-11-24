@@ -27,6 +27,7 @@ public class JackpotBoardFlash : MonoBehaviour
     private Renderer[] frames = new Renderer[3];
     private MaterialPropertyBlock block;
     private bool showing;
+    private bool seenByHero;
     private static readonly int Emission = Shader.PropertyToID("_EmissionColor");
 
     public int TimesShown { get; private set; }
@@ -57,7 +58,8 @@ public class JackpotBoardFlash : MonoBehaviour
             Destroy(q.GetComponent<Collider>());
             q.transform.SetParent(transform, false);
             // табло смотрит вдоль +Z, квад — вдоль −Z: разворот на 180°. Слева направо = барабаны 1→3.
-            q.transform.localPosition = new Vector3((i - 1) * symbolGap, 0f, 0.078f);
+            // у табло, как у автомата, +X — слева для зрителя: барабан 1 (левый) — на +X
+            q.transform.localPosition = new Vector3((1 - i) * symbolGap, 0f, 0.078f);
             q.transform.localRotation = Quaternion.Euler(0f, 180f, symbolRoll);
             q.transform.localScale = new Vector3(symbolSize, symbolSize, 1f);
             var r = q.GetComponent<Renderer>();
@@ -79,7 +81,7 @@ public class JackpotBoardFlash : MonoBehaviour
             f.name = "JackpotFrame_" + (i + 1);
             Destroy(f.GetComponent<Collider>());
             f.transform.SetParent(transform, false);
-            f.transform.localPosition = new Vector3((i - 1) * symbolGap, 0f, 0.0765f);
+            f.transform.localPosition = new Vector3((1 - i) * symbolGap, 0f, 0.0765f);
             f.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             f.transform.localScale = new Vector3(symbolSize + 0.07f, symbolSize + 0.07f, 1f);
             var fr = f.GetComponent<Renderer>();
@@ -134,6 +136,10 @@ public class JackpotBoardFlash : MonoBehaviour
         foreach (var s in symbols) s.enabled = true;
         foreach (var f in frames) if (f != null) f.enabled = true;
         TimesShown++;
+        // первый раз, когда герой смотрит на табло во время показа, — подсказка, что это и есть комбинация
+        var cam = Camera.main;
+        if (!seenByHero && cam != null && Vector3.Dot(cam.transform.forward, (transform.position - cam.transform.position).normalized) > 0.8f)
+        { seenByHero = true; Hero.Think("hero.jackpot_seen"); }
         yield return ShowSymbolsOnly();
         if (boardLight != null) boardLight.intensity = baseLight;
         showing = false;
