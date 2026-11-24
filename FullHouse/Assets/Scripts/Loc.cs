@@ -135,6 +135,7 @@ public static class Loc
         { "hero.slot_almost",   new[] { "Those symbols… The lamps flashed and died. As if it wanted a different token.", "Те самые символы… Лампы мигнули и погасли. Будто автомат ждал другой жетон." } },
         { "hero.slot_siren",    new[] { "A siren?! Wrong machine!", "Сирена?! Не тот автомат!" } },
         { "hero.slot_burned",   new[] { "All my tokens are gone. Mistakes cost a lot here.", "Все жетоны сгорели. Ошибаться здесь дорого." } },
+        { "room3.everyone_wins", new[] { "EVERYONE\nWINS HERE", "ЗДЕСЬ\nВЫИГРЫВАЕТ КАЖДЫЙ" } },
         { "room3.exchange",     new[] { "CHANGE  5 → 1", "РАЗМЕН  5 → 1" } },
         { "room3.participants", new[] { "CONTESTANTS OF THE WEEK", "УЧАСТНИКИ НЕДЕЛИ" } },
         { "room3.participant_n", new[] { "No. {0}", "№{0}" } },
