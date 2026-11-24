@@ -272,11 +272,21 @@ public class IntroCutscene : MonoBehaviour
     // Походка: покачивание вверх-вниз и чуть вбок.
     private static void Bob(Transform s, float phase, float baseY)
     {
+        var pose = s.GetComponent<MrKManPose>();
+        if (pose != null)
+        {
+            // модель с костями: шаг ногами, лёгкое покачивание корпуса
+            pose.walk = 1f; pose.walkPhase = phase;
+            var q = s.position; q.y = baseY + Mathf.Abs(Mathf.Sin(phase)) * 0.015f; s.position = q;
+            return;
+        }
         var p = s.position;
         p.y = baseY + Mathf.Abs(Mathf.Sin(phase)) * 0.04f;
         s.position = p;
         s.localRotation = Quaternion.Euler(0, s.localEulerAngles.y, Mathf.Sin(phase) * 2.5f);
     }
+
+    private void StopWalking(Transform s) { var pose = s.GetComponent<MrKManPose>(); if (pose != null) pose.walk = 0f; }
 
     private IEnumerator Approach(float time)
     {
@@ -309,6 +319,7 @@ public class IntroCutscene : MonoBehaviour
         {
             var toHero = groundEye - silhouettes[i].position; toHero.y = 0;
             silhouettes[i].rotation = Quaternion.LookRotation(toHero);
+            StopWalking(silhouettes[i]);
         }
     }
 
@@ -318,8 +329,19 @@ public class IntroCutscene : MonoBehaviour
         for (float t = 0; t < 1f; t += Time.deltaTime / time)
         {
             for (int i = 0; i < 2 && i < silhouettes.Length; i++)
+            {
+                var pose = silhouettes[i].GetComponent<MrKManPose>();
+                if (pose != null)
+                {
+                    // левый держит героя правой рукой, правый — левой; вторая рука тоже тянется
+                    float k = Mathf.SmoothStep(0, 1, t);
+                    if (i == 0) { pose.grabRight = k; pose.grabLeft = k * 0.5f; }
+                    else { pose.grabLeft = k; pose.grabRight = k * 0.5f; }
+                    continue;
+                }
                 foreach (var arm in new[] { silhouettes[i].Find("ArmL"), silhouettes[i].Find("ArmR") })
                     if (arm != null) arm.localRotation = Quaternion.Euler(Mathf.Lerp(0f, -75f, t), 0, 0);
+            }
             yield return null;
         }
         shake = 0.1f;
