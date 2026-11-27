@@ -50,6 +50,7 @@ public static class CroupierHumanSetup
     public const string TextureFolder = "Assets/Textures/CroupierHuman/";
     public const string MaterialFolder = "Assets/Materials/CroupierHuman/";
     public const string PrefabFolder = "Assets/Prefabs/CroupierHuman/";
+    public const float RakeChoke = 0.42f;
 
     [MenuItem("Tools/FullHouse/Build Croupier Human")]
     public static void Build()
@@ -92,6 +93,8 @@ public static class CroupierHumanSetup
         var toPalm = Vector3.ProjectOnPlane(Bone(human, "Chest").position - hand.position, toIndex).normalized;
         grip.SetPositionAndRotation(Vector3.Lerp(hand.position, finger.position, 0.7f) + toPalm * 0.024f,
             Quaternion.LookRotation(along + toIndex * 0.75f, Vector3.forward));
+        // Крупье держит лопатку не за самый конец: рукоять выходит за кулак на RakeChoke, до лопатки остаётся ~0.72 м.
+        grip.position -= grip.forward * RakeChoke;
         CloseRightHand(human, hand, finger);
         PrefabUtility.SaveAsPrefabAsset(human, PrefabFolder + "CroupierHuman.prefab");
         Object.DestroyImmediate(human);

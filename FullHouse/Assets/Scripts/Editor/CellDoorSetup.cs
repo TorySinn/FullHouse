@@ -86,10 +86,10 @@ public static class CellDoorSetup
             var wheel = AddMesh("Wheel_" + i, door, meshes["Wheel"], body, true);
             wheel.localPosition = new Vector3(WheelX[i], LockY, -0.15f);
             wheel.localRotation = Quaternion.Euler(0f, 0f, 90f); // так их ставит CombinationLock
-            AddMesh("Up_" + i, door, meshes["ButtonUp"], body, false).localPosition = new Vector3(WheelX[i], LockY + 0.155f, -0.18f);
-            AddMesh("Down_" + i, door, meshes["ButtonDown"], body, false).localPosition = new Vector3(WheelX[i], LockY - 0.155f, -0.18f);
+            AddMesh("Up_" + i, door, meshes["ButtonUp"], body, false).localPosition = new Vector3(WheelX[i], LockY + 0.155f, -0.15f);
+            AddMesh("Down_" + i, door, meshes["ButtonDown"], body, false).localPosition = new Vector3(WheelX[i], LockY - 0.155f, -0.15f);
         }
-        AddMesh("StatusLight", door, meshes["StatusLight"], light, false).localPosition = new Vector3(1.86f, 1.57f, -0.184f);
+        AddMesh("StatusLight", door, meshes["StatusLight"], light, false).localPosition = new Vector3(1.89f, 1.59f, -0.159f);
         PrefabUtility.SaveAsPrefabAsset(root, PrefabFolder + "CellDoor.prefab");
         Object.DestroyImmediate(root);
 
