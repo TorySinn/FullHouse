@@ -5,7 +5,7 @@ using UnityEngine;
 public class Footsteps : MonoBehaviour
 {
     public string surface = "step_concrete";
-    public float stride = 0.62f;           // метров на шаг
+    public float stride = 0.78f;           // метров на шаг
     public float crouchVolume = 0.45f;
 
     private CharacterController cc;
@@ -33,7 +33,8 @@ public class Footsteps : MonoBehaviour
         if (dist >= s)
         {
             dist = 0f;
-            Sfx.Play(surface, p, crouch ? crouchVolume : 1f);
+            var s2 = Sfx.Play(surface, p + Vector3.down * 0.9f, crouch ? crouchVolume : 1f, 0.92f);
+            if (s2 != null) s2.gameObject.AddComponent<AudioLowPassFilter>().cutoffFrequency = 2500f;   // глуше, без «щелчка»
         }
     }
 }

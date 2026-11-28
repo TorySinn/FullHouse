@@ -23,27 +23,27 @@ public static class Sfx
         { "ui_confirm", new Def(0.5f, 0f, ui: true) },
         // общее
         { "paper", new Def(0.6f) }, { "card_pick", new Def(0.7f) }, { "card_place", new Def(0.6f) },
-        { "step_concrete", new Def(0.32f, 0.08f, 1f, 10f) }, { "step_carpet", new Def(0.4f, 0.08f, 1f, 10f) }, { "step_hard", new Def(0.3f, 0.08f, 1f, 10f) },
+        { "step_concrete", new Def(0.14f, 0.12f, 1f, 8f) }, { "step_carpet", new Def(0.2f, 0.12f, 1f, 8f) }, { "step_hard", new Def(0.13f, 0.12f, 1f, 8f) },
         { "light_on", new Def(0.8f, 0.04f, 3f, 30f) }, { "light_off", new Def(0.7f, 0.04f, 3f, 30f) },
         { "door_creak", new Def(0.7f, 0.05f, 2f, 20f) }, { "door_open", new Def(0.75f, 0.04f, 2f, 20f) }, { "door_locked", new Def(0.6f, 0.06f, 1.5f, 15f) },
-        { "latch", new Def(0.8f) }, { "metal_click", new Def(0.7f) }, { "metal_hit", new Def(0.7f) }, { "metal_heavy", new Def(0.8f, 0.04f, 2f, 25f) },
+        { "latch", new Def(0.6f) }, { "metal_click", new Def(0.3f, 0.04f) }, { "metal_hit", new Def(0.7f) }, { "metal_heavy", new Def(0.8f, 0.04f, 2f, 25f) },
         { "bolt_slide", new Def(0.7f) }, { "wood_knock", new Def(0.6f) }, { "drawer", new Def(0.7f) },
-        { "chime", new Def(0.55f, 0.02f, 2f, 30f) }, { "coins", new Def(0.7f) }, { "switch_lever", new Def(0.7f) },
+        { "chime", new Def(0.4f, 0.02f, 2f, 30f) }, { "coins", new Def(0.45f) }, { "switch_lever", new Def(0.3f, 0.04f) },
         { "glass", new Def(0.55f) }, { "cloth", new Def(0.45f) }, { "chain", new Def(0.45f, 0.1f) },
         // казино
         { "chips", new Def(0.7f) }, { "chip_lay", new Def(0.7f) }, { "chips_handle", new Def(0.65f) },
         { "card_shuffle", new Def(0.6f, 0.02f) }, { "ball_drop", new Def(0.6f, 0.08f) },
-        { "win_sax", new Def(0.55f, 0f, ui: true) }, { "lose_sax", new Def(0.45f, 0f, ui: true) }, { "bong", new Def(0.45f, 0f) },
+        { "win_sax", new Def(0.3f, 0f, ui: true) }, { "lose_sax", new Def(0.22f, 0f, ui: true) }, { "bong", new Def(0.3f, 0f) },
         // задняя комната
-        { "dice_shake", new Def(0.7f) }, { "dice_throw", new Def(0.75f) }, { "die_throw", new Def(0.7f) },
-        { "reel_stop", new Def(0.6f, 0.05f) }, { "slot_lever", new Def(0.75f, 0.03f) }, { "jackpot", new Def(0.7f, 0f, 3f, 30f) },
-        { "almost", new Def(0.5f, 0f) }, { "burn", new Def(0.55f, 0f, ui: true) }, { "board_beep", new Def(0.35f, 0f, 3f, 25f) },
-        { "shutter", new Def(0.6f, 0.03f) }, { "gold_token", new Def(0.6f, 0f, ui: true) },
+        { "dice_shake", new Def(0.5f) }, { "dice_throw", new Def(0.5f) }, { "die_throw", new Def(0.5f) },
+        { "reel_stop", new Def(0.3f, 0.05f) }, { "slot_lever", new Def(0.5f, 0.03f) }, { "jackpot", new Def(0.45f, 0f, 3f, 30f) },
+        { "almost", new Def(0.25f, 0f) }, { "burn", new Def(0.3f, 0f, ui: true) }, { "board_beep", new Def(0.15f, 0f, 3f, 25f) },
+        { "shutter", new Def(0.4f, 0.03f) }, { "gold_token", new Def(0.35f, 0f, ui: true) },
         // длинные (петли — через Loop / AmbientSound)
-        { "siren", new Def(0.55f, 0f, 4f, 40f) }, { "alarm", new Def(0.5f, 0f, 4f, 40f) },
-        { "applause", new Def(0.5f, 0f, ui: true) },
+        { "siren", new Def(0.3f, 0f, 4f, 40f) }, { "alarm", new Def(0.3f, 0f, 4f, 40f) },
+        { "applause", new Def(0.4f, 0f, ui: true) },
         { "hum_neon", new Def(0.35f, 0f) }, { "room_tone", new Def(0.3f, 0f) },
-        { "reel_spin", new Def(0.35f, 0f, 1f, 8f) }, { "roulette_roll", new Def(0.5f, 0f, 1f, 10f) },
+        { "reel_spin", new Def(0.15f, 0f, 1f, 6f) }, { "roulette_roll", new Def(0.5f, 0f, 1f, 10f) },
         { "clock_tick", new Def(0.45f, 0f, 1f, 9f) }, { "radio_static", new Def(0.12f, 0f, 1f, 8f) },
     };
 

@@ -172,8 +172,8 @@ public class ClockPuzzle : MonoBehaviour
             clockMinutes = Mathf.Repeat(clockMinutes, 720f);
             ApplyHands();
             // храповик: щелчок на каждые 5 минут, не чаще 25 раз в секунду
-            int notch = Mathf.FloorToInt(clockMinutes / 5f);
-            if (notch != lastNotch && Time.time - lastNotchTime > 0.04f) { lastNotch = notch; lastNotchTime = Time.time; Sfx.Play("ui_tick", clockFace.position, 0.6f, 1.4f); }
+            int notch = Mathf.FloorToInt(clockMinutes / 15f);
+            if (notch != lastNotch && Time.time - lastNotchTime > 0.12f) { lastNotch = notch; lastNotchTime = Time.time; Sfx.Play("ui_tick", clockFace.position, 0.35f, 1.1f); }
         }
     }
 

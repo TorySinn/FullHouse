@@ -80,7 +80,7 @@ public class SlotMachinePuzzle : MonoBehaviour
     private IEnumerator Pull()
     {
         busy = true;
-        Sfx.Play("coins", transform.position + Vector3.up * 1.05f, 0.5f, 1.3f);   // жетон в щель
+        Sfx.Play("coins", transform.position + Vector3.up * 1.05f, 0.4f, 1.3f);   // жетон в щель
         Sfx.Play("slot_lever", lever != null ? lever : transform);
         // рычаг вниз и обратно
         for (float t = 0f; t < 0.5f; t += Time.deltaTime)

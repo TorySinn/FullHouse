@@ -7,9 +7,10 @@
 - **Casino Audio** — фишки, карты, кости (`chips*`, `chip_lay`, `card_*`, `dice_*`, `die_throw`).
 - **Impact Sounds** — шаги (`step_*`), удары металла/дерева/стекла, колокол (`chime`), щелчки света (`light_*`).
 - **RPG Audio** — двери и скрип (`door_*`), засов, монеты (`coins`), ткань, бумага (`paper`), рычаг автомата.
-- **Interface Sounds**, **UI Audio** — интерфейс (`ui_*`), тумблеры рычагов (`switch_lever`).
+- **Interface Sounds**, **UI Audio** — интерфейс (`ui_*`).
 - **Music Jingles** — короткие саксофон/стил-драм (`win_sax`, `lose_sax`, `jackpot`, `gold_token`).
-- **Digital Audio**, **Sci-Fi Sounds** — табло (`board_beep`), «почти» (`almost`), сгорание жетонов (`burn`), шторка кассы.
+- **Impact Sounds** также: рубильники (`switch_lever`), звон табло (`board_beep`), «почти» (`almost`), удар при сгорании жетонов (`burn`).
+- **Sci-Fi Sounds** — шторка кассы (`shutter`).
 
 ## OpenGameArt.org (CC0)
 - `music_ragtime` — «Ragtime! Jazz» (opengameart.org/content/ragtime-jazz)
