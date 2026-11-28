@@ -60,6 +60,8 @@ public class PauseMenu : MonoBehaviour
     {
         paused = true;
         root.SetActive(true);
+        Sfx.Play2D("ui_open");
+        AudioListener.pause = true;   // мир замолкает, звуки меню играют (ignoreListenerPause)
         ShowButtons(true);
         settingsPanel.gameObject.SetActive(false);
         Time.timeScale = 0f;
@@ -68,6 +70,8 @@ public class PauseMenu : MonoBehaviour
     public void Resume()
     {
         paused = false;
+        AudioListener.pause = false;
+        Sfx.Play2D("ui_close");
         root.SetActive(false);
         settingsPanel.gameObject.SetActive(false);
         Time.timeScale = 1f;
@@ -96,5 +100,6 @@ public class PauseMenu : MonoBehaviour
     void OnDestroy()
     {
         Time.timeScale = 1f;
+        AudioListener.pause = false;   // выход в меню из паузы — звук не должен остаться выключенным
     }
 }

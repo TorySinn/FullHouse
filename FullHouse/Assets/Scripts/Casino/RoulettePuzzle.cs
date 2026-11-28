@@ -109,6 +109,7 @@ public class RoulettePuzzle : MonoBehaviour
         var pos = cell.localPosition + new Vector3(0.02f, 0f, -0.02f);
         pos.y = betChipPrefab != null ? layoutHeight : layoutHeight + 0.0017f;
         betChip.transform.localPosition = pos;
+        Sfx.Play("chip_lay", betChip.transform);
         Hero.Think(() => Loc.F("hero.rl_bet", n));
     }
 
@@ -149,8 +150,18 @@ public class RoulettePuzzle : MonoBehaviour
         float betaLock = W0 + w0 * lockAt - 0.5f * k * lockAt * lockAt + pocket;
         float B0 = betaLock + (b0 * lockAt - 0.5f * kb * lockAt * lockAt);
 
+        // шарик шуршит по дорожке, замедляясь; подпрыгивает по ячейкам и замирает
+        var roll = Sfx.Loop("roulette_roll", ball != null ? ball : transform, 1f, false);
+        float rollVol = roll != null ? roll.volume : 0f;
+        int bounces = 0;
         for (float t = 0; t < T; t += Time.deltaTime)
         {
+            if (roll != null)
+            {
+                float s = t < lockAt ? 1f - 0.6f * t / lockAt : 0f;
+                roll.volume = rollVol * s; roll.pitch = 0.7f + 0.5f * s;
+            }
+            if (bounces < 4 && t > lockAt - 0.8f + bounces * 0.22f) { bounces++; Sfx.Play("ball_drop", ball != null ? ball.position : transform.position, 1f - bounces * 0.18f, 1.2f); }
             float W = W0 + w0 * t - 0.5f * k * t * t;
             if (rotor != null) rotor.localEulerAngles = new Vector3(0, W, 0);
             float beta, r, h;
@@ -170,6 +181,7 @@ public class RoulettePuzzle : MonoBehaviour
             if (ball != null) ball.localPosition = BallPos(beta, r, h);
             yield return null;
         }
+        if (roll != null) Destroy(roll.gameObject);
         if (rotor != null) rotor.localEulerAngles = new Vector3(0, W0 + w0 * T - 0.5f * k * T * T, 0);
         if (ball != null) ball.localPosition = BallPos(rotor.localEulerAngles.y + pocket, pocketRadius, pocketHeight);
 
@@ -209,6 +221,7 @@ public class RoulettePuzzle : MonoBehaviour
     private IEnumerator PullLever()
     {
         if (lever == null) yield break;
+        Sfx.Play("slot_lever", lever);
         for (float t = 0; t < 1f; t += Time.deltaTime / 0.6f)
         {
             float a = Mathf.Sin(t * Mathf.PI) * -35f;
@@ -222,11 +235,14 @@ public class RoulettePuzzle : MonoBehaviour
     {
         Solved = true;
         if (betChip != null) Destroy(betChip);
+        Sfx.Play("win_sax");
+        Sfx.Applause();
         Hero.Think("hero.rl_win");
         StartCoroutine(FlashLights());
         yield return new WaitForSeconds(1.2f);
         if (cardDrawer != null)
         {
+            Sfx.Play("drawer", cardDrawer);
             var a = cardDrawer.localPosition; var b = a + drawerOut;
             for (float t = 0; t < 1f; t += Time.deltaTime / 1.4f)
             {
@@ -241,7 +257,8 @@ public class RoulettePuzzle : MonoBehaviour
     private void Lose(int result)
     {
         Bet = -1;
-        if (betChip != null) Destroy(betChip);
+        if (betChip != null) { Sfx.Play("chips_handle", betChip.transform); Destroy(betChip); }
+        Sfx.Play("lose_sax");
         if (CasinoRound.Instance != null) CasinoRound.Instance.HasChip = false;
         if (NoteInventory.Instance != null) NoteInventory.Instance.Remove("casino_chip");
         Hero.Think(() => Loc.F("hero.rl_lose", result));

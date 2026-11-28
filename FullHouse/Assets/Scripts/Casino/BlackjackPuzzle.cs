@@ -53,6 +53,7 @@ public class BlackjackPuzzle : MonoBehaviour
         if (chipShown && !chipTaken && chip != null && !chip.gameObject.activeSelf)
         {
             chipTaken = true;
+            Sfx.Play("chip_lay", chip);
             if (CasinoRound.Instance != null) CasinoRound.Instance.HasChip = true;
             Hero.Think("hero.bj_chip");
         }
@@ -137,6 +138,7 @@ public class BlackjackPuzzle : MonoBehaviour
     private void Decide(bool hit)
     {
         if (busy || Solved) return;
+        Sfx.Play("ui_click", this);
         StartCoroutine(Resolve(hit));
     }
 
@@ -167,13 +169,18 @@ public class BlackjackPuzzle : MonoBehaviour
         if (win)
         {
             Solved = true;
+            Sfx.Play("win_sax");
+            Sfx.Applause();
             Hero.Think(h == 21 ? "hero.bj_win21" : (d > 21 ? "hero.bj_win_stand" : "hero.bj_win"));
+            Sfx.Play("drawer", prizeDrawer != null ? prizeDrawer : transform);
             yield return OpenDrawer();
         }
         else
         {
+            Sfx.Play("lose_sax");
             Hero.Think(h > 21 ? "hero.bj_bust" : "hero.bj_lose");
             yield return new WaitForSeconds(2.5f);
+            Sfx.Play("card_shuffle", this);
             Deal();
             Hero.Think("hero.bj_redeal");
         }
@@ -187,6 +194,7 @@ public class BlackjackPuzzle : MonoBehaviour
         Destroy(marked);
         var c = MakeCard(markedId, from, true, yaw, 1f);
         cards.Add(c);
+        Sfx.Play("card_place", c.transform);
         var to = slot;
         for (float t = 0; t < 1f; t += Time.deltaTime / 0.45f)
         {
@@ -204,6 +212,7 @@ public class BlackjackPuzzle : MonoBehaviour
     {
         var start = c.transform.localRotation;
         var end = start * Quaternion.Euler(0, 0, 180f);
+        Sfx.Play("card_pick", c.transform);
         var p = c.transform.localPosition;
         for (float t = 0; t < 1f; t += Time.deltaTime / 0.35f)
         {

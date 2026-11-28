@@ -171,8 +171,14 @@ public class ClockPuzzle : MonoBehaviour
 
             clockMinutes = Mathf.Repeat(clockMinutes, 720f);
             ApplyHands();
+            // храповик: щелчок на каждые 5 минут, не чаще 25 раз в секунду
+            int notch = Mathf.FloorToInt(clockMinutes / 5f);
+            if (notch != lastNotch && Time.time - lastNotchTime > 0.04f) { lastNotch = notch; lastNotchTime = Time.time; Sfx.Play("ui_tick", clockFace.position, 0.6f, 1.4f); }
         }
     }
+
+    private int lastNotch = -1;
+    private float lastNotchTime;
 
     private void ApplyHands()
     {
@@ -197,6 +203,7 @@ public class ClockPuzzle : MonoBehaviour
     private System.Collections.IEnumerator OpenCaseDoor()
     {
         yield return new WaitForSeconds(0.6f); // маятник замирает, потом щелчок дверцы
+        Sfx.Play("door_creak", caseDoorHinge.position, 0.5f, 1.4f);
         Quaternion from = caseDoorHinge.localRotation;
         Quaternion to = from * Quaternion.Euler(0f, caseDoorOpenAngle, 0f);
         float t = 0f;
@@ -214,6 +221,7 @@ public class ClockPuzzle : MonoBehaviour
     private System.Collections.IEnumerator OpenDrawer()
     {
         yield return new WaitForSeconds(0.3f);
+        Sfx.Play("drawer", secretDrawer.position);
         Vector3 from = secretDrawer.localPosition, to = from + Vector3.forward * drawerTravel;
         float t = 0f;
         while (t < 1f)
@@ -244,6 +252,11 @@ public class ClockPuzzle : MonoBehaviour
         isSolved = true;
 
         if (pendulum != null) pendulum.Stop();
+        // часы замолкают и бьют
+        foreach (var a in GetComponentsInChildren<AmbientSound>()) a.FadeOut(0.3f);
+        if (pendulum != null) foreach (var a in pendulum.GetComponentsInParent<AmbientSound>()) a.FadeOut(0.3f);
+        Sfx.Play("chime", clockFace != null ? clockFace.position : transform.position);
+        Sfx.Applause();
         if (caseDoorHinge != null) StartCoroutine(OpenCaseDoor());
 
         if (noteItemObject != null) { noteItemObject.SetActive(true); Cards.ShowOn(noteItemObject, symbolForDoor); }

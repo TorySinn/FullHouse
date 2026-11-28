@@ -11392,6 +11392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MrKManPose
   walk: 0
   walkPhase: 0
+  lastStep: -2147483648
   grabLeft: 0
   grabRight: 0
 --- !u!1 &590576328
@@ -27665,6 +27666,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MrKManPose
   walk: 0
   walkPhase: 0
+  lastStep: -2147483648
   grabLeft: 0
   grabRight: 0
 --- !u!1 &1369082222
@@ -28909,6 +28911,60 @@ Transform:
   - {fileID: 425074615}
   - {fileID: 1105808053}
   m_Father: {fileID: 1235395035}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1417798041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1417798043}
+  - component: {fileID: 1417798042}
+  m_Layer: 0
+  m_Name: Audio_Crowd
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1417798042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417798041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185ed518b72ebd14180b6cdfb8172abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientSound
+  id: crowd
+  volume: 0.18
+  spatial: 0
+  minDistance: 0
+  maxDistance: 0
+  delay: 0
+  fadeIn: 2
+  randomStart: 1
+  lowPass: 1800
+  highPass: 0
+--- !u!4 &1417798043
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417798041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1422835568
 GameObject:
@@ -35517,6 +35573,60 @@ Transform:
   - {fileID: 2047374950}
   m_Father: {fileID: 952349956}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1707938842
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1707938844}
+  - component: {fileID: 1707938843}
+  m_Layer: 0
+  m_Name: Audio_BarMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1707938843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707938842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185ed518b72ebd14180b6cdfb8172abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientSound
+  id: music_saloon
+  volume: 0.45
+  spatial: 1
+  minDistance: 4
+  maxDistance: 30
+  delay: 0
+  fadeIn: 2
+  randomStart: 1
+  lowPass: 0
+  highPass: 0
+--- !u!4 &1707938844
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707938842}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.4, y: 1.6, z: 0.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1708960081
 GameObject:
   m_ObjectHideFlags: 0
@@ -36737,6 +36847,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MrKManPose
   walk: 0
   walkPhase: 0
+  lastStep: -2147483648
   grabLeft: 0
   grabRight: 0
 --- !u!1 &1780867174
@@ -39603,6 +39714,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MrKManPose
   walk: 0
   walkPhase: 0
+  lastStep: -2147483648
   grabLeft: 0
   grabRight: 0
 --- !u!1 &1911743238
@@ -44725,3 +44837,5 @@ SceneRoots:
   - {fileID: 1132226993}
   - {fileID: 44464623}
   - {fileID: 976254822}
+  - {fileID: 1417798043}
+  - {fileID: 1707938844}

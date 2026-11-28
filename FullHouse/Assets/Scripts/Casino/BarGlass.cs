@@ -17,6 +17,7 @@ public class BarGlass : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, 4f) && hit.collider.gameObject == gameObject)
         {
             lastClick = Time.time;
+            Sfx.Play("glass", this);
             var d = drink;
             Hero.Think(() => Loc.F("hero.glass", BarPuzzle.Describe(d, true)));
         }

@@ -31,6 +31,7 @@ public class StageLights : MonoBehaviour
         // Включается, когда герой уже приоткрыл глаза (см. WakeUpEffect), чтобы «Мотор!» было видно.
         yield return new WaitForSeconds(delay);
         // щелчок — вспышка — темнота — неуверенное мигание — полный свет (~1 с)
+        Sfx.Play("light_on");
         Set(0.45f); yield return new WaitForSeconds(0.12f);
         Set(0f); yield return new WaitForSeconds(0.32f);
         Set(0.85f); yield return new WaitForSeconds(0.09f);

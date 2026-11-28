@@ -95,6 +95,7 @@ public class LightsOutPuzzle : MonoBehaviour
                     {
                         if (switches[x, y] == clicked)
                         {
+                            Sfx.Play("switch_lever", clicked);
                             FlipGroup(x, y);
                             CheckSolved();
                             return;
@@ -136,6 +137,8 @@ public class LightsOutPuzzle : MonoBehaviour
     private void Solve()
     {
         isSolved = true;
+        Sfx.Play("light_on", this, 0.6f);
+        Sfx.Applause();
 
         if (secretSwitch.x >= 0 && secretSwitch.x < gridSizeX && secretSwitch.y >= 0 && secretSwitch.y < gridSizeY)
         {

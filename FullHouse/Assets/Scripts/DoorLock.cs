@@ -84,7 +84,8 @@ public class DoorLock : MonoBehaviour
         if (bolts != null && bolts.Length > 0)
         {
             var starts = new Vector3[bolts.Length];
-            for (int i = 0; i < bolts.Length; i++) starts[i] = bolts[i].localPosition;
+            for (int i = 0; i < bolts.Length; i++) { starts[i] = bolts[i].localPosition; Sfx.Play("bolt_slide", bolts[i].position); }
+            Sfx.Applause();
             float b = 0f;
             while (b < 1f)
             {
@@ -99,6 +100,8 @@ public class DoorLock : MonoBehaviour
 
         Quaternion from = doorHinge.localRotation;
         Quaternion to = from * Quaternion.Euler(0f, openAngle, 0f);
+        Sfx.Play("door_creak", doorHinge.position + Vector3.up * 1.5f, 1f, 0.8f);
+        Sfx.Play("metal_heavy", doorHinge.position + Vector3.up * 1.5f, 0.6f);
         float t = 0f;
         while (t < 1f)
         {

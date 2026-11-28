@@ -65,7 +65,7 @@ public class NoteInventory : MonoBehaviour
     {
         if (Keyboard.current == null || !Keyboard.current.tabKey.wasPressedThisFrame) return;
 
-        if (panel.activeSelf) panel.SetActive(false);
+        if (panel.activeSelf) { panel.SetActive(false); Sfx.Play("paper"); }
         else if (!InteractionInput.IsUIOpen) Open(selected >= 0 ? selected : entries.Count - 1);
     }
 
@@ -105,6 +105,7 @@ public class NoteInventory : MonoBehaviour
     public void Open(int index)
     {
         InteractionInput.CloseAllPanels(); // закрыть другие панели (например, код шкафа)
+        if (!panel.activeSelf) Sfx.Play("paper");
         panel.SetActive(true);
         Select(index);
     }

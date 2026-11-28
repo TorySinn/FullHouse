@@ -27,6 +27,8 @@ public class MenuButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExit
         basePos = rt.anchoredPosition;
         if (label == null) label = GetComponentInChildren<TMP_Text>();
         Apply(0f);
+        var btn = GetComponent<Button>();
+        if (btn != null) btn.onClick.AddListener(() => Sfx.Play("ui_click"));
     }
 
     void OnDisable()
@@ -59,7 +61,7 @@ public class MenuButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExit
         }
     }
 
-    public void OnPointerEnter(PointerEventData e) { hovered = true; }
+    public void OnPointerEnter(PointerEventData e) { if (!hovered) Sfx.Play("ui_hover"); hovered = true; }
     public void OnPointerExit(PointerEventData e) { hovered = false; }
     public void OnSelect(BaseEventData e) { hovered = true; }
     public void OnDeselect(BaseEventData e) { hovered = false; }

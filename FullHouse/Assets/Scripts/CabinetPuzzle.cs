@@ -70,6 +70,7 @@ public class CabinetPuzzle : MonoBehaviour
     {
         if (isSolved) return;
         currentInput[digitIndex] = (currentInput[digitIndex] + 1) % 10;
+        Sfx.Play("ui_tick");
         UpdateDisplays();
     }
 
@@ -77,6 +78,7 @@ public class CabinetPuzzle : MonoBehaviour
     {
         if (isSolved) return;
         currentInput[digitIndex] = (currentInput[digitIndex] - 1 + 10) % 10;
+        Sfx.Play("ui_tick");
         UpdateDisplays();
     }
 
@@ -101,6 +103,7 @@ public class CabinetPuzzle : MonoBehaviour
         else
         {
             // Неверный код: цифры коротко вспыхивают красным.
+            Sfx.Play("ui_error");
             StopAllCoroutines();
             StartCoroutine(FlashWrong());
         }
@@ -130,6 +133,8 @@ public class CabinetPuzzle : MonoBehaviour
     private void Solve()
     {
         isSolved = true;
+        Sfx.Play("latch", this);
+        Sfx.Applause();
 
         if (cabinetDoorVisual != null)
         {

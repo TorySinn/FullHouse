@@ -46,6 +46,7 @@ public class ClickableNote : MonoBehaviour
 
     public void Collect()
     {
+        Sfx.Play(GetComponent<PlayingCardView>() != null ? "card_pick" : "paper", this);
         if (NoteInventory.Instance != null)
         {
             // Если это игральная карта — в инвентаре она показывается картой.

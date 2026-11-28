@@ -8890,6 +8890,7 @@ GameObject:
   - component: {fileID: 370405798}
   - component: {fileID: 370405797}
   - component: {fileID: 370405796}
+  - component: {fileID: 370405799}
   m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
@@ -8964,6 +8965,21 @@ Transform:
   - {fileID: 1561234108}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &370405799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370405795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d4b88ad7b128f4da8d83051e81cba5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
+  surface: step_hard
+  stride: 0.62
+  crouchVolume: 0.45
 --- !u!1 &373294276
 GameObject:
   m_ObjectHideFlags: 0
@@ -21079,6 +21095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockedDoorLine
   target: {fileID: 1870438075}
   lineKey: hero.room3_door
+  sound: door_locked
 --- !u!1001 &985553051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22729,6 +22746,60 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1060753148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1060753150}
+  - component: {fileID: 1060753149}
+  m_Layer: 0
+  m_Name: Audio_RoomTone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1060753149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060753148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185ed518b72ebd14180b6cdfb8172abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientSound
+  id: room_tone
+  volume: 0.35
+  spatial: 0
+  minDistance: 0
+  maxDistance: 0
+  delay: 0
+  fadeIn: 2
+  randomStart: 1
+  lowPass: 0
+  highPass: 0
+--- !u!4 &1060753150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060753148}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1073040071
 GameObject:
   m_ObjectHideFlags: 0
@@ -32217,6 +32288,60 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1496309667}
   m_CullTransparentMesh: 1
+--- !u!1 &1497632504
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1497632505}
+  - component: {fileID: 1497632506}
+  m_Layer: 0
+  m_Name: Audio_Jukebox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1497632505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497632504}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2136515020}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1497632506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497632504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185ed518b72ebd14180b6cdfb8172abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientSound
+  id: music_ragtime
+  volume: 0.7
+  spatial: 1
+  minDistance: 2
+  maxDistance: 22
+  delay: 0
+  fadeIn: 2
+  randomStart: 1
+  lowPass: 0
+  highPass: 0
 --- !u!1001 &1501364126
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34082,6 +34207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockedDoorLine
   target: {fileID: 182829752}
   lineKey: hero.participants
+  sound: 
 --- !u!1001 &1578429930
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35212,6 +35338,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1631910459}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1632826688
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1632826690}
+  - component: {fileID: 1632826689}
+  m_Layer: 0
+  m_Name: Audio_Neon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1632826689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632826688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185ed518b72ebd14180b6cdfb8172abf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientSound
+  id: hum_neon
+  volume: 0.45
+  spatial: 0
+  minDistance: 0
+  maxDistance: 0
+  delay: 0
+  fadeIn: 2
+  randomStart: 1
+  lowPass: 0
+  highPass: 0
+--- !u!4 &1632826690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632826688}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1639384179
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40060,6 +40240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockedDoorLine
   target: {fileID: 2036718280}
   lineKey: hero.guard
+  sound: 
 --- !u!1 &1847787643
 GameObject:
   m_ObjectHideFlags: 0
@@ -46851,6 +47032,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4052103405985628818, guid: 3f25b9fbf573b4149a30b1f4443f64f0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 374847613}
+    - targetCorrespondingSourceObject: {fileID: 4052103405985628818, guid: 3f25b9fbf573b4149a30b1f4443f64f0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1497632505}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 807123056354911621, guid: 3f25b9fbf573b4149a30b1f4443f64f0, type: 3}
       insertIndex: -1
@@ -47298,3 +47482,5 @@ SceneRoots:
   - {fileID: 1475893596}
   - {fileID: 603357301}
   - {fileID: 331047884}
+  - {fileID: 1632826690}
+  - {fileID: 1060753150}

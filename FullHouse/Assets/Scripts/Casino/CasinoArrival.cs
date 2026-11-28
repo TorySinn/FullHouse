@@ -50,6 +50,7 @@ public class CasinoArrival : MonoBehaviour
         if (ScreenFader.Instance != null) ScreenFader.Instance.SetBlack(false);
         if (followSpot != null) followSpot.enabled = true;
         if (spotLens != null) spotLens.enabled = true;
+        Sfx.Play("light_on", followSpot != null ? followSpot.transform.position : (Vector3?)null);
         yield return new WaitForSeconds(0.8f);
         foreach (var k in spotLines) Hero.Think(k);
         yield return new WaitForSeconds(spotOnlyTime);
@@ -58,6 +59,7 @@ public class CasinoArrival : MonoBehaviour
         StartCoroutine(HeadUp(cam, 1.8f));
         float[] seq = { 0.45f, 0f, 0.85f, 0.25f, 0.7f, 0.1f, 1f };
         float[] wait = { 0.12f, 0.32f, 0.09f, 0.14f, 0.07f, 0.2f, 0f };
+        Sfx.Play2D("light_on", 1f, 0.85f);
         for (int s = 0; s < seq.Length; s++) { Set(seq[s]); yield return new WaitForSeconds(wait[s]); }
 
         yield return new WaitForSeconds(1.0f);

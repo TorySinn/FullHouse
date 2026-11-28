@@ -83,11 +83,13 @@ public class CombinationLock : MonoBehaviour
         int n = Options(wheel).Length;
         indices[wheel] = ((indices[wheel] + delta) % n + n) % n;
         Refresh(wheel);
+        if (wheels[wheel] != null) Sfx.Play("metal_click", wheels[wheel].bounds.center, 0.55f, 1.5f);
 
         if (doorLock != null && doorLock.TryCode(CurrentCode()))
         {
             opened = true;
             SetLight(openColor);
+            Sfx.Play("ui_confirm", transform.position);
         }
     }
 

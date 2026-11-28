@@ -92,6 +92,7 @@ public class IntroCutscene : MonoBehaviour
 
         // 6. Уводят из зала
         yield return Drag(5.5f);
+        foreach (var amb in FindObjectsByType<AmbientSound>(FindObjectsInactive.Exclude)) amb.FadeOut(1.5f);
         if (ScreenFader.Instance != null) ScreenFader.Instance.SetBlack(true);
         yield return new WaitForSeconds(1.6f);
         Leave();
@@ -165,8 +166,13 @@ public class IntroCutscene : MonoBehaviour
         float lockAt = T * 0.72f, b0 = 900f, kb = b0 / (T * 1.1f);
         float betaLock = W0 + w0 * lockAt - 0.5f * k * lockAt * lockAt + pocket;
         float B0 = betaLock + (b0 * lockAt - 0.5f * kb * lockAt * lockAt);
+        var roll = Sfx.Loop("roulette_roll", ball, 1f, false);
+        float rollVol = roll != null ? roll.volume : 0f;
+        int bounces = 0;
         for (float t = 0; t < T; t += Time.deltaTime)
         {
+            if (roll != null) { float s = t < lockAt ? 1f - 0.6f * t / lockAt : 0f; roll.volume = rollVol * s; roll.pitch = 0.7f + 0.5f * s; }
+            if (bounces < 4 && t > lockAt - 0.8f + bounces * 0.22f) { bounces++; Sfx.Play("ball_drop", ball.position, 1f - bounces * 0.18f, 1.2f); }
             float W = W0 + w0 * t - 0.5f * k * t * t;
             rotor.localEulerAngles = new Vector3(0, W, 0);
             if (t < lockAt)
@@ -182,6 +188,7 @@ public class IntroCutscene : MonoBehaviour
             }
             yield return null;
         }
+        if (roll != null) Destroy(roll.gameObject);
     }
 
     // ---------- живой крупье (модель художника, docs/CroupierHuman.md) ----------
@@ -238,6 +245,7 @@ public class IntroCutscene : MonoBehaviour
         body.position = home + rakeStep;
         yield return new WaitForSeconds(rakeTouch - 0.6f);
         Vector3 a = chips.position;
+        Sfx.Play("chips_handle", chips);
         for (float t = 0; t < rakeDone - rakeTouch; t += Time.deltaTime)
         {
             Vector3 blade = rake != null ? rake.TransformPoint(0, 0, rakeLength) : a;
@@ -302,6 +310,7 @@ public class IntroCutscene : MonoBehaviour
 
     private IEnumerator SwingDoor(float angle, float time)
     {
+        if (door != null) { Sfx.Play("door_open", door.position + Vector3.up); Sfx.Play("door_creak", door.position + Vector3.up, 0.8f, 0.9f); }
         float done = 0f;
         while (done < 1f)
         {
@@ -320,6 +329,9 @@ public class IntroCutscene : MonoBehaviour
         {
             // модель с костями: шаг ногами, лёгкое покачивание корпуса
             pose.walk = 1f; pose.walkPhase = phase;
+            // шаг — каждые полпериода походки
+            int stepN = Mathf.FloorToInt(phase / Mathf.PI);
+            if (stepN != pose.lastStep) { pose.lastStep = stepN; Sfx.Play("step_carpet", s.position, 0.9f, 0.9f); }
             var q = s.position; q.y = baseY + Mathf.Abs(Mathf.Sin(phase)) * 0.015f; s.position = q;
             return;
         }
@@ -369,6 +381,7 @@ public class IntroCutscene : MonoBehaviour
     private IEnumerator Grab(float time)
     {
         // руки тянутся к герою, рывок — герой поднят со стула
+        Sfx.Play2D("cloth", 1f, 0.9f); Sfx.Play2D("cloth", 0.8f, 0.8f);
         for (float t = 0; t < 1f; t += Time.deltaTime / time)
         {
             for (int i = 0; i < 2 && i < silhouettes.Length; i++)

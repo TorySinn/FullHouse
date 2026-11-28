@@ -42,6 +42,7 @@ public class ClickableUIOpener : MonoBehaviour
         if (panelToOpen != null)
         {
             panelToOpen.SetActive(true);
+            Sfx.Play2D("ui_open");
         }
     }
 }

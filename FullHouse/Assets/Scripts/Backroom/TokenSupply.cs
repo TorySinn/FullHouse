@@ -48,7 +48,7 @@ public class TokenSupply : MonoBehaviour
         if (cupTaken) { Hero.Think("hero.tokens_cup_empty"); return; }
         cupTaken = true;
         if (cupTokens != null) cupTokens.SetActive(false);
-        BackroomRound.Instance?.AddTokens(cupAmount);
+        BackroomRound.Instance?.AddTokens(cupAmount); Sfx.Play("coins", cup);
         Hero.Think("hero.tokens_cup");
     }
 
@@ -57,14 +57,14 @@ public class TokenSupply : MonoBehaviour
         if (!boothAvailable) return;
         boothAvailable = false;
         foreach (var t in boothTokens) if (t != null) t.gameObject.SetActive(false);
-        BackroomRound.Instance?.AddTokens(boothAmount);
+        BackroomRound.Instance?.AddTokens(boothAmount); Sfx.Play("coins", boothTokens.Length > 0 ? boothTokens[0] : null);
         Hero.Think("hero.tokens_booth");
     }
 
     private void TakeFloor(ClickTarget t)
     {
         t.gameObject.SetActive(false);
-        BackroomRound.Instance?.AddTokens(1);
+        BackroomRound.Instance?.AddTokens(1); Sfx.Play("chip_lay", t, 0.8f, 1.3f);
         if (!floorLineSaid) { floorLineSaid = true; Hero.Think("hero.tokens_floor"); }
     }
 
@@ -82,7 +82,7 @@ public class TokenSupply : MonoBehaviour
         exchanging = true;
         var round = BackroomRound.Instance;
         for (int i = 0; i < exchangeCost; i++) round.UseToken();
-        Hero.Think("hero.exchange_in");
+        Hero.Think("hero.exchange_in"); Sfx.Play("coins", window, 1f, 0.9f);
         yield return new WaitForSeconds(1.2f);
         yield return MoveShutter(true);
         if (goldToken != null) goldToken.gameObject.SetActive(true);
@@ -96,7 +96,7 @@ public class TokenSupply : MonoBehaviour
     {
         var round = BackroomRound.Instance;
         if (round == null) return;
-        round.HasKToken = true;
+        round.HasKToken = true; Sfx.Play("gold_token"); Sfx.Play("coins", goldToken, 0.6f, 1.4f);
         goldToken.gameObject.SetActive(false);
         if (NoteInventory.Instance != null)
             NoteInventory.Instance.Add("ktoken", "note.ktoken", () => Loc.T("note.ktoken.text"));
@@ -114,6 +114,7 @@ public class TokenSupply : MonoBehaviour
     private IEnumerator MoveShutter(bool up)
     {
         if (shutter == null) yield break;
+        Sfx.Play("shutter", shutter);
         float baseY = shutterBaseY ?? shutter.localPosition.y;
         shutterBaseY = baseY;
         var p = shutter.localPosition;

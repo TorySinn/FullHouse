@@ -216,6 +216,14 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
   (`Subtitles.Say("speaker.radio", key)`), очередь, текст из `Loc`. `RadioBroadcast` — эфир и реакции на загадки.
 - Игрок на слое Ignore Raycast — клики прицелом проходят сквозь его коллайдер.
 - `GameSettings` — настройки в PlayerPrefs (чувствительность, громкость, полный экран, качество, язык).
+- **Звук** (`Assets/Scripts/Audio/`): клипы — `Assets/Resources/Audio/<id>/` (в папке варианты, играется случайный),
+  громкость/3D/разброс высоты — таблица в `Sfx.cs`. Вызов: `Sfx.Play(id, позиция|компонент)`, `Sfx.Play2D(id)`,
+  петля — `Sfx.Loop(id, родитель)`, аплодисменты «за стеной» после загадки — `Sfx.Applause()` (громче с каждой
+  комнатой по `GameProgress.CollectedCards.Count`). Фон и музыка — компонент `AmbientSound` в сцене
+  (объекты `Audio_*`; у радио фильтры `lowPass/highPass`), шаги — `Footsteps` на `Player` (`step_concrete` /
+  `step_carpet` / `step_hard`). `ShowBlackout` гасит все `AmbientSound`. Пауза глушит мир (`AudioListener.pause`),
+  звуки `ui_*` играют и на паузе. Общая громкость — `AudioListener.volume` из настроек.
+  Источники (всё CC0: Kenney, OpenGameArt) — `Assets/Resources/Audio/CREDITS.md`. Новый звук: папка + строка в `Sfx.Defs`.
 - UI (`Assets/Scripts/UI/`): `MainMenuController`, `PauseMenu` (Esc/P: закрыть панель или пауза),
   `SettingsPanel` + `SettingRow` (префаб `Assets/Prefabs/UI/SettingsPanel.prefab`, общий для меню
   и паузы), `MenuButtonHover` (эффект наведения), `ScreenFader`, `MenuDust`, `IntroSequence`.
@@ -278,8 +286,7 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
   обычном объекте-держателе `<Имя>_Pos`, а сам текст — в его нуле (так сделаны стенд, «РАЗМЕН», «АВТОМАТЫ»).
 
 ## Не сделано / идеи на будущее
-- Свой арт фона меню, катсцена, озвучка, звуки (кнопки, засовы, часы, аплодисменты) — в проекте
-  нет аудио. Команда решила ставить звук в самом конце, когда будут готовы все комнаты.
+- Свой арт фона меню, **озвучка реплик** (героя, радио, босса) — в самом конце. Звуки и музыка уже есть.
 - Возможный скрытый таймер этапов для плейтестов.
 - В `Assets/Materials/` лежит случайный `DriverEasy_Setup.exe` — исключён из Git, стоит удалить.
 

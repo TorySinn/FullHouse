@@ -31,6 +31,8 @@ public class CasinoCashier : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         Hero.Think(openLineKey);
         var hinge = transform.TransformPoint(hingeLocal);
+        Sfx.Play("latch", hinge + Vector3.up);
+        Sfx.Play("door_open", hinge + Vector3.up);
         float done = 0f;
         while (done < 1f)
         {

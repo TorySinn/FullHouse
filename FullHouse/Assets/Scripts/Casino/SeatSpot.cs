@@ -32,6 +32,7 @@ public class SeatSpot : MonoBehaviour
         standAt.y = player.transform.position.y;
 
         seat += flat * leanIn;
+        Sfx.Play("cloth", transform);
         player.Sit(new Vector3(seat.x, player.transform.position.y, seat.z), eyeHeight, standAt);
 
         var look2 = cam.GetComponent<CameraLookController>();

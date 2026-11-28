@@ -126,6 +126,7 @@ public class JackpotBoardFlash : MonoBehaviour
     {
         showing = true;
         float baseLight = boardLight != null ? boardLight.intensity : 0f;
+        Sfx.Play("board_beep", transform.position, 1f, 1f); Sfx.Play("board_beep", transform.position, 0.8f, 1.25f);
         for (float t = 0f; t < alertTime; t += 0.09f)
         {
             bool on = Mathf.FloorToInt(t / 0.09f) % 2 == 0;

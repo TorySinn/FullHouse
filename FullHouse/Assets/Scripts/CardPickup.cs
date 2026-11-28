@@ -27,6 +27,8 @@ public class CardPickup : MonoBehaviour
 
     public void PickUp()
     {
+        Sfx.Play("card_pick", this);
+        Sfx.Play2D("chime", 0.35f, 1.5f);
         GameProgress.AddCard(cardId);
         if (player != null) player.ShowHint(Loc.F("hint.card_found", Cards.Display(cardId)), 4f);
         Hero.Think(heroLineKey);

@@ -44,6 +44,7 @@ public class LightSwitch : MonoBehaviour
     {
         var col = GetComponent<Collider>();
         if (col != null) col.enabled = false;
+        Sfx.Play("door_creak", this, 0.7f, 1.3f);
         StartCoroutine(SwingRoutine(angle, duration));
     }
 

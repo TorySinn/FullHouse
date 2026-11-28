@@ -46,8 +46,11 @@ public class ShowBlackout : MonoBehaviour
         // 1) щелчок — гаснет ближайший к герою свет (прожектор над картой)
         Vector3 p = player != null ? player.transform.position : Vector3.zero;
         lights.Sort((a, b) => Vector3.Distance(a.transform.position, p).CompareTo(Vector3.Distance(b.transform.position, p)));
-        if (lights.Count > 0) { lights[0].intensity = 0f; lights.RemoveAt(0); }
+        if (lights.Count > 0) { Sfx.Play("light_off", lights[0].transform.position); lights[0].intensity = 0f; lights.RemoveAt(0); }
+        // вся музыка и фоны комнаты стихают
+        foreach (var a in FindObjectsByType<AmbientSound>(FindObjectsInactive.Exclude)) a.FadeOut(1.5f);
         yield return new WaitForSeconds(0.7f);
+        Sfx.Play2D("light_off", 1f, 0.8f);
 
         // 2) остальной свет мигает и гаснет
         float[] seq = { 0.4f, 1f, 0.15f, 0.7f, 0.05f, 0.3f, 0f };

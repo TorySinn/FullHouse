@@ -6,6 +6,7 @@ public class MrKManPose : MonoBehaviour
 {
     [Range(0, 1)] public float walk;          // 0 — стоит, 1 — идёт
     public float walkPhase;                    // фаза шага, радианы
+    [HideInInspector] public int lastStep = int.MinValue;   // для звука шагов в катсцене
     [Range(0, 1)] public float grabLeft;       // левая рука «держит под руку»
     [Range(0, 1)] public float grabRight;
 

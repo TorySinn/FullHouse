@@ -219,7 +219,8 @@ public class DicePuzzle : MonoBehaviour
     {
         busy = true;
         if (rolls == 0) Hero.Think("hero.dice_first");
-        if (cup != null && which.Length > 1) yield return Shake(cup, 0.45f);
+        if (cup != null && which.Length > 1) { Sfx.Play("dice_shake", cup); yield return Shake(cup, 0.45f); }
+        else if (which.Length == 1) Sfx.Play("cloth", dice[which[0]], 0.4f, 1.6f);   // кубик взяли в руку
 
         // места приземления — сетка без наложений
         var slots = new List<Vector2>();
@@ -247,6 +248,7 @@ public class DicePuzzle : MonoBehaviour
             spins[j] = Random.Range(720f, 1080f);
         }
 
+        Sfx.Play(which.Length > 1 ? "dice_throw" : "die_throw", transform.TransformPoint(new Vector3(0.6f, feltY, 0f)));
         for (float t = 0f; t < dur; t += Time.deltaTime)
         {
             float u = t / dur;
@@ -334,6 +336,7 @@ public class DicePuzzle : MonoBehaviour
         {
             noticed = true;
             Hero.Think("hero.dice_notice");
+            Sfx.Applause();
             round.RaiseRating(85);
         }
     }

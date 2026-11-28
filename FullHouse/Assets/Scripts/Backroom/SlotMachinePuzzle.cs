@@ -30,6 +30,7 @@ public class SlotMachinePuzzle : MonoBehaviour
     private static readonly int Emission = Shader.PropertyToID("_EmissionColor");
 
     public bool Spinning => nextStop >= 0;
+    private AudioSource spinLoop;
     public int[] Shown { get; } = new int[3];
 
     void Start()
@@ -79,6 +80,8 @@ public class SlotMachinePuzzle : MonoBehaviour
     private IEnumerator Pull()
     {
         busy = true;
+        Sfx.Play("coins", transform.position + Vector3.up * 1.05f, 0.5f, 1.3f);   // жетон в щель
+        Sfx.Play("slot_lever", lever != null ? lever : transform);
         // рычаг вниз и обратно
         for (float t = 0f; t < 0.5f; t += Time.deltaTime)
         {
@@ -88,6 +91,7 @@ public class SlotMachinePuzzle : MonoBehaviour
         }
         if (lever != null) lever.localRotation = Quaternion.identity;
         for (int i = 0; i < 3; i++) spinning[i] = true;
+        if (spinLoop == null) spinLoop = Sfx.Loop("reel_spin", reels[1] != null ? reels[1] : transform, 1f);
         nextStop = 0;
         busy = false;
         if (!stopHintShown)
@@ -106,8 +110,15 @@ public class SlotMachinePuzzle : MonoBehaviour
         spinning[i] = false;
         StartCoroutine(Settle(i, idx));
         if (spinButton != null) StartCoroutine(PressButton());
+        Sfx.Play("reel_stop", reels[i] != null ? reels[i] : transform);
         nextStop++;
-        if (nextStop >= 3) { nextStop = -1; StartCoroutine(Evaluate()); }
+        if (spinLoop != null) spinLoop.volume *= 0.65f;   // меньше барабанов — тише стрёкот
+        if (nextStop >= 3)
+        {
+            nextStop = -1;
+            if (spinLoop != null) { Destroy(spinLoop.gameObject); spinLoop = null; }
+            StartCoroutine(Evaluate());
+        }
     }
 
     private IEnumerator Settle(int i, int idx)
@@ -150,6 +161,7 @@ public class SlotMachinePuzzle : MonoBehaviour
                 yield return new WaitForSeconds(0.12f);
             }
             if (bulbMat != null) bulbMat.SetColor(Emission, bulbBase);
+            Sfx.Play("almost", transform.position + Vector3.up * 1.3f);
             Hero.Think("hero.slot_almost");
             busy = false;
             if (round.Tokens == 0) TokenSupply.Instance?.OnOutOfTokens();
@@ -185,6 +197,8 @@ public class SlotMachinePuzzle : MonoBehaviour
         red.type = LightType.Point; red.color = new Color(1f, 0.05f, 0.05f); red.range = 6f; red.shadows = LightShadows.None;
         red.transform.position = transform.position + transform.forward * 0.6f + Vector3.up * 2.2f;
         Hero.Think("hero.slot_siren");
+        Sfx.Play("light_off");
+        var siren = Sfx.Loop("siren", transform, 1f, false);
         for (float t = 0f; t < 5f; t += Time.deltaTime)
         {
             float on = Mathf.Sin(t * 12f) > 0f ? 1f : 0f;
@@ -193,6 +207,9 @@ public class SlotMachinePuzzle : MonoBehaviour
             yield return null;
         }
         Destroy(red.gameObject);
+        if (siren != null) Destroy(siren.gameObject);
+        Sfx.Play("light_on");
+        Sfx.Play("burn");
         if (bulbMat != null) bulbMat.SetColor(Emission, bulbBase);
         for (int i = 0; i < lights.Length; i++) if (lights[i] != null) lights[i].intensity = saved[i];
         RenderSettings.ambientLight = amb;
@@ -207,6 +224,8 @@ public class SlotMachinePuzzle : MonoBehaviour
         paidOut = true;
         // коробка автомата больше не ловит клики — иначе не взять открытку и карту из лотка (ходить сквозь неё всё так же нельзя)
         if (target != null) target.gameObject.layer = 2;
+        Sfx.Play("jackpot", transform.position + Vector3.up * 1.3f);
+        Sfx.Applause();
         // лампочки мигают
         for (int k = 0; k < 14; k++)
         {
@@ -215,6 +234,7 @@ public class SlotMachinePuzzle : MonoBehaviour
         }
         if (bulbMat != null) bulbMat.SetColor(Emission, bulbBase);
         Hero.Think("hero.slot_jackpot");
+        Sfx.Play("drawer", payoutTray != null ? payoutTray : transform);
 
         // лоток выезжает, в нём открытка и K♦
         if (payoutTray != null)
