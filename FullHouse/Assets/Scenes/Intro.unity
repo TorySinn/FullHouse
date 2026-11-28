@@ -13726,6 +13726,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7422926141492840909, guid: c51cdb8892a0ebb448966e4c95c96384, type: 3}
       insertIndex: -1
       addedObject: {fileID: 681051831}
+    - targetCorrespondingSourceObject: {fileID: 7422926141492840909, guid: c51cdb8892a0ebb448966e4c95c96384, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 681051832}
   m_SourcePrefab: {fileID: 100100000, guid: c51cdb8892a0ebb448966e4c95c96384, type: 3}
 --- !u!4 &681051826 stripped
 Transform:
@@ -13759,7 +13762,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 681051829}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 981d87474687cea4ca359eef58044d45, type: 3}
   m_Name: 
@@ -13773,6 +13776,28 @@ MonoBehaviour:
   ledOn: {r: 4, g: 0.16, b: 0.1, a: 4}
   ledOff: {r: 0.02, g: 0.001, b: 0.001, a: 1}
   blinkPeriod: 2.2
+--- !u!95 &681051832
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681051829}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2095c394cd6991f4b818155fc5a43a0c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &685872872
 GameObject:
   m_ObjectHideFlags: 0
@@ -19274,6 +19299,10 @@ MonoBehaviour:
   rightHand: {fileID: 681051830}
   rakeGrip: {fileID: 681051826}
   rakeLength: 1.14
+  croupierAnim: {fileID: 681051832}
+  rakeStep: {x: -0.119999945, y: 0, z: -0.2099998}
+  rakeTouch: 1
+  rakeDone: 2.1
 --- !u!4 &976254822
 Transform:
   m_ObjectHideFlags: 0

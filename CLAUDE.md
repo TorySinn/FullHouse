@@ -18,8 +18,11 @@
   (пробуждение). Зал — копия `Room2_Casino` без загадок; мысли — `intro.1..6`.
   Это «та самая ночь» — **без следов игры**: нет записок, таблички «Добро пожаловать обратно»,
   распечатки с камеры, пиджака на стуле и манекенов. За рулеткой — живой крупье (`CroupierHuman`, модель
-  художника #17): руки над столом, голова следит за героем, лопатка `CroupierRake` в кулаке (`RakeGrip`);
-  `IntroCutscene.AimRake` поворачивает кисть на цель, палка скользит в кулаке — так он сгребает фишки.
+  художника #17/#27) двигается **клипами художника** через `Animator` (`Assets/Animations/Intro/CroupierIntro.controller`:
+  `Idle` → триггер `Rake` → `Croupier_Rake_Collect` → `Idle`; триггер `Watch`, когда в дверях люди К.). Лопатка
+  `CroupierRake` дочерняя к `RakeGrip` в нуле. На время сгребания крупье подходит к столу на `rakeStep`
+  (стопка героя должна быть в (0.10, 0.85) от него, как в клипе), стопка едет за лопаткой с 1.0 до 2.1 с.
+  Старый `AimRake` работает, только если `croupierAnim` пуст.
   Если меняется казино, катсцену пересобрать (скрипт сборки копирует зал целиком).
 - `Assets/Scenes/SampleScene.unity` — первая локация (камера).
 - `Assets/Scenes/Room2_Casino.unity` — вторая локация, казино «Золотой туз» (пока блокаут без загадок).
@@ -53,9 +56,12 @@
   - `TokenSupply`: стаканчик у №4 — 5 жетонов, лоток кассы — 3, 14 жетонов на полу (`Decor/Token`, по одному);
     кончились — шторка кассы выдаёт новые. Размен: клик по `ChangeBooth/ExchangeWindow` с 5 жетонами → шторка,
     в лотке `ChangeBooth/GoldToken` (жетон «К», запись в инвентаре `ktoken`).
-  - Декор: `Decor/ParticipantsStand` (фото — `Textures/Room3/Participant*.png`, клик — `hero.participants`),
-    `Decor/GuardMannequin` (временно копия манекена-крупье из казино, руки опущены; модель — #28),
-    `Decor/BrokenIsland/DeadSlot_1..4` (лампы выключены — `SlotBulbsOff`), `Decor/Litter`. Реквизит — #29.
+  - Декор (модели художника #28, #29): `Decor/ParticipantsStand` (модель `StandArt`, наши TMP-заголовок и номера
+    на держателях `_Pos`, клик — `hero.participants`), `Decor/GuardMannequin` (`MannequinWatch` на кости `Head`,
+    глаза `Eye.L/R`, свой луч `GuardLight`), `Sofa`, `CoffeeTable`, `Litter` (пепельница, стаканчики, бутылки,
+    бумажки), `Jukebox` в юго-западном углу (`JukeboxLights` переливает трубку), `Decor/BrokenIsland/DeadSlot_1..4`.
+    Камера под потолком — `CeilingCamera/CameraArt` (`ShowProps/SecurityCamera`, `CameraTracker` ведёт головку
+    за героем, `BlinkingLight` на `RecLed`).
   - `RatingBoard`: 82 → 85 % (герой заметил кость) → 91 % (джекпот). `SlotScreenFeed` — экран случайного
     автомата раз в 40–70 с показывает героя с потолочной камеры.
   - Выход: `CasinoCashier` на `ChangeBooth` (K♦, реплики `hero.booth_*`), триггер `ChangeBooth/Exit` →
@@ -156,7 +162,9 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
   #2), номер — на табло `ResultBoard`. Верно: свет мигает, выезжает `CardDrawerRig` с K♥
   (`CardPickup`). Неверно: шарик в соседнюю ячейку, фишка пропадает (`NoteInventory.Remove`),
   блэкджек раздаёт заново (`ResetForNewChip`).
-- **Выход — касса** (`Cashier`, `CasinoCashier`): дверь открывается, когда у героя есть K♥, внутри
+- **Выход — касса** (`Cashier`, `CasinoCashier`; модель художника `Cashier/CashierArt` #25, поворот Y 180,
+  дверь — её `Door` с коллайдером и `ClickTarget`, стены-заглушки скрыты, но их коллайдеры работают,
+  надпись `Sign` на держателе `Sign_Pos`, свет на фасад `FacadeLight`): дверь открывается, когда у героя есть K♥, внутри
   `LevelExit` (`requiredCard = KH`, `nextScene` пусто — третьей комнаты пока нет).
 - **Стулья и табуреты** (`SeatSpot`): клик — герой садится лицом к столу (`PlayerMovement.Sit`,
   взгляд — `CameraLookController.SetLook`), подсказка, как играть за этим столом
@@ -244,9 +252,11 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
   озвучка — позже). `IntroSequence` в первой комнате остался как запасной крючок для Timeline.
 - Модели первой комнаты от художника: часы `RoomClock` (старые `ClockModel` скрыты, карта
   лежит в `SecretDrawer` поперёк), рубильник `LeverSwitch` в префабе `SwitchCell`, шахматы `ChessSet`
-  (с конём). Шкаф пока из примитивов (заказ #20). Дверь и замок — старые из примитивов: модель
-  художника `CellDoor` команде понравилась меньше, отдана на переделку (#22, ориентир —
-  `docs/refs/room1_door_game.png`, `room1_lock_game.png`).
+  (с конём), шкаф `Cabinet/CabinetArt` (префаб `Cabinet`, поворот Y 90; `CabinetDoors` крутит `Door_L/Door_R`,
+  старый `CabinetModel` скрыт, коллайдер и `ClickableUIOpener` — на корне `Cabinet`), дверь `CellDoor` +
+  `CellDoorFrame` (переделка #22: барабаны `Wheel_i`, кнопки `Up_i/Down_i` с коллайдерами, символы — старые
+  `WheelText_i` на держателях `_Pos` по x барабанов, z −0.232), радио `Radio/RadioArt` (`ShowProps/Radio`,
+  `RadioBroadcast.onAirLamp` = его `OnAirLamp`).
 
 ## Как работать с проектом через Unity CLI
 - В новой оболочке обновить PATH перед `unity`:

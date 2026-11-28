@@ -40,7 +40,8 @@ public class IntroCutscene : MonoBehaviour
 
     IEnumerator Start()
     {
-        AimRake(rakeRestTarget);
+        if (croupierAnim == null) AimRake(rakeRestTarget);
+        else if (rake != null) rake.localPosition = Vector3.zero;
         Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
         foreach (var s in silhouettes) if (s != null) s.gameObject.SetActive(false);
         if (doorwayLight != null) doorwayLight.enabled = false;
@@ -75,6 +76,7 @@ public class IntroCutscene : MonoBehaviour
         if (door != null) StartCoroutine(SwingDoor(-95f, 1.2f));
         if (doorwayLight != null) doorwayLight.enabled = true;
         for (int i = 0; i < silhouettes.Length; i++) if (silhouettes[i] != null) silhouettes[i].gameObject.SetActive(true);
+        if (croupierAnim != null) croupierAnim.SetTrigger("Watch");   // крупье выпрямляется и смотрит
         var look = doorway + Vector3.down * 0.2f;
         // встаёт и делает шаг в сторону от своего стула — иначе спинка с пиджаком закрывает кадр
         yield return Move(seatEye + new Vector3(-0.5f, 0.2f, -0.65f), look, 2.2f);
@@ -214,10 +216,51 @@ public class IntroCutscene : MonoBehaviour
         }
     }
 
+    [Header("Крупье — анимации художника (#27)")]
+    public Animator croupierAnim;         // клипы Croupier_Idle_Table / Rake_Collect / Watch, триггеры Rake и Watch
+    public Vector3 rakeStep = Vector3.zero; // на сколько крупье подходит к столу на время сгребания (мир)
+    public float rakeTouch = 1.0f, rakeDone = 2.1f; // по заметкам: лопатка за стопкой / стопка подтянута
+
+    // Клип Rake_Collect: на 1.0 с лопатка ложится за стопку, до 2.1 с тянет её к себе.
+    // Стопка едет за латунной лопаткой (6 см ближе к крупье), потом исчезает.
+    private IEnumerator AnimRake(Transform chips)
+    {
+        var body = croupierAnim.transform;
+        Vector3 home = body.position;
+        if (rake != null) rake.localPosition = Vector3.zero;
+        croupierAnim.SetTrigger("Rake");
+        // шаг к столу — за первые 0.6 с
+        for (float t = 0; t < 0.6f; t += Time.deltaTime)
+        {
+            body.position = home + rakeStep * Mathf.SmoothStep(0, 1, t / 0.6f);
+            yield return null;
+        }
+        body.position = home + rakeStep;
+        yield return new WaitForSeconds(rakeTouch - 0.6f);
+        Vector3 a = chips.position;
+        for (float t = 0; t < rakeDone - rakeTouch; t += Time.deltaTime)
+        {
+            Vector3 blade = rake != null ? rake.TransformPoint(0, 0, rakeLength) : a;
+            Vector3 toBody = Vector3.ProjectOnPlane(body.position - blade, Vector3.up).normalized;
+            Vector3 p = blade + toBody * 0.06f; p.y = a.y;
+            chips.position = Vector3.Lerp(a, p, Mathf.Clamp01(t / 0.2f));
+            yield return null;
+        }
+        chips.gameObject.SetActive(false);
+        // возвращается на место, пока клип доигрывает
+        for (float t = 0; t < 0.9f; t += Time.deltaTime)
+        {
+            body.position = home + rakeStep * (1f - Mathf.SmoothStep(0, 1, t / 0.9f));
+            yield return null;
+        }
+        body.position = home;
+    }
+
     // Крупье дотягивается лопаткой до стопки героя и сгребает её к себе — и её нет.
     private IEnumerator Rake(Transform chips, float time)
     {
         if (chips == null) yield break;
+        if (croupierAnim != null) { yield return AnimRake(chips); yield break; }
         Vector3 a = chips.position, b = a + chips.parent.forward * 0.3f;
         Vector3 felt = Vector3.up * 0.012f;
         Vector3 behind = a + chips.parent.forward * 0.05f + felt;          // лопатка ложится за стопку
