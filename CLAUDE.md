@@ -214,6 +214,9 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
   он же sprite asset по умолчанию в TMP Settings). `GameProgress.CollectedCards` — карты в руке героя.
 - `Subtitles` + `Hero.Think(key)` — субтитры вместо озвучки: мысли героя (курсив) и радио
   (`Subtitles.Say("speaker.radio", key)`), очередь, текст из `Loc`. `RadioBroadcast` — эфир и реакции на загадки.
+  **Радио «Удача» есть в каждой комнате** (главный сквозной признак шоу, голос босса): камера — на шкафу,
+  казино — на краю барной стойки, задняя комната — на выключенном автомате `DeadSlot_3`. У каждой комнаты свои
+  `introKeys`/`fillerKeys` (`radio.casino_*`, `radio.back_*`); реакции на загадки — `RadioBroadcast.React(key)`.
 - Игрок на слое Ignore Raycast — клики прицелом проходят сквозь его коллайдер.
 - `GameSettings` — настройки в PlayerPrefs (чувствительность, громкость, полный экран, качество, язык).
 - **Звук** (`Assets/Scripts/Audio/`): клипы — `Assets/Resources/Audio/<id>/` (в папке варианты, играется случайный),

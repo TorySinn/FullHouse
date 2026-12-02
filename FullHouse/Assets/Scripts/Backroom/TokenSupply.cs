@@ -100,7 +100,7 @@ public class TokenSupply : MonoBehaviour
         goldToken.gameObject.SetActive(false);
         if (NoteInventory.Instance != null)
             NoteInventory.Instance.Add("ktoken", "note.ktoken", () => Loc.T("note.ktoken.text"));
-        Hero.Think("hero.ktoken");
+        Hero.Think("hero.ktoken"); RadioBroadcast.React("radio.react_ktoken");
         round.RaiseRating(87);
     }
 

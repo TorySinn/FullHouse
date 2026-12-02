@@ -25,6 +25,16 @@ public class RadioBroadcast : MonoBehaviour
     private readonly List<string> fillerPool = new List<string>();
     private MaterialPropertyBlock mpb;
 
+    public static RadioBroadcast Instance { get; private set; }
+    void Awake() { Instance = this; }
+    void OnDestroy() { if (Instance == this) Instance = null; }
+
+    // Реакция ведущего на то, что сделал герой (загадки казино и задней комнаты зовут это сами).
+    public static void React(string key)
+    {
+        if (Instance != null && Instance.isActiveAndEnabled) Subtitles.Say(Speaker, key);
+    }
+
     void Start()
     {
         if (cabinet != null) cabinet.OnSolved += _ => Subtitles.Say(Speaker, "radio.react_cabinet");

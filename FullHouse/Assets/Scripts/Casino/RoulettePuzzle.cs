@@ -235,7 +235,7 @@ public class RoulettePuzzle : MonoBehaviour
     {
         Solved = true;
         if (betChip != null) Destroy(betChip);
-        Sfx.Play("win_sax");
+        Sfx.Play("win_sax"); RadioBroadcast.React("radio.react_roulette");
         Sfx.Applause();
         Hero.Think("hero.rl_win");
         StartCoroutine(FlashLights());

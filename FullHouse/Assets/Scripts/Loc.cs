@@ -84,6 +84,23 @@ public static class Loc
         { "radio.ad_loans",     new[] { "Need money right now? Kind Uncle Loans: no paperwork, no questions, no paying back… kidding! With paying back.", "Нужны деньги прямо сейчас? Займы «Добрый дядя»: без справок, без вопросов, без возврата… шучу! С возвратом." } },
         { "radio.ad_casino",    new[] { "Golden Ace Casino: bets accepted until your very last chip! Luck loves the brave.", "Казино «Золотой туз»: ставки принимаются до последней фишки! Удача любит смелых." } },
         { "radio.tip_watched",  new[] { "Today's handy tip: if it feels like someone is watching you — relax. It's all in your head. Probably.", "Рубрика «Полезный совет»: если вам кажется, что за вами следят, — расслабьтесь. Вам кажется. Наверное." } },
+        // радио в казино
+        { "radio.casino_intro_1", new[] { "Lucky Radio is back on the air! Tonight we're broadcasting live from the Golden Ace. Smell that? That's fortune.", "Радио «Удача» снова в эфире! Сегодня мы ведём трансляцию прямо из «Золотого туза». Чувствуете запах? Это удача." } },
+        { "radio.casino_intro_2", new[] { "A warm welcome to our returning guest! We kept your table. And your bill.", "Тёплый привет нашему постоянному гостю! Ваш столик мы сохранили. И ваш счёт тоже." } },
+        { "radio.casino_ad_bar",  new[] { "The Golden Ace bar: drinks on the house! …Well, on someone's house.", "Бар «Золотого туза»: напитки за счёт заведения! …Ну, за чей-то счёт." } },
+        { "radio.casino_tip",     new[] { "Expert advice: in blackjack, always trust the dealer. The dealer would never lie to you.", "Совет эксперта: в блэкджеке всегда доверяйте дилеру. Дилер вас никогда не обманет." } },
+        { "radio.casino_wheel",   new[] { "Ladies and gentlemen, the wheel is spinning! Remember — the house always wins. But tonight the house is generous.", "Дамы и господа, колесо крутится! Помните — заведение всегда выигрывает. Но сегодня заведение щедрое." } },
+        { "radio.react_blackjack",new[] { "Blackjack! Somebody at the Golden Ace just beat the dealer. Our sponsors are… thrilled.", "Блэкджек! Кто-то в «Золотом тузе» только что обыграл дилера. Наши спонсоры… в восторге." } },
+        { "radio.react_roulette", new[] { "Bingo — I mean, roulette! The number came in! Isn't it nice when everything goes according to plan?", "Бинго — то есть рулетка! Номер сыграл! Как приятно, когда всё идёт по плану, правда?" } },
+        // радио в задней комнате
+        { "radio.back_intro_1",   new[] { "Lucky Radio, late-night edition! For the most persistent players — a special draw in the back room!", "Радио «Удача», ночной выпуск! Для самых упорных — специальный розыгрыш в задней комнате!" } },
+        { "radio.back_intro_2",   new[] { "The rules are simple: pull the lever, catch the luck. And no peeking at the dice. Everyone peeks.", "Правила простые: дёрни рычаг — поймай удачу. И не подглядывайте за костями. Все подглядывают." } },
+        { "radio.back_ad_tokens", new[] { "Out of tokens? The change booth never sleeps! Five for one — a bargain, if you think about it. Don't think about it.", "Кончились жетоны? Разменная касса работает круглосуточно! Пять за один — выгодно, если подумать. Не думайте." } },
+        { "radio.back_rating",    new[] { "Our ratings are climbing tonight! Thank you, contestant — I mean, dear listener.", "Наши рейтинги сегодня растут! Спасибо, участник — то есть, дорогой слушатель." } },
+        { "radio.react_dice",     new[] { "Rumor has it one of the dice in the back room has a favorite number. Rumors, rumors…", "Ходят слухи, что у одного из кубиков в задней комнате есть любимое число. Слухи, слухи…" } },
+        { "radio.react_ktoken",   new[] { "A golden token has left the booth! Someone is serious tonight.", "Золотой жетон покинул кассу! Кто-то сегодня настроен серьёзно." } },
+        { "radio.react_siren",    new[] { "Oops! Wrong machine, wrong night. Don't worry, folks — losing builds character.", "Ой! Не тот автомат, не та ночь. Не переживайте, друзья, — проигрыш закаляет характер." } },
+        { "radio.react_jackpot",  new[] { "JACKPOT! Our audience is on its feet! …I mean, our listeners. At home. Alone. Definitely.", "ДЖЕКПОТ! Наш зал аплодирует стоя! …То есть наши слушатели. Дома. Одни. Точно." } },
         { "radio.music",        new[] { "And now, our hit of the week — \"Everything Will Be Fine\"! …Oh, the tape got chewed. Well, you get the idea.", "А теперь — хит недели, «Всё будет хорошо»! …Ой, кассету зажевало. Ну, вы поняли." } },
 
         // Мысли героя

@@ -335,7 +335,7 @@ public class DicePuzzle : MonoBehaviour
         if (h.Count >= 6 && same >= 3)
         {
             noticed = true;
-            Hero.Think("hero.dice_notice");
+            Hero.Think("hero.dice_notice"); RadioBroadcast.React("radio.react_dice");
             Sfx.Applause();
             round.RaiseRating(85);
         }

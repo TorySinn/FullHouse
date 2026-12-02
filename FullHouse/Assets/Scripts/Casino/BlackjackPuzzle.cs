@@ -169,7 +169,7 @@ public class BlackjackPuzzle : MonoBehaviour
         if (win)
         {
             Solved = true;
-            Sfx.Play("win_sax");
+            Sfx.Play("win_sax"); RadioBroadcast.React("radio.react_blackjack");
             Sfx.Applause();
             Hero.Think(h == 21 ? "hero.bj_win21" : (d > 21 ? "hero.bj_win_stand" : "hero.bj_win"));
             Sfx.Play("drawer", prizeDrawer != null ? prizeDrawer : transform);

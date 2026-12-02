@@ -196,7 +196,7 @@ public class SlotMachinePuzzle : MonoBehaviour
         var red = new GameObject("SirenLight").AddComponent<Light>();
         red.type = LightType.Point; red.color = new Color(1f, 0.05f, 0.05f); red.range = 6f; red.shadows = LightShadows.None;
         red.transform.position = transform.position + transform.forward * 0.6f + Vector3.up * 2.2f;
-        Hero.Think("hero.slot_siren");
+        Hero.Think("hero.slot_siren"); RadioBroadcast.React("radio.react_siren");
         Sfx.Play("light_off");
         var siren = Sfx.Loop("siren", transform, 1f, false);
         for (float t = 0f; t < 5f; t += Time.deltaTime)
@@ -233,7 +233,7 @@ public class SlotMachinePuzzle : MonoBehaviour
             yield return new WaitForSeconds(0.11f);
         }
         if (bulbMat != null) bulbMat.SetColor(Emission, bulbBase);
-        Hero.Think("hero.slot_jackpot");
+        Hero.Think("hero.slot_jackpot"); RadioBroadcast.React("radio.react_jackpot");
         Sfx.Play("drawer", payoutTray != null ? payoutTray : transform);
 
         // лоток выезжает, в нём открытка и K♦
