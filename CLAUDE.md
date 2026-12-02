@@ -280,7 +280,7 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
   Детали светильников (абажур, патрон, колпак) не отбрасывают тени — иначе на потолке
   появляются огромные тени с ровными краями.
 - Модель тела/ног убрана по просьбе команды (мешала обзору).
-- Фон главного меню — арт sakuraarian (PR #35): `Textures/Menu/MenuBackground_KD.jpg` в `MenuCanvas/Background`
+- Фон главного меню — арт sakuraarian (PR #35): `Textures/Menu/MenuBackground_KD_Dark.jpg` (затемнённая копия `MenuBackground_KD.jpg` без фиолетового оттенка) в `MenuCanvas/Background`
   (`AspectRatioFitter` Envelope — заполняет экран без искажений), запасной вариант с A♣ — `MenuBackground_AC.jpg`;
   заглушка `MenuCanvas/PlaceholderArt` выключена.
 - Вступительного текста нет: перед первой комнатой — катсцена `Intro` (немая, мысли субтитрами;
