@@ -28,7 +28,7 @@
 - `Assets/Scenes/Room2_Casino.unity` — вторая локация, казино «Золотой туз» (пока блокаут без загадок).
 - `Assets/Scenes/Room3_Backroom.unity` — третья локация, задняя комната «Золотого туза»
   (**модели и логика загадок готовы, баги не вычищены**; план — `docs/GameDesign.md` → «Комната 3»).
-  Кислотный неоновый подвал 14×10×3.2 м: 6 автоматов `SlotMachines/SlotMachine_1..6/Model` (`SlotMachine`, номер — TMP на `NumberPlate`) с табуретами,
+  Прокуренный кирпичный подвал 14×10×3.2 м: 6 автоматов `SlotMachines/SlotMachine_1..6/Model` (`SlotMachine`, номер — TMP на `NumberPlate`) с табуретами,
   стол `CrapsTable` с 5 кубиками `Dice` и стаканчиком, табло `JackpotBoard`/`RatingBoard` (оба — модель `JackpotBoard`), касса
   `ChangeBooth` (будущий выход), камера под потолком `CeilingCamera`, запертая дверь в южной стене.
   Материалы — `Assets/Materials/Room3/`, пост-обработка — `Assets/Settings/Room3BackroomProfile.asset`.
@@ -70,8 +70,12 @@
     открытка в лотке.
   - **Стиль:** вывески и табло — шрифты Russo One и Press Start 2P (`Assets/Fonts/`, OFL) со светящимися
     материалами `RussoOne Neon Gold/Pink/Violet`, `PressStart2P LED` (HDR-цвет лица → Bloom). Панели табло —
-    `Materials/Room3/BoardDisplay`. Стены — обои `Textures/Room3/Wallpaper.png` и панели `Wainscot` с хромовым
-    поручнем; пол блестящий, отражения — запечённый `Room3Reflections`. Pangolin в этой комнате не использовать.
+    `Materials/Room3/BoardDisplay`. Pangolin в этой комнате не использовать.
+    **Вайб — прокуренный подпольный подвал 50-х, неон только акцентами.** Текстуры — Poly Haven, CC0,
+    `Textures/Room3/PolyHaven/` (цвет + нормали): кирпич `red_brick_03` (`WallPaint`), плитка `worn_tile_floor`
+    (`Linoleum`), бетон `concrete_wall_008` (`CeilingTiles`). Под потолком `Ceiling_Pipes` (балки, трубы, хомуты),
+    голые лампочки `BareBulbs` (качаются, `HangingLamp`), абажуры зелёные, свет тёплый; неоновые полосы
+    `NeonStrips` выключены, `Wainscot` — низкий тёмный плинтус. Отражения — запечённый `Room3Reflections`.
 - В редакторе Play всегда стартует с MainMenu (`Assets/Scripts/Editor/PlayFromMainMenu.cs`,
   отключается в меню Tools → FullHouse → Play From Main Menu).
 
