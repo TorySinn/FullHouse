@@ -24,8 +24,9 @@ public class Subtitles : MonoBehaviour
         if (text != null) text.text = "";
     }
 
-    void OnEnable() { Loc.Changed += Render; }
-    void OnDisable() { Loc.Changed -= Render; }
+    private float baseFontSize = -1f;
+    void OnEnable() { Loc.Changed += Render; GameSettings.Changed += Render; }
+    void OnDisable() { Loc.Changed -= Render; GameSettings.Changed -= Render; }
     void OnDestroy() { if (Instance == this) Instance = null; }
 
     // speakerKey == null — мысль героя (курсив без подписи).
@@ -64,7 +65,9 @@ public class Subtitles : MonoBehaviour
     private void Render()
     {
         if (text == null) return;
-        if (!current.HasValue) { text.text = ""; return; }
+        if (!current.HasValue || !GameSettings.SubtitlesOn) { text.text = ""; return; }
+        if (baseFontSize < 0f) baseFontSize = text.fontSize;
+        text.fontSize = baseFontSize * (GameSettings.SubtitleSize == 0 ? 0.8f : GameSettings.SubtitleSize == 2 ? 1.3f : 1f);
 
         var line = current.Value;
         string body = Body(line);

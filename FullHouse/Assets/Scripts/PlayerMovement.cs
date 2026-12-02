@@ -210,7 +210,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void ShowHint(string message, float seconds)
     {
-        if (hintText == null) return;
+        if (hintText == null || !GameSettings.HintsOn) return;
         hintText.text = message;
         hintText.gameObject.SetActive(true);
         hintHideTime = Time.time + seconds;

@@ -63,6 +63,18 @@ public static class Sfx
 
     private static Def D(string id) => Defs.TryGetValue(id, out var d) ? d : new Def(0.6f);
 
+    // Группы громкости из настроек: музыка, окружение, интерфейс, остальное — эффекты.
+    public enum Group { Music, Ambience, UI, Effects }
+    public static Group GroupOf(string id)
+    {
+        if (id.StartsWith("music_")) return Group.Music;
+        if (id.StartsWith("ui_")) return Group.UI;
+        if (id == "room_tone" || id == "hum_neon" || id == "clock_tick" || id == "radio_static" || id == "crowd") return Group.Ambience;
+        return Group.Effects;
+    }
+    public static float GroupVolume(Group g) => g == Group.Music ? GameSettings.MusicVolume : g == Group.Ambience ? GameSettings.AmbienceVolume
+                                            : g == Group.UI ? GameSettings.UIVolume : GameSettings.EffectsVolume;
+
     // Разовый звук. В точке — 3D, без точки — 2D.
     public static AudioSource Play(string id, Vector3? at = null, float volume = 1f, float pitch = 1f)
     {
@@ -74,7 +86,7 @@ public static class Sfx
         Setup(src, d, at.HasValue && !d.ui);
         if (at.HasValue) go.transform.position = at.Value;
         src.clip = clip;
-        src.volume = d.vol * volume;
+        src.volume = d.vol * volume * GroupVolume(GroupOf(id));
         src.pitch = pitch * (1f + Random.Range(-d.pitchVar, d.pitchVar));
         src.Play();
         Object.Destroy(go, clip.length / Mathf.Max(0.1f, Mathf.Abs(src.pitch)) + 0.2f);
@@ -97,9 +109,11 @@ public static class Sfx
         if (parent != null) { go.transform.SetParent(parent, false); }
         var src = go.AddComponent<AudioSource>();
         Setup(src, d, parent != null && !d.ui);
-        src.clip = clip; src.loop = true; src.volume = d.vol * volume;
+        var grp = GroupOf(id);
+        src.clip = clip; src.loop = true; src.volume = d.vol * volume * GroupVolume(grp);
         if (randomStart) src.time = Random.Range(0f, clip.length * 0.9f);
         src.Play();
+        go.AddComponent<SfxGroupVolume>().Init(src, grp);
         return src;
     }
 
@@ -139,5 +153,23 @@ public class FadeAndDie : MonoBehaviour
         else if (t < fadeIn + hold) src.volume = target;
         else if (t < fadeIn + hold + fadeOut) src.volume = target * (1f - (t - fadeIn - hold) / fadeOut);
         else Destroy(gameObject);
+    }
+}
+
+// Петля помнит, в какой группе громкости она играет: при смене ползунка в настройках
+// громкость пересчитывается на лету (с учётом затуханий, которые меняют её сами).
+public class SfxGroupVolume : MonoBehaviour
+{
+    private AudioSource src; private Sfx.Group group; private float applied = 1f;
+    public void Init(AudioSource s, Sfx.Group g) { src = s; group = g; applied = Mathf.Max(0.0001f, Sfx.GroupVolume(g)); }
+    void OnEnable() { GameSettings.AudioChanged += Refresh; }
+    void OnDisable() { GameSettings.AudioChanged -= Refresh; }
+    private void Refresh()
+    {
+        if (src == null) return;
+        float now = Sfx.GroupVolume(group);
+        float raw = src.volume / applied;          // громкость без множителя группы
+        applied = Mathf.Max(0.0001f, now);
+        src.volume = raw * now;
     }
 }

@@ -18,6 +18,10 @@ public class MenuButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     private RectTransform rt;
     private Vector2 basePos;
+
+    // Кнопку передвинули кодом (например, вкладки настроек) — запомнить новое место.
+    public void Rebase() { if (rt == null) rt = (RectTransform)transform; basePos = rt.anchoredPosition; Apply(t); }
+    public void SetNormalColor(Color c) { normalColor = c; Apply(Mathf.SmoothStep(0f, 1f, t)); }
     private bool hovered;
     private float t;
 

@@ -2,15 +2,27 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Строка настроек вида «Название   ‹ значение ›». Стрелки меняют значение.
-public enum SettingKind { Sensitivity, Volume, Fullscreen, Quality, Language }
-
+// Строка настроек вида «Название   ‹ значение ›». Стрелки (и колёсико над строкой) меняют значение.
+// Что показывать и как менять — задаёт SettingsPanel через Setup.
 public class SettingRow : MonoBehaviour
 {
-    public SettingKind kind;
     public Button left;
     public Button right;
     public TMP_Text value;
+    public TMP_Text label;
+
+    private System.Func<string> getter;
+    private System.Action<int> change;
+    private System.Func<bool> enabledIf;
+
+    public void Setup(string labelKey, System.Func<string> get, System.Action<int> onChange, System.Func<bool> enabled = null)
+    {
+        getter = get; change = onChange; enabledIf = enabled;
+        if (label == null) label = transform.Find("Label")?.GetComponent<TMP_Text>();
+        var lt = label != null ? label.GetComponent<LocalizedText>() : null;
+        if (lt != null) { lt.key = labelKey; lt.Refresh(); } else if (label != null) label.text = Loc.T(labelKey);
+        Refresh();
+    }
 
     void Awake()
     {
@@ -21,60 +33,31 @@ public class SettingRow : MonoBehaviour
     void OnEnable()
     {
         Loc.Changed += Refresh;
+        GameSettings.Changed += Refresh;
         Refresh();
     }
 
     void OnDisable()
     {
         Loc.Changed -= Refresh;
+        GameSettings.Changed -= Refresh;
     }
 
     private void Change(int dir)
     {
-        switch (kind)
-        {
-            case SettingKind.Sensitivity:
-                GameSettings.SetSensitivity(Mathf.Round((GameSettings.Sensitivity + dir * 0.1f) * 10f) / 10f);
-                break;
-            case SettingKind.Volume:
-                GameSettings.SetVolume(Mathf.Round((GameSettings.Volume + dir * 0.1f) * 10f) / 10f);
-                break;
-            case SettingKind.Fullscreen:
-                GameSettings.SetFullscreen(!GameSettings.Fullscreen);
-                break;
-            case SettingKind.Quality:
-                int n = QualitySettings.names.Length;
-                GameSettings.SetQuality(((GameSettings.Quality + dir) % n + n) % n);
-                break;
-            case SettingKind.Language:
-                int count = System.Enum.GetValues(typeof(GameLanguage)).Length;
-                GameSettings.SetLanguage((GameLanguage)((((int)Loc.Language + dir) % count + count) % count));
-                break;
-        }
+        if (change == null || (enabledIf != null && !enabledIf())) return;
+        change(dir);
         Refresh();
-    }
-
-    // Внутренние имена уровней качества из шаблона URP («Mobile», «PC») игроку непонятны —
-    // показываем их как «Низкая» / «Высокая».
-    private static string QualityLabel(int level)
-    {
-        level = Mathf.Clamp(level, 0, QualitySettings.names.Length - 1);
-        string name = QualitySettings.names[level];
-        if (name == "Mobile") return Loc.T("quality.low");
-        if (name == "PC") return Loc.T("quality.high");
-        return name;
     }
 
     public void Refresh()
     {
-        if (value == null) return;
-        switch (kind)
-        {
-            case SettingKind.Sensitivity: value.text = GameSettings.Sensitivity.ToString("0.0"); break;
-            case SettingKind.Volume: value.text = Mathf.RoundToInt(GameSettings.Volume * 100f) + "%"; break;
-            case SettingKind.Fullscreen: value.text = Loc.T(GameSettings.Fullscreen ? "common.on" : "common.off"); break;
-            case SettingKind.Quality: value.text = QualityLabel(GameSettings.Quality); break;
-            case SettingKind.Language: value.text = Loc.LanguageName(Loc.Language); break;
-        }
+        if (value == null || getter == null) return;
+        bool on = enabledIf == null || enabledIf();
+        value.text = on ? getter() : "—";
+        var c = value.color; c.a = on ? 1f : 0.35f; value.color = c;
+        if (label != null) { var lc = label.color; lc.a = on ? 1f : 0.45f; label.color = lc; }
+        if (left != null) left.interactable = on;
+        if (right != null) right.interactable = on;
     }
 }
