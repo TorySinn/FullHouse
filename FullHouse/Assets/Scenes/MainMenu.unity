@@ -1033,7 +1033,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1467512908}
   m_Father: {fileID: 1817091537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2414,12 +2415,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1817091537}
+  m_Father: {fileID: 606624930}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -560, y: 0}
-  m_SizeDelta: {x: 700, y: 1000}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1467512909
 MonoBehaviour:
@@ -2433,10 +2434,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f852e3979e08c264db0fe3b6bf134a2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuDust
-  count: 40
+  count: 45
   sizeRange: {x: 2, y: 5}
   speedRange: {x: 8, y: 22}
   color: {r: 1, g: 0.89, b: 0.69, a: 0.8}
+  useCone: 1
+  coneTopY: 0.915
+  coneTopX: {x: 0.868, y: 0.918}
+  coneBottomY: 0.2
+  coneBottomX: {x: 0.72, y: 1}
 --- !u!1 &1479147918
 GameObject:
   m_ObjectHideFlags: 0
@@ -2947,7 +2953,6 @@ RectTransform:
   m_Children:
   - {fileID: 606624930}
   - {fileID: 1105364956}
-  - {fileID: 1467512908}
   - {fileID: 36782244}
   - {fileID: 988990392}
   - {fileID: 1983194940}
