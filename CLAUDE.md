@@ -65,7 +65,7 @@
   - `RatingBoard`: 82 → 85 % (герой заметил кость) → 91 % (джекпот). `SlotScreenFeed` — экран случайного
     автомата раз в 40–70 с показывает героя с потолочной камеры.
   - Выход: `CasinoCashier` на `ChangeBooth` (K♦, реплики `hero.booth_*`), триггер `ChangeBooth/Exit` →
-    `ShowBlackout` → пока `MainMenu` (комнаты 4 нет). `Col_Front` кассы на Ignore Raycast — иначе не взять жетоны и чек.
+    `ShowBlackout` → `Room4_Apartment`. `Col_Front` кассы на Ignore Raycast — иначе не взять жетоны и чек.
   - Записки: накладная, чек кассы (`Note_Receipt`), записка прошлого участника (`Note_Participant3`, на полу у №6),
     открытка в лотке.
   - **Стиль:** вывески и табло — шрифты Russo One и Press Start 2P (`Assets/Fonts/`, OFL) со светящимися
@@ -76,6 +76,16 @@
     (`Linoleum`), бетон `concrete_wall_008` (`CeilingTiles`). Под потолком `Ceiling_Pipes` (балки, трубы, хомуты),
     голые лампочки `BareBulbs` (качаются, `HangingLamp`), абажуры зелёные, свет тёплый; неоновые полосы
     `NeonStrips` выключены, `Wainscot` — низкий тёмный плинтус. Отражения — запечённый `Room3Reflections`.
+- `Assets/Scenes/Room4_Apartment.unity` — четвёртая локация, **однушка героя** (блокаут из заглушек, логики загадок
+  пока нет; концепт — `docs/GameDesign.md` → «Комната 4», модели заказаны #30–#33). Планировка: комната x[-5,-1] z[-2,4],
+  прихожая x[-1,2] z[-2,1], ванная x[2,4] z[-2,1], кухня x[-1,4] z[1,4], потолок 2.7. Собрана скриптом: стены —
+  «половинки» по 6 см со своей стороны у каждого помещения, меши с UV в метрах (`Materials/Room4/GeneratedMeshes.asset`),
+  полы и потолки — плитками ≤2×2 м. Текстуры — Poly Haven CC0 (`Textures/Room4/PolyHaven/`): обои, паркет «ёлочкой»,
+  плитка, штукатурка. Мебель — заглушки `Furniture/<Помещение>/<Имя>` (имена = будущие префабы из #30),
+  `Furniture/Bath/BreakPanel` — место стены-пролома. Свет: утреннее солнце `MorningSun` через окна, абажуры
+  `Lamp_*` (качаются), подсветка окон `Glow_*`; вид из окна — заглушка `Textures/Room4/WindowView.png`.
+  Появление — `HomeArrival` (рассвет, голова поднимается, мысли `hero.room4_wake*`). Радио на подоконнике кухни
+  (`radio.home_*`). Игрок и UI скопированы из задней комнаты. Переход: касса задней комнаты → `Room4_Apartment`.
 - В редакторе Play всегда стартует с MainMenu (`Assets/Scripts/Editor/PlayFromMainMenu.cs`,
   отключается в меню Tools → FullHouse → Play From Main Menu).
 

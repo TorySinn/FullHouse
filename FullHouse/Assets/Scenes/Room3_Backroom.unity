@@ -33878,7 +33878,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowBlackout
   requiredCard: KD
-  nextScene: MainMenu
+  nextScene: Room4_Apartment
   delayAfterCard: 0.4
   darkHold: 1.4
   stageLights: {fileID: 0}

@@ -101,6 +101,14 @@ public static class Loc
         { "radio.react_ktoken",   new[] { "A golden token has left the booth! Someone is serious tonight.", "Золотой жетон покинул кассу! Кто-то сегодня настроен серьёзно." } },
         { "radio.react_siren",    new[] { "Oops! Wrong machine, wrong night. Don't worry, folks — losing builds character.", "Ой! Не тот автомат, не та ночь. Не переживайте, друзья, — проигрыш закаляет характер." } },
         { "radio.react_jackpot",  new[] { "JACKPOT! Our audience is on its feet! …I mean, our listeners. At home. Alone. Definitely.", "ДЖЕКПОТ! Наш зал аплодирует стоя! …То есть наши слушатели. Дома. Одни. Точно." } },
+        // радио дома (комната 4)
+        { "radio.home_intro_1",   new[] { "Good morning, dear listeners! Lucky Radio wishes you a wonderful morning at home. No debts, no worries — just you and your cozy kitchen!", "Доброе утро, дорогие слушатели! Радио «Удача» желает вам чудесного утра дома. Ни долгов, ни забот — только вы и ваша уютная кухня!" } },
+        { "radio.home_intro_2",   new[] { "Today is a perfect day to start everything over. Isn't it nice to be home? Look around — everything's just where you left it.", "Сегодня идеальный день, чтобы начать всё сначала. Приятно быть дома, правда? Оглянитесь — всё лежит там, где вы оставили." } },
+        { "radio.home_ad",        new[] { "Our sponsor reminds you: there's no place like home. Especially if someone built it for you.", "Наш спонсор напоминает: нет места лучше дома. Особенно если его для вас построили." } },
+        { "radio.home_tip",       new[] { "Housekeeping tip of the day: don't eat the fruit in the bowl. Just admire it.", "Хозяйственный совет дня: не ешьте фрукты из вазы. Просто любуйтесь." } },
+        { "hero.room4_wake1",     new[] { "…Sunlight. A pillow. My own bed?", "…Солнце. Подушка. Моя кровать?" } },
+        { "hero.room4_wake2",     new[] { "Was it all a dream?..", "Это был сон?.." } },
+        { "hero.room4_wake3",     new[] { "My apartment. Everything's in its place. Too much in its place.", "Моя квартира. Всё на своих местах. Слишком на своих местах." } },
         { "radio.music",        new[] { "And now, our hit of the week — \"Everything Will Be Fine\"! …Oh, the tape got chewed. Well, you get the idea.", "А теперь — хит недели, «Всё будет хорошо»! …Ой, кассету зажевало. Ну, вы поняли." } },
 
         // Мысли героя
