@@ -35,7 +35,7 @@ public class CasinoArrival : MonoBehaviour
     IEnumerator Start()
     {
         player = FindAnyObjectByType<PlayerMovement>();
-        if (player != null) player.isChained = true;
+        if (player != null) player.isFrozen = true;
         if (ScreenFader.Instance != null) ScreenFader.Instance.SetBlack(true);
         if (spotLens != null) spotLens.enabled = false;
 
@@ -65,7 +65,7 @@ public class CasinoArrival : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
         if (cam != null) cam.transform.localRotation = Quaternion.identity;
         if (look != null) look.enabled = true;
-        if (player != null) player.isChained = false;
+        if (player != null) player.isFrozen = false;
         foreach (var k in afterLines) Hero.Think(k);
     }
 

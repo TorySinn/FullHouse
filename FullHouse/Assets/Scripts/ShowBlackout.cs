@@ -35,7 +35,7 @@ public class ShowBlackout : MonoBehaviour
     {
         var player = FindAnyObjectByType<PlayerMovement>();
         yield return new WaitForSeconds(delayAfterCard);
-        if (player != null) player.isChained = true;     // смотреть можно, идти — нет
+        if (player != null) player.isFrozen = true;     // смотреть можно, идти — нет
 
         var lights = new List<Light>(FindObjectsByType<Light>(FindObjectsInactive.Exclude));
         lights.RemoveAll(l => !l.enabled || l.intensity <= 0f);

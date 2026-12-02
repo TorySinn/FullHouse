@@ -19,7 +19,7 @@ public class SeatSpot : MonoBehaviour
         if (cam == null) cam = Camera.main;
         if (cam == null) return;
         var player = FindAnyObjectByType<PlayerMovement>();
-        if (player == null || player.IsSeated || player.isChained) return;
+        if (player == null || player.IsSeated || player.isChained || player.isFrozen) return;
 
         Ray ray = InteractionInput.GetPointerRay(cam);
         if (!Physics.Raycast(ray, out RaycastHit hit, clickDistance) || !hit.collider.transform.IsChildOf(transform)) return;

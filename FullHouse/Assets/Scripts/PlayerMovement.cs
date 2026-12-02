@@ -28,6 +28,8 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Цепь")]
     public bool isChained = true;
+    [Tooltip("Герой замер по сценарию (появление, смена декораций): нельзя ходить и садиться, но подсказки про цепь нет")]
+    public bool isFrozen = false;
     public GameObject chainVisual; // модель цепи, исчезает при освобождении
 
     [Header("Подсказки на экране")]
@@ -58,6 +60,8 @@ public class PlayerMovement : MonoBehaviour
         UpdateCrouch();
 
         Vector2 input = ReadMoveInput();
+
+        if (isFrozen) { HorizontalSpeed = 0f; return; }
 
         if (isChained)
         {

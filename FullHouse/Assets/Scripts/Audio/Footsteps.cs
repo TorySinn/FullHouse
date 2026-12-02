@@ -25,7 +25,7 @@ public class Footsteps : MonoBehaviour
         Vector3 p = transform.position;
         Vector3 d = p - last; d.y = 0f;
         last = p;
-        if (pm != null && (pm.IsSeated || pm.isChained)) { dist = 0f; return; }
+        if (pm != null && (pm.IsSeated || pm.isChained || pm.isFrozen)) { dist = 0f; return; }
         if (!cc.isGrounded || d.magnitude > 1f) return;   // прыжки и телепорты не считаем
         dist += d.magnitude;
         bool crouch = cc.height < 1.4f;
