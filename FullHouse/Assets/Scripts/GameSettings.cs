@@ -41,7 +41,18 @@ public static class GameSettings
         if (QualitySettings.GetQualityLevel() != Quality && Quality >= 0 && Quality < QualitySettings.names.Length)
             QualitySettings.SetQualityLevel(Quality, true);
 #if !UNITY_EDITOR
-        Screen.fullScreen = Fullscreen;
+        ApplyScreen(Fullscreen);
+#endif
+    }
+
+    // Полный экран — всегда в родном разрешении монитора (иначе картинка мыльная и «пиксельная»);
+    // окно — 3/4 от экрана.
+    private static void ApplyScreen(bool full)
+    {
+#if !UNITY_EDITOR
+        var native = Screen.currentResolution;
+        if (full) Screen.SetResolution(native.width, native.height, FullScreenMode.FullScreenWindow);
+        else Screen.SetResolution(native.width * 3 / 4, native.height * 3 / 4, FullScreenMode.Windowed);
 #endif
     }
 
@@ -66,7 +77,7 @@ public static class GameSettings
     {
         EnsureLoaded();
         Fullscreen = value;
-        Screen.fullScreen = value;
+        ApplyScreen(value);
         PlayerPrefs.SetInt(KeyFullscreen, value ? 1 : 0);
         PlayerPrefs.Save();
     }
