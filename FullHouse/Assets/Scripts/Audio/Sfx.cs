@@ -41,7 +41,7 @@ public static class Sfx
         { "shutter", new Def(0.4f, 0.03f) }, { "gold_token", new Def(0.35f, 0f, ui: true) },
         // длинные (петли — через Loop / AmbientSound)
         { "siren", new Def(0.3f, 0f, 4f, 40f) }, { "alarm", new Def(0.3f, 0f, 4f, 40f) },
-        { "applause", new Def(0.4f, 0f, ui: true) },
+        { "applause", new Def(0.4f, 0f, ui: true) }, { "phone_ring", new Def(0.55f, 0f, 1.5f, 22f) },
         { "hum_neon", new Def(0.35f, 0f) }, { "room_tone", new Def(0.3f, 0f) },
         { "reel_spin", new Def(0.15f, 0f, 1f, 6f) }, { "roulette_roll", new Def(0.5f, 0f, 1f, 10f) },
         { "clock_tick", new Def(0.45f, 0f, 1f, 9f) }, { "radio_static", new Def(0.12f, 0f, 1f, 8f) },

@@ -3764,6 +3764,12 @@ MonoBehaviour:
   - radio.ad_casino
   - radio.tip_watched
   - radio.music
+  - radio.r1_call
+  - radio.r1_horoscope
+  - radio.r1_chess
+  - radio.r1_lottery
+  - radio.r1_clock
+  - radio.r1_ad_locks
   fillerInterval: {x: 70, y: 110}
   cabinet: {fileID: 1404448068}
   lights: {fileID: 1775716362}

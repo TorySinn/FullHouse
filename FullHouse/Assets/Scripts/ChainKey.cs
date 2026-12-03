@@ -30,7 +30,7 @@ public class ChainKey : MonoBehaviour
     public void PickUp()
     {
         Sfx.Play("metal_click", this);
-        if (player != null) { player.Unchain(); Sfx.Play("chain", player.transform.position + Vector3.down * 1.5f); Sfx.Play("metal_heavy", player.transform.position, 0.6f); }
+        if (player != null) { player.Unchain(); Sfx.Play("chain", player.transform.position + Vector3.down * 1.5f); Sfx.Play("metal_heavy", player.transform.position, 0.6f); RadioBroadcast.React("radio.react_chain"); }
         Hero.Think("hero.key");
         gameObject.SetActive(false);
     }

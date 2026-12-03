@@ -32,28 +32,43 @@ public class RadioBroadcast : MonoBehaviour
     // Реакция ведущего на то, что сделал герой (загадки казино и задней комнаты зовут это сами).
     public static void React(string key)
     {
-        if (Instance != null && Instance.isActiveAndEnabled) Subtitles.Say(Speaker, key);
+        if (Instance != null && Instance.isActiveAndEnabled) Say(key);
+    }
+
+    // Реплика или целый «сюжет» эфира. Если ключа нет, а есть key_1, key_2… — это диалог:
+    // key_N — ведущий, key_Nc — звонок в студию, key_Na — ассистент ведущего.
+    public static void Say(string key)
+    {
+        if (Loc.Has(key)) { Subtitles.Say(Speaker, key); return; }
+        for (int i = 1; i <= 16; i++)
+        {
+            string k = key + "_" + i;
+            if (Loc.Has(k)) Subtitles.Say(Speaker, k);
+            else if (Loc.Has(k + "c")) Subtitles.Say("speaker.caller", k + "c");
+            else if (Loc.Has(k + "a")) Subtitles.Say("speaker.assistant", k + "a");
+            else break;
+        }
     }
 
     void Start()
     {
-        if (cabinet != null) cabinet.OnSolved += _ => Subtitles.Say(Speaker, "radio.react_cabinet");
-        if (lights != null) lights.OnSolved += _ => Subtitles.Say(Speaker, "radio.react_lights");
-        if (clock != null) clock.OnSolved += _ => Subtitles.Say(Speaker, "radio.react_clock");
+        if (cabinet != null) cabinet.OnSolved += _ => Say("radio.react_cabinet");
+        if (lights != null) lights.OnSolved += _ => Say("radio.react_lights");
+        if (clock != null) clock.OnSolved += _ => Say("radio.react_clock");
         StartCoroutine(Broadcast());
     }
 
     private IEnumerator Broadcast()
     {
         yield return new WaitForSeconds(firstDelay);
-        foreach (var k in introKeys) Subtitles.Say(Speaker, k);
+        foreach (var k in introKeys) Say(k);
 
         while (true)
         {
             yield return new WaitForSeconds(Random.Range(fillerInterval.x, fillerInterval.y));
             if (fillerPool.Count == 0) fillerPool.AddRange(fillerKeys);
             int i = Random.Range(0, fillerPool.Count);
-            Subtitles.Say(Speaker, fillerPool[i]);
+            Say(fillerPool[i]);
             fillerPool.RemoveAt(i);
         }
     }

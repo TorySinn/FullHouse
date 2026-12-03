@@ -4357,10 +4357,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81807f25c040664bb4283e6276f21c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingRow
-  kind: 3
   left: {fileID: 960712666}
   right: {fileID: 110760689}
   value: {fileID: 939071304}
+  label: {fileID: 0}
 --- !u!1 &182829750
 GameObject:
   m_ObjectHideFlags: 0
@@ -5010,10 +5010,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81807f25c040664bb4283e6276f21c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingRow
-  kind: 4
   left: {fileID: 1282389935}
   right: {fileID: 1458463307}
   value: {fileID: 1872533015}
+  label: {fileID: 0}
 --- !u!1 &224047935
 GameObject:
   m_ObjectHideFlags: 0
@@ -7401,10 +7401,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81807f25c040664bb4283e6276f21c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingRow
-  kind: 2
   left: {fileID: 232674157}
   right: {fileID: 1970794157}
   value: {fileID: 1449736742}
+  label: {fileID: 0}
 --- !u!1 &313190754
 GameObject:
   m_ObjectHideFlags: 0
@@ -14905,10 +14905,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81807f25c040664bb4283e6276f21c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingRow
-  kind: 0
   left: {fileID: 1496309670}
   right: {fileID: 1402773270}
   value: {fileID: 283558894}
+  label: {fileID: 0}
 --- !u!1 &642227355
 GameObject:
   m_ObjectHideFlags: 0
@@ -36444,6 +36444,11 @@ MonoBehaviour:
   - radio.ad_loans
   - radio.tip_watched
   - radio.music
+  - radio.back_dice_call
+  - radio.back_ratings_talk
+  - radio.back_board
+  - radio.back_waybill
+  - radio.back_smoke
   fillerInterval: {x: 70, y: 110}
   cabinet: {fileID: 0}
   lights: {fileID: 0}
@@ -44509,10 +44514,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81807f25c040664bb4283e6276f21c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingRow
-  kind: 1
   left: {fileID: 1350723446}
   right: {fileID: 250632638}
   value: {fileID: 1900682766}
+  label: {fileID: 0}
 --- !u!1 &1925474786
 GameObject:
   m_ObjectHideFlags: 0

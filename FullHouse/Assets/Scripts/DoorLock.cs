@@ -85,7 +85,7 @@ public class DoorLock : MonoBehaviour
         {
             var starts = new Vector3[bolts.Length];
             for (int i = 0; i < bolts.Length; i++) { starts[i] = bolts[i].localPosition; Sfx.Play("bolt_slide", bolts[i].position); }
-            Sfx.Applause();
+            Sfx.Applause(); RadioBroadcast.React("radio.react_door1");
             float b = 0f;
             while (b < 1f)
             {
