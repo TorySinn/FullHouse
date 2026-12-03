@@ -203,7 +203,10 @@ public class PlayerMovement : MonoBehaviour
         if (!isChained) return;
 
         isChained = false;
-        if (chainVisual != null) chainVisual.SetActive(false);
+        // Кандала откидывается и падает на доску; старая цепь-заглушка без неё просто прячется.
+        var cuff = chainVisual != null ? chainVisual.GetComponentInChildren<ShackleRelease>() : null;
+        if (cuff != null) cuff.Release();
+        else if (chainVisual != null) chainVisual.SetActive(false);
         ShowHint(Loc.T(freedHintKey), 4f);
         Debug.Log("Цепь снята, игрок может ходить");
     }
