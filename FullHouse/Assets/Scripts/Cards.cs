@@ -65,6 +65,14 @@ public static class GameProgress
         Changed?.Invoke();
     }
 
+    // Загрузка сохранения: карты в руке — как в ячейке.
+    public static void LoadCards(IEnumerable<string> cards)
+    {
+        CollectedCards.Clear();
+        if (cards != null) foreach (var c in cards) if (!string.IsNullOrEmpty(c) && !CollectedCards.Contains(c)) CollectedCards.Add(c);
+        Changed?.Invoke();
+    }
+
     public static bool HasCard(string id) => CollectedCards.Contains(id);
 
     public static void AddCard(string id)

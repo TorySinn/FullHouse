@@ -93,6 +93,7 @@ public class PauseMenu : MonoBehaviour
     private void ToMainMenu()
     {
         Time.timeScale = 1f;
+        SaveSystem.Touch();   // дописать в ячейку время игры
         if (ScreenFader.Instance != null) ScreenFader.Instance.FadeOut(() => SceneManager.LoadScene(mainMenuSceneName));
         else SceneManager.LoadScene(mainMenuSceneName);
     }

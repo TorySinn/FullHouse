@@ -2,14 +2,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-// Главное меню: New game / Settings / Exit.
+// Главное меню: Играть (ячейки сохранений) / Settings / Exit.
 public class MainMenuController : MonoBehaviour
 {
     [Header("Сцена первой локации")]
     public string gameSceneName = "Intro";   // катсцена, она сама грузит первую комнату
 
     [Header("Кнопки")]
-    public Button newGameButton;
+    public Button newGameButton;             // «Играть» — открывает ячейки сохранений
     public Button settingsButton;
     public Button exitButton;
 
@@ -17,6 +17,7 @@ public class MainMenuController : MonoBehaviour
     public CanvasGroup mainGroup;      // название + кнопки
     public SettingsPanel settingsPanel;
 
+    private SaveSlotsPanel slotsPanel;
     private bool starting;
 
     void Start()
@@ -25,12 +26,17 @@ public class MainMenuController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        newGameButton.onClick.AddListener(NewGame);
+        newGameButton.onClick.AddListener(OpenSlots);
         settingsButton.onClick.AddListener(OpenSettings);
         exitButton.onClick.AddListener(Exit);
 
         settingsPanel.OnBack = () => ShowMain(true);
         settingsPanel.gameObject.SetActive(false);
+
+        var label = newGameButton.GetComponentInChildren<TMPro.TMP_Text>();
+        slotsPanel = SaveSlotsPanel.Create(settingsPanel.transform.parent, label != null ? label.font : null);
+        slotsPanel.OnBack = () => ShowMain(true);
+        slotsPanel.OnPick = Play;
         ShowMain(true);
     }
 
@@ -47,14 +53,20 @@ public class MainMenuController : MonoBehaviour
         settingsPanel.Open();
     }
 
-    private void NewGame()
+    private void OpenSlots()
+    {
+        ShowMain(false);
+        slotsPanel.Open();
+    }
+
+    // Пустая ячейка — новая игра (катсцена → камера), занятая — комната, где остановились.
+    private void Play(int slot)
     {
         if (starting) return;
         starting = true;
-        GameProgress.NewGame(); // новая игра — карты в руке сбрасываются
-        // Меню → катсцена Intro (IntroCutscene) → первая комната.
-        if (ScreenFader.Instance != null) ScreenFader.Instance.FadeOut(() => SceneManager.LoadScene(gameSceneName));
-        else SceneManager.LoadScene(gameSceneName);
+        string scene = SaveSystem.Begin(slot, gameSceneName);
+        if (ScreenFader.Instance != null) ScreenFader.Instance.FadeOut(() => SceneManager.LoadScene(scene));
+        else SceneManager.LoadScene(scene);
     }
 
     private void Exit()
