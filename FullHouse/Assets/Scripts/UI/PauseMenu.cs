@@ -25,6 +25,50 @@ public class PauseMenu : MonoBehaviour
         settingsButton.onClick.AddListener(OpenSettings);
         mainMenuButton.onClick.AddListener(ToMainMenu);
         settingsPanel.OnBack = () => ShowButtons(true);
+        Dress();
+    }
+
+    // Окно паузы — сукно в кожаном борте (#37): заголовок и три кнопки одним блоком по центру окна.
+    private void Dress()
+    {
+        var art = MenuArt.I;
+        if (art == null || art.pauseWindow == null || buttonsGroup == null) return;
+        var group = buttonsGroup.transform;
+        var win = new GameObject("Window", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+        win.SetParent(group, false); win.SetAsFirstSibling();
+        win.anchorMin = win.anchorMax = win.pivot = new Vector2(0.5f, 0.5f);
+        win.anchoredPosition = Vector2.zero; win.sizeDelta = new Vector2(700f, 600f);
+        var wi = win.GetComponent<Image>(); MenuArt.Apply(wi, art.pauseWindow); wi.raycastTarget = false;
+
+        var title = group.Find("Title") as RectTransform;
+        if (title != null)
+        {
+            Center(title, 150f, new Vector2(600f, 100f));
+            var t = title.GetComponent<TMPro.TMP_Text>();
+            if (t != null) { t.alignment = TMPro.TextAlignmentOptions.Center; t.fontSize = 72f; t.enableAutoSizing = false; }
+        }
+        Button[] buttons = { resumeButton, settingsButton, mainMenuButton };
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            if (buttons[i] == null) continue;
+            var rt = (RectTransform)buttons[i].transform;
+            Center(rt, 30f - i * 90f, new Vector2(520f, 80f));
+            var lbl = buttons[i].GetComponentInChildren<TMPro.TMP_Text>();
+            if (lbl != null)
+            {
+                lbl.alignment = TMPro.TextAlignmentOptions.Center; lbl.fontSize = 52f; lbl.enableAutoSizing = false;
+                var lrt = lbl.rectTransform; lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one; lrt.offsetMin = lrt.offsetMax = Vector2.zero;
+            }
+            var h = buttons[i].GetComponent<MenuButtonHover>();
+            if (h != null) { h.slide = 0f; h.Rebase(); }
+            var u = rt.Find("Underline"); if (u != null) u.gameObject.SetActive(false);
+        }
+    }
+
+    private static void Center(RectTransform r, float y, Vector2 size)
+    {
+        r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+        r.anchoredPosition = new Vector2(0f, y); r.sizeDelta = size;
     }
 
     void Start()

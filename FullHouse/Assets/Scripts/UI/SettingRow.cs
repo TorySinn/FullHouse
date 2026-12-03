@@ -28,6 +28,30 @@ public class SettingRow : MonoBehaviour
     {
         if (left != null) left.onClick.AddListener(() => Change(-1));
         if (right != null) right.onClick.AddListener(() => Change(1));
+        var art = MenuArt.I;
+        if (art != null) { Chip(left, art.arrowLeft, art.arrowLeftHover); Chip(right, art.arrowRight, art.arrowRightHover); }
+    }
+
+    // Стрелка — красная фишка (#37); под мышью — с золотой стрелкой.
+    private static void Chip(Button b, Sprite normal, Sprite hover)
+    {
+        if (b == null || normal == null) return;
+        // на самой кнопке висит текст «‹ ›» — второй Graphic туда не добавить, фишка — дочерний объект
+        Image img = null;
+        var t = b.GetComponent<TMP_Text>();
+        if (t != null)
+        {
+            t.text = ""; t.raycastTarget = true;   // текст пустой, но ловит клики по всей кнопке
+            var go = new GameObject("Chip", typeof(RectTransform), typeof(Image)); go.transform.SetParent(b.transform, false);
+            var rt = (RectTransform)go.transform; rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
+            img = go.GetComponent<Image>();
+        }
+        else { img = b.GetComponent<Image>(); if (img == null) img = b.gameObject.AddComponent<Image>(); }
+        img.sprite = normal; img.color = Color.white; img.type = Image.Type.Simple; img.preserveAspect = true; img.raycastTarget = true;
+        b.targetGraphic = img;
+        b.transition = Selectable.Transition.SpriteSwap;
+        var st = new SpriteState { highlightedSprite = hover, pressedSprite = hover, selectedSprite = normal, disabledSprite = normal };
+        b.spriteState = st;
     }
 
     void OnEnable()
@@ -59,5 +83,9 @@ public class SettingRow : MonoBehaviour
         if (label != null) { var lc = label.color; lc.a = on ? 1f : 0.45f; label.color = lc; }
         if (left != null) left.interactable = on;
         if (right != null) right.interactable = on;
+        var art = MenuArt.I;
+        if (art != null && art.arrowLeft != null)
+            foreach (var b in new[] { left, right })
+                if (b != null && b.targetGraphic != null) b.targetGraphic.color = new Color(1f, 1f, 1f, on ? 1f : 0.35f);
     }
 }

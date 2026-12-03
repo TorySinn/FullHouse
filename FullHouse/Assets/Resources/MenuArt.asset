@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3e17ad6dcb46b40ad9304379a3ac6f, type: 3}
+  m_Name: MenuArt
+  m_EditorClassIdentifier: Assembly-CSharp::MenuArt
+  slot: {fileID: 21300000, guid: 2ece8eed016ba2d4e9676c41e8d147bd, type: 3}
+  slotHover: {fileID: 21300000, guid: 8ed74d5a4317d33469f30a89fc925f9c, type: 3}
+  slotEmpty: {fileID: 21300000, guid: 7e139f9011d38544a94963a6804cd5aa, type: 3}
+  slotEmptyHover: {fileID: 21300000, guid: 0f0072be9eafad4409c51c3eb9bb205e, type: 3}
+  slotsPanel: {fileID: 21300000, guid: 3dce480478df6274f86bb8e0fa26f8ab, type: 3}
+  roomIcons:
+  - {fileID: 21300000, guid: 3a278284646369e439a7bb8b576f94bb, type: 3}
+  - {fileID: 21300000, guid: 52c58a18bc657984095c9c446f6587dd, type: 3}
+  - {fileID: 21300000, guid: 5c3063048a4894343a3ca71f90be4e0a, type: 3}
+  - {fileID: 21300000, guid: 257ba2ce3d540be4295a9f8e75952254, type: 3}
+  settingsWindow: {fileID: 21300000, guid: 98d4d2b515bd6c246b1247f05ef7b887, type: 3}
+  pauseWindow: {fileID: 21300000, guid: 6029255675f7427429ad5b50bf8acaa5, type: 3}
+  tab: {fileID: 21300000, guid: c3d6fa3942e340d479c4ddeb2d9aacc3, type: 3}
+  tabSelected: {fileID: 21300000, guid: 6336e010fa2287d418f53ffecae6ee31, type: 3}
+  divider: {fileID: 21300000, guid: 1618b0601df061b4b8a29aba072af5ae, type: 3}
+  arrowLeft: {fileID: 21300000, guid: a31bb8badf5e85246a0d7464cc15c6e3, type: 3}
+  arrowLeftHover: {fileID: 21300000, guid: 0dd9dd965e2b79148afc16bc588e59bb, type: 3}
+  arrowRight: {fileID: 21300000, guid: 4d5c938d6a2121547be03523fb1aeb60, type: 3}
+  arrowRightHover: {fileID: 21300000, guid: f0e8be23ae3bbf54b86f1291af3986ed, type: 3}

@@ -14,6 +14,7 @@ public class SettingsPanel : MonoBehaviour
 
     private readonly List<GameObject> pages = new List<GameObject>();
     private readonly List<TMP_Text> tabLabels = new List<TMP_Text>();
+    private readonly List<Image> tabImages = new List<Image>();
     private ScrollRect scroll;
     private int tab;
     private bool built;
@@ -57,6 +58,16 @@ public class SettingsPanel : MonoBehaviour
         frame.SetParent(transform, false); frame.SetSiblingIndex(2);
         frame.anchorMin = Vector2.zero; frame.anchorMax = Vector2.one; frame.offsetMin = new Vector2(6, 6); frame.offsetMax = new Vector2(-6, -6);
         var fi = frame.GetComponent<Image>(); fi.color = new Color(0, 0, 0, 0); var ol = frame.GetComponent<Outline>(); ol.effectColor = new Color(0.85f, 0.68f, 0.4f, 0.35f); ol.effectDistance = new Vector2(2, 2);
+        // сукно в кожаном борте (#37): фон на 40 px больше панели с каждой стороны, Plate и Frame не нужны
+        var art = MenuArt.I;
+        if (art != null && art.settingsWindow != null)
+        {
+            if (bg != null) bg.color = new Color(0, 0, 0, 0);
+            plate.offsetMin = new Vector2(-40f, -40f); plate.offsetMax = new Vector2(40f, 40f);
+            MenuArt.Apply(plate.GetComponent<Image>(), art.settingsWindow);
+            plate.name = "Window";
+            frame.gameObject.SetActive(false);
+        }
 
         SettingRow template = null;
         var oldRows = new List<GameObject>();
@@ -79,11 +90,22 @@ public class SettingsPanel : MonoBehaviour
             var btn = b.GetComponent<Button>(); btn.onClick.RemoveAllListeners(); btn.onClick.AddListener(() => ShowTab(k));
             var lbl = b.GetComponentInChildren<TMP_Text>(); SetKey(lbl, tabKeys[i]); lbl.fontSizeMax = Mathf.Min(lbl.fontSize, 46f); lbl.enableAutoSizing = true; lbl.fontSizeMin = 20f;
             tabLabels.Add(lbl);
+            if (art != null && art.tab != null)
+            {
+                var timg = b.GetComponent<Image>(); if (timg == null) timg = b.AddComponent<Image>();
+                MenuArt.Apply(timg, art.tab); timg.raycastTarget = true;
+                var h = b.GetComponent<MenuButtonHover>(); if (h != null) { h.slide = 0f; h.scale = 1.03f; }
+                var u = b.transform.Find("Underline"); if (u != null) u.gameObject.SetActive(false);
+                lbl.alignment = TextAlignmentOptions.Center;
+                var lrt = lbl.rectTransform; lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one; lrt.offsetMin = new Vector2(16, 4); lrt.offsetMax = new Vector2(-16, -4);
+                tabImages.Add(timg);
+            }
         }
         // разделитель под вкладками
         var line = new GameObject("TabLine", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
         line.SetParent(transform, false); line.sizeDelta = new Vector2(W - 2 * Pad, 2f); Place(line, Pad, -196f);
         line.GetComponent<Image>().color = new Color(0.85f, 0.7f, 0.45f, 0.35f);
+        if (art != null && art.divider != null) { line.sizeDelta = new Vector2(W - 2 * Pad, 6f); Place(line, Pad, -194f); MenuArt.Apply(line.GetComponent<Image>(), art.divider); }
 
         // область со строками и прокруткой
         var vp = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D), typeof(ScrollRect)).GetComponent<RectTransform>();
@@ -136,6 +158,9 @@ public class SettingsPanel : MonoBehaviour
             var hover = tabLabels[p].GetComponentInParent<MenuButtonHover>();
             if (hover != null) hover.SetNormalColor(c); else tabLabels[p].color = c;
         }
+        var art = MenuArt.I;
+        if (art != null)
+            for (int p = 0; p < tabImages.Count; p++) MenuArt.Apply(tabImages[p], p == i ? art.tabSelected : art.tab);
         if (scroll != null && i < pages.Count)
         {
             scroll.content = (RectTransform)pages[i].transform;
