@@ -295,6 +295,9 @@ K♥ в ящике стола), манекены-крупье (`DealerMannequin`
 - UI (`Assets/Scripts/UI/`): `MainMenuController`, `PauseMenu` (Esc/P: закрыть панель или пауза),
   `SettingsPanel` + `SettingRow` (префаб `Assets/Prefabs/UI/SettingsPanel.prefab`, общий для меню
   и паузы), `MenuButtonHover` (эффект наведения), `ScreenFader`, `MenuDust`, `IntroSequence`.
+- **Арт меню** (#36, #37): `Assets/Resources/MenuArt.asset` (`MenuArt`) — спрайты художника для ячеек сохранений
+  (папки-досье, фото комнат), окна настроек (сукно, вкладки, разделитель, стрелки-фишки) и паузы. Панели строятся кодом и
+  берут их через `MenuArt.I` — копии префабов в сценах не трогать. Картинки ×2: `MenuArt.Apply` ставит Sliced и PPU ×2.
 - Шрифт интерфейса — Pangolin (`Assets/Fonts/Pangolin SDF.asset`, есть кириллица).
 
 ## Принятые решения (не менять без обсуждения)
