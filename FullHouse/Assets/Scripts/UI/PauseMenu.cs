@@ -25,7 +25,54 @@ public class PauseMenu : MonoBehaviour
         settingsButton.onClick.AddListener(OpenSettings);
         mainMenuButton.onClick.AddListener(ToMainMenu);
         settingsPanel.OnBack = () => ShowButtons(true);
+        AddRestart();
         Dress();
+    }
+
+    // «Начать комнату заново» — копия кнопки «Настройки», только в комнатах (SaveSystem.Rooms).
+    // Первый клик спрашивает «Точно?», второй (в течение 3 с) перезапускает комнату с картами, как на входе.
+    private Button restartButton;
+    private LocalizedText restartLabel;
+    private float restartArmedUntil = -1f;
+
+    private void AddRestart()
+    {
+        if (settingsButton == null || !SaveSystem.IsRoom(SceneManager.GetActiveScene().name)) return;
+        var go = Instantiate(settingsButton.gameObject, settingsButton.transform.parent);
+        go.name = "Restart";
+        go.transform.SetSiblingIndex(mainMenuButton != null ? mainMenuButton.transform.GetSiblingIndex() : go.transform.GetSiblingIndex());
+        restartButton = go.GetComponent<Button>();
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(OnRestart);
+        restartLabel = go.GetComponentInChildren<LocalizedText>(true);
+        SetRestartKey("pause.restart");
+        // без арта меню (старая разметка слева): встать на место «Главного меню», его — ниже
+        if (MenuArt.I == null || MenuArt.I.pauseWindow == null)
+        {
+            var rt = (RectTransform)go.transform; var mm = (RectTransform)mainMenuButton.transform;
+            rt.anchoredPosition = mm.anchoredPosition;
+            mm.anchoredPosition += new Vector2(0f, -130f);
+            foreach (var h in new[] { go.GetComponent<MenuButtonHover>(), mm.GetComponent<MenuButtonHover>() }) if (h != null) h.Rebase();
+        }
+    }
+
+    private void SetRestartKey(string key)
+    {
+        if (restartLabel != null) { restartLabel.key = key; restartLabel.Refresh(); }
+        else if (restartButton != null) { var t = restartButton.GetComponentInChildren<TMPro.TMP_Text>(); if (t != null) t.text = Loc.T(key); }
+    }
+
+    private void OnRestart()
+    {
+        if (Time.unscaledTime > restartArmedUntil)
+        {
+            restartArmedUntil = Time.unscaledTime + 3f;
+            SetRestartKey("pause.restart_q");
+            return;
+        }
+        restartArmedUntil = -1f;
+        SaveSystem.Touch();
+        SaveSystem.RestartRoom();
     }
 
     // Окно паузы — сукно в кожаном борте (#37): заголовок и три кнопки одним блоком по центру окна.
@@ -43,16 +90,17 @@ public class PauseMenu : MonoBehaviour
         var title = group.Find("Title") as RectTransform;
         if (title != null)
         {
-            Center(title, 150f, new Vector2(600f, 100f));
+            Center(title, restartButton != null ? 165f : 150f, new Vector2(600f, 100f));
             var t = title.GetComponent<TMPro.TMP_Text>();
             if (t != null) { t.alignment = TMPro.TextAlignmentOptions.Center; t.fontSize = 72f; t.enableAutoSizing = false; }
         }
-        Button[] buttons = { resumeButton, settingsButton, mainMenuButton };
+        Button[] buttons = restartButton != null ? new[] { resumeButton, settingsButton, restartButton, mainMenuButton } : new[] { resumeButton, settingsButton, mainMenuButton };
+        float top = restartButton != null ? 60f : 30f, step = restartButton != null ? 85f : 90f;
         for (int i = 0; i < buttons.Length; i++)
         {
             if (buttons[i] == null) continue;
             var rt = (RectTransform)buttons[i].transform;
-            Center(rt, 30f - i * 90f, new Vector2(520f, 80f));
+            Center(rt, top - i * step, new Vector2(520f, 80f));
             var lbl = buttons[i].GetComponentInChildren<TMPro.TMP_Text>();
             if (lbl != null)
             {
@@ -80,6 +128,7 @@ public class PauseMenu : MonoBehaviour
     {
         // Панель паузы могли закрыть общим «закрыть всё» — тогда снимаем паузу.
         if (paused && !root.activeSelf) Resume();
+        if (restartArmedUntil > 0f && Time.unscaledTime > restartArmedUntil) { restartArmedUntil = -1f; SetRestartKey("pause.restart"); }
 
         var kb = Keyboard.current;
         if (kb == null) return;

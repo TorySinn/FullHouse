@@ -28,7 +28,7 @@ public static class SaveSystem
     private static string currentScene = FirstRoom;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() { Current = -1; PlayTime = 0f; currentScene = FirstRoom; }
+    private static void ResetStatics() { Current = -1; PlayTime = 0f; currentScene = FirstRoom; roomEntryCards = null; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Init()
@@ -82,11 +82,29 @@ public static class SaveSystem
         return d.scene;
     }
 
+    // ---------- «Начать комнату заново» (пауза) ----------
+    // Карты в руке на входе в комнату: при перезапуске карта этой комнаты, если уже взята, возвращается на место.
+    private static string[] roomEntryCards;
+
+    public static void SnapshotRoom() { roomEntryCards = GameProgress.CollectedCards.ToArray(); }
+
+    public static void RestartRoom()
+    {
+        var scene = SceneManager.GetActiveScene().name;
+        if (!IsRoom(scene)) return;
+        if (roomEntryCards != null) GameProgress.LoadCards(roomEntryCards);
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        if (ScreenFader.Instance != null) ScreenFader.Instance.FadeOut(() => SceneManager.LoadScene(scene));
+        else SceneManager.LoadScene(scene);
+    }
+
     // Выход в меню / из игры — дописать время, комната та же.
     public static void Touch() { if (Current >= 0) Write(); }
 
     private static void OnSceneLoaded(Scene s, LoadSceneMode mode)
     {
+        if (IsRoom(s.name)) SnapshotRoom();
         if (Current < 0) return;
         if (IsRoom(s.name)) { currentScene = s.name; Write(); }
     }

@@ -45,6 +45,7 @@ public static class PlayRoom
             var cards = SessionState.GetString(Key, "");
             foreach (var c in cards.Split(','))
                 if (!string.IsNullOrEmpty(c)) GameProgress.AddCard(c);
+            SaveSystem.SnapshotRoom();   // «Начать комнату заново» вернёт именно эти карты
             SessionState.EraseString(Key);
         }
         else if (s == PlayModeStateChange.EnteredEditMode)

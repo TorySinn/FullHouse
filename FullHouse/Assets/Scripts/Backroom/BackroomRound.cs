@@ -27,10 +27,21 @@ public class BackroomRound : MonoBehaviour
     public int Tokens { get; private set; }
     public int Rating { get; private set; }
     public bool Won { get; set; }
-    public bool HasKToken { get; set; }       // золотой жетон «К» из размена — без него джекпот не платят
+    public int KTokens { get; private set; }  // золотые «К» из размена: автомат берёт только их, один за рычаг
+    public bool HasKToken => KTokens > 0;
 
-    // Сирена за ложный джекпот — все жетоны сгорают.
-    public void BurnTokens() { Tokens = 0; ShowTokens(); }
+    // Сирена за ложный джекпот — все жетоны сгорают, и обычные, и золотые.
+    public void BurnTokens() { Tokens = 0; KTokens = 0; ShowTokens(); }
+
+    public void AddKToken() { KTokens++; ShowTokens(); }
+
+    public bool UseKToken()
+    {
+        if (KTokens <= 0) return false;
+        KTokens--;
+        ShowTokens();
+        return true;
+    }
 
     public event System.Action RatingChanged;
 
@@ -81,7 +92,7 @@ public class BackroomRound : MonoBehaviour
     private void ShowTokens()
     {
         var player = FindAnyObjectByType<PlayerMovement>();
-        if (player != null) player.ShowHint(Loc.F("hint.tokens", Tokens), 2.5f);
+        if (player != null) player.ShowHint(Loc.F("hint.tokens", Tokens, KTokens), 2.5f);
     }
 
     public void RaiseRating(int to)

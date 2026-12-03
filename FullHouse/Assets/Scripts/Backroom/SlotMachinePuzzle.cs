@@ -73,7 +73,12 @@ public class SlotMachinePuzzle : MonoBehaviour
 
         if (nextStop >= 0) { StopNext(); return; }
 
-        if (round != null && !round.UseToken()) { Hero.Think("hero.slot_notokens"); TokenSupply.Instance?.OnOutOfTokens(); return; }
+        // автомат берёт только золотые «К» — один за рычаг (20 обычных в комнате = 4 попытки)
+        if (round != null && !round.UseKToken())
+        {
+            if (TokenSupply.Instance == null || !TokenSupply.Instance.CheckOut()) Hero.Think("hero.slot_notokens");
+            return;
+        }
         StartCoroutine(Pull());
     }
 
@@ -148,29 +153,15 @@ public class SlotMachinePuzzle : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         var round = BackroomRound.Instance;
         bool combo = round != null && Shown[0] == round.Combo[0] && Shown[1] == round.Combo[1] && Shown[2] == round.Combo[2];
-        if (combo && round.Machine == number && round.HasKToken)
+        if (combo && round.Machine == number)
         {
             yield return Win();
-        }
-        else if (combo && round.Machine == number)
-        {
-            // «почти»: лампочки вспыхивают и гаснут — автомат ждал другой жетон
-            for (int k = 0; k < 4; k++)
-            {
-                if (bulbMat != null) bulbMat.SetColor(Emission, k % 2 == 0 ? bulbBase * 3f : bulbBase * 0.05f);
-                yield return new WaitForSeconds(0.12f);
-            }
-            if (bulbMat != null) bulbMat.SetColor(Emission, bulbBase);
-            Sfx.Play("almost", transform.position + Vector3.up * 1.3f);
-            Hero.Think("hero.slot_almost");
-            busy = false;
-            if (round.Tokens == 0) TokenSupply.Instance?.OnOutOfTokens();
         }
         else if (combo)
         {
             yield return Siren();
             busy = false;
-            TokenSupply.Instance?.OnOutOfTokens();
+            TokenSupply.Instance?.CheckOut();
         }
         else
         {
@@ -178,7 +169,7 @@ public class SlotMachinePuzzle : MonoBehaviour
             else if (Shown[0] == Shown[1] && Shown[1] == Shown[2]) Hero.Think("hero.slot_three");
             else Hero.Think(Random.value < 0.5f ? "hero.slot_lose1" : "hero.slot_lose2");
             busy = false;
-            if (round != null && round.Tokens == 0) TokenSupply.Instance?.OnOutOfTokens();
+            TokenSupply.Instance?.CheckOut();
         }
     }
 
