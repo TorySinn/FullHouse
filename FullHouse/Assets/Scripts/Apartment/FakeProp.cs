@@ -62,7 +62,9 @@ public class FakeProp : MonoBehaviour
         }
         else
         {
-            Hero.Think(realClicks == 0 || string.IsNullOrEmpty(realLineKey) ? realLineKey : "hero.real_again");
+            // настоящая вещь: мысль о ней — первый раз, «настоящая» — второй, дальше молча (не засорять субтитры)
+            if (realClicks == 0) Hero.Think(realLineKey);
+            else if (realClicks == 1) Hero.Think("hero.real_again");
             realClicks++;
         }
     }

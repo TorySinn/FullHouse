@@ -13,7 +13,7 @@ public class Subtitles : MonoBehaviour
     public float secondsPerChar = 0.055f;
     public Color radioColor = new Color(1f, 0.84f, 0.59f);
 
-    private struct Line { public string speakerKey; public string key; public System.Func<string> build; }
+    private struct Line { public string speakerKey; public string key; public System.Func<string> build; public int frame; }
     private readonly Queue<Line> queue = new Queue<Line>();
     private Line? current;
     private float hideAt;
@@ -29,19 +29,50 @@ public class Subtitles : MonoBehaviour
     void OnDisable() { Loc.Changed -= Render; GameSettings.Changed -= Render; }
     void OnDestroy() { if (Instance == this) Instance = null; }
 
+    // Ничего не показано и ничего не ждёт — радио пускает «филлер» только тогда.
+    public static bool Idle => Instance == null || (!Instance.current.HasValue && Instance.queue.Count == 0);
+
     // speakerKey == null — мысль героя (курсив без подписи).
     public static void Say(string speakerKey, string lineKey)
     {
         if (Instance == null || string.IsNullOrEmpty(lineKey)) return;
-        Instance.queue.Enqueue(new Line { speakerKey = speakerKey, key = lineKey });
+        Instance.Add(new Line { speakerKey = speakerKey, key = lineKey });
     }
 
     // Реплика, собранная кодом (например, со случайными числами загадки). Строится при показе.
     public static void SayBuilt(string speakerKey, System.Func<string> build)
     {
         if (Instance == null || build == null) return;
-        Instance.queue.Enqueue(new Line { speakerKey = speakerKey, build = build });
+        Instance.Add(new Line { speakerKey = speakerKey, build = build });
     }
+
+    // Мысль героя — ответ на действие игрока, она не ждёт в очереди: старая невысказанная мысль выбрасывается,
+    // новая идёт следующей, а текущая реплика (если уже повисела) обрывается. Одинаковые реплики не копятся.
+    private void Add(Line l)
+    {
+        if (l.key != null)
+        {
+            if (current.HasValue && current.Value.key == l.key && current.Value.speakerKey == l.speakerKey) return;
+            foreach (var q in queue) if (q.key == l.key && q.speakerKey == l.speakerKey) return;
+        }
+        l.frame = Time.frameCount;
+        if (l.speakerKey != null) { queue.Enqueue(l); return; }
+
+        // мысли этого же кадра — одна серия (напр. «муляж!» + номер штампа), их порядок сохраняем;
+        // мысли из прошлых кадров, которые ещё не успели показать, уже устарели
+        var all = new List<Line>(queue);
+        var series = all.FindAll(q => q.speakerKey == null && q.frame == l.frame);
+        var radio = all.FindAll(q => q.speakerKey != null);
+        queue.Clear();
+        foreach (var q in series) queue.Enqueue(q);
+        queue.Enqueue(l);
+        foreach (var q in radio) queue.Enqueue(q);
+        if (series.Count == 0 && current.HasValue && current.Value.frame != l.frame && Time.time - shownAt > MinShow)
+            hideAt = Mathf.Min(hideAt, Time.time + 0.15f);
+    }
+
+    private const float MinShow = 1.2f;   // столько реплика висит, прежде чем её можно оборвать
+    private float shownAt;
 
     private static string Body(Line l) => l.build != null ? l.build() : Loc.T(l.key);
 
@@ -52,6 +83,7 @@ public class Subtitles : MonoBehaviour
         if (queue.Count > 0)
         {
             current = queue.Dequeue();
+            shownAt = Time.time;
             Render();
             hideAt = Time.time + baseSeconds + Body(current.Value).Length * secondsPerChar;
         }

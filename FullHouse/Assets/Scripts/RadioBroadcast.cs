@@ -66,6 +66,8 @@ public class RadioBroadcast : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(Random.Range(fillerInterval.x, fillerInterval.y));
+            // эфир не перебивает: ждём, пока договорят и герой, и предыдущие реплики
+            while (!Subtitles.Idle) yield return new WaitForSeconds(1f);
             if (fillerPool.Count == 0) fillerPool.AddRange(fillerKeys);
             int i = Random.Range(0, fillerPool.Count);
             Say(fillerPool[i]);

@@ -57,11 +57,10 @@ public class HomeClick : MonoBehaviour
     public void Click()
     {
         if (busy) return;
-        if (lineKeys != null && lineKeys.Length > 0)
-        {
-            int i = clicks == 0 || lineKeys.Length == 1 ? 0 : 1 + (clicks - 1) % (lineKeys.Length - 1);
-            Hero.Think(lineKeys[i]);
-        }
+        // Мысли не сыплются на каждый клик: каждая — один раз, потом вещь молчит (дверцы просто открываются).
+        // Если клик открывает части и для этого есть своя мысль (openedLineKey) — говорим только её.
+        bool willOpen = movers != null && movers.Length > 0 && !IsOpen && !openedOnce && !string.IsNullOrEmpty(openedLineKey);
+        if (!willOpen && lineKeys != null && clicks < lineKeys.Length) Hero.Think(lineKeys[clicks]);
         clicks++;
 
         if (giveOnFirstClick != null && clicks == 1)
