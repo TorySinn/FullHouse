@@ -23,10 +23,11 @@ public class ExitPoster : MonoBehaviour
         Card = card; Number = number; IsKing = king;
         if (title == null)
         {
-            title = Make("Title", new Vector2(0f, size.y * 0.38f), 0.9f, FontStyles.Bold);
-            big = Make("Card", new Vector2(0f, size.y * 0.05f), 3.2f, FontStyles.Bold);
-            issue = Make("Issue", new Vector2(0f, -size.y * 0.27f), 0.75f, FontStyles.Bold);
-            tagLine = Make("Tag", new Vector2(0f, -size.y * 0.40f), 0.45f, FontStyles.Italic);
+            // у каждой строки своя полоса внутри поля; шрифт уменьшается под ширину (русские строки длиннее)
+            title = Make("Title", new Vector2(0f, size.y * 0.37f), new Vector2(size.x * 0.84f, size.y * 0.13f), 0.9f, FontStyles.Bold);
+            big = Make("Card", new Vector2(0f, size.y * 0.06f), new Vector2(size.x * 0.84f, size.y * 0.4f), 3.2f, FontStyles.Bold);
+            issue = Make("Issue", new Vector2(0f, -size.y * 0.25f), new Vector2(size.x * 0.84f, size.y * 0.11f), 0.75f, FontStyles.Bold);
+            tagLine = Make("Tag", new Vector2(0f, -size.y * 0.39f), new Vector2(size.x * 0.84f, size.y * 0.08f), 0.45f, FontStyles.Italic);
             Loc.Changed += Refresh;
         }
         Refresh();
@@ -36,7 +37,7 @@ public class ExitPoster : MonoBehaviour
 
     void OnDestroy() { Loc.Changed -= Refresh; }
 
-    private TextMeshPro Make(string n, Vector2 at, float fs, FontStyles st)
+    private TextMeshPro Make(string n, Vector2 at, Vector2 box, float fs, FontStyles st)
     {
         var go = new GameObject(n, typeof(RectTransform));
         go.transform.SetParent(face != null ? face : transform, false);
@@ -44,8 +45,9 @@ public class ExitPoster : MonoBehaviour
         go.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);   // лицом от стены
         var t = go.AddComponent<TextMeshPro>();
         if (font != null) t.font = font;
-        ((RectTransform)go.transform).sizeDelta = new Vector2(size.x * 0.92f, size.y * 0.3f);
+        ((RectTransform)go.transform).sizeDelta = box;
         t.fontSize = fs; t.fontStyle = st; t.color = ink;
+        t.enableAutoSizing = true; t.fontSizeMax = fs; t.fontSizeMin = fs * 0.25f;
         t.alignment = TextAlignmentOptions.Center; t.textWrappingMode = TextWrappingModes.NoWrap;
         return t;
     }

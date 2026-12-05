@@ -25,6 +25,8 @@ public class RuntimeLabel : MonoBehaviour
         ((RectTransform)go.transform).sizeDelta = box;
         tmp.fontSize = fontSize; tmp.color = color; tmp.fontStyle = style;
         tmp.alignment = TextAlignmentOptions.Center; tmp.enableWordWrapping = true;
+        // не влезает в рамку (русские строки длиннее) — шрифт уменьшается, но не больше чем вчетверо
+        tmp.enableAutoSizing = true; tmp.fontSizeMax = fontSize; tmp.fontSizeMin = fontSize * 0.25f;
         if (emission > 0f)
         {
             var m = new Material(tmp.fontSharedMaterial);
