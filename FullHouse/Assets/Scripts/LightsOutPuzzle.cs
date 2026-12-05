@@ -61,11 +61,19 @@ public class LightsOutPuzzle : MonoBehaviour
 
     private void ShuffleFromSolvedState()
     {
-        for (int i = 0; i < shuffleMoves; i++)
+        // Случайные нажатия иногда гасят друг друга (у поля 4×4 есть «пустые» наборы нажатий) —
+        // тогда рычаги стояли бы уже решёнными. Перемешиваем, пока хотя бы пара ламп не погаснет.
+        for (int attempt = 0; attempt < 20; attempt++)
         {
-            int randX = Random.Range(0, gridSizeX);
-            int randY = Random.Range(0, gridSizeY);
-            FlipGroup(randX, randY);
+            for (int i = 0; i < shuffleMoves; i++)
+            {
+                int randX = Random.Range(0, gridSizeX);
+                int randY = Random.Range(0, gridSizeY);
+                FlipGroup(randX, randY);
+            }
+            int off = 0;
+            foreach (var s in switches) if (!s.isOn) off++;
+            if (off >= 2) return;
         }
     }
 

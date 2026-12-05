@@ -198,6 +198,12 @@ public class DicePuzzle : MonoBehaviour
         if (round != null && die == round.WeightedDie)
         {
             int face = round.Machine;
+            // На табло утяжелённый всегда выделяется: его грань — не меньше половины видимых отметок
+            // (из 6 — минимум 3, у честных — максимум 2). Без этого в ~18 % моментов он неотличим от честных.
+            var wh = history[die];
+            int window = Mathf.Min(maxMarks, wh.Count + 1), need = (window + 1) / 2, have = 0;
+            for (int k = wh.Count - (window - 1); k < wh.Count; k++) if (k >= 0 && wh[k] == face) have++;
+            if (have < need) return face;
             if (Random.value < weightedChance) return face;
             int r = Random.Range(1, 6);           // одна из пяти других граней
             return r >= face ? r + 1 : r;
