@@ -120,8 +120,9 @@ public class SaveSlotsPanel : MonoBehaviour
             tx = 236f;
         }
         s.title = Text("Room", card.transform, null, 44, new Vector2(tx, -12), new Vector2(740 - tx, 60), Cream, TextAlignmentOptions.Left);
-        s.details = Text("Details", card.transform, null, 26, new Vector2(tx + 2, -72), new Vector2(760 - tx, 40), Muted, TextAlignmentOptions.Left);
-        s.details.enableAutoSizing = true; s.details.fontSizeMax = 26f; s.details.fontSizeMin = 19f;
+        // до колонки времени («12 ч 34 мин» справа) — раньше русская строка упиралась в неё
+        s.details = Text("Details", card.transform, null, 26, new Vector2(tx + 2, -72), new Vector2(722 - tx, 40), Muted, TextAlignmentOptions.Left);
+        s.details.enableAutoSizing = true; s.details.fontSizeMax = 26f; s.details.fontSizeMin = 17f;
         s.timeCaption = Text("TimeCaption", card.transform, "save.played", 24, new Vector2(760, -16), new Vector2(200, 32), Muted, TextAlignmentOptions.Right);
         s.time = Text("Time", card.transform, null, 40, new Vector2(700, -48), new Vector2(260, 56), Gold, TextAlignmentOptions.Right);
         s.erase = Button("Erase", card.transform, new Vector2(975, -40), new Vector2(115, 45), "save.erase", 26, () => { s.confirming = true; Sfx.Play2D("ui_click"); Show(s); });

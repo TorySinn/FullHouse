@@ -45,6 +45,7 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         if (hintText != null) hintText.gameObject.SetActive(false);
+        FitHint();
         PreventSeeThroughWalls();
     }
 
@@ -209,6 +210,18 @@ public class PlayerMovement : MonoBehaviour
         else if (chainVisual != null) chainVisual.SetActive(false);
         ShowHint(Loc.T(freedHintKey), 4f);
         Debug.Log("Цепь снята, игрок может ходить");
+    }
+
+    // Подсказки за столами в 2–3 строки (особенно русские) не влезали в поле 60 px и наезжали на субтитры:
+    // поле выше, растёт снизу вверх, шрифт при нужде чуть уменьшается.
+    private void FitHint()
+    {
+        if (hintText == null) return;
+        var r = hintText.rectTransform;
+        r.anchoredPosition = new Vector2(r.anchoredPosition.x, 16f);
+        r.sizeDelta = new Vector2(Mathf.Max(r.sizeDelta.x, 1300f), 112f);
+        hintText.alignment = TextAlignmentOptions.Bottom;
+        hintText.enableAutoSizing = true; hintText.fontSizeMax = hintText.fontSize; hintText.fontSizeMin = hintText.fontSize * 0.7f;
     }
 
     public void ShowHint(string message, float seconds)

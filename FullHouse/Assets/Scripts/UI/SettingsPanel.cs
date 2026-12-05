@@ -186,9 +186,39 @@ public class SettingsPanel : MonoBehaviour
         var g = Instantiate(templateRow.gameObject, page); g.SetActive(true); g.name = "Row_" + key;
         var r = (RectTransform)g.transform; Place(r, 20f, -rowIndex * RowH); r.localScale = Vector3.one * RowScale;
         var row = g.GetComponent<SettingRow>();
+        Widen(row);
         row.Setup(key, get, d => { change(d); GameSettings.Commit(graphics); }, enabled);
         rowIndex++;
         page.sizeDelta = new Vector2(W - 2 * Pad, rowIndex * RowH + 10f);
+    }
+
+    // В шаблоне строки колонка названий узкая (длинные русские «Вертикальная синхронизация» налезали на стрелки),
+    // а правая половина окна пустая: значение со стрелками уезжает вправо, название получает всю ширину до них.
+    const float ValueShift = 540f, ValueExtra = 120f;
+    private static void Widen(SettingRow row)
+    {
+        var lbl = row.label != null ? row.label : row.transform.Find("Label")?.GetComponent<TMP_Text>();
+        void Move(Component c, float dx)
+        {
+            if (c == null) return;
+            ((RectTransform)c.transform).anchoredPosition += new Vector2(dx, 0f);
+            var h = c.GetComponent<MenuButtonHover>(); if (h != null) h.Rebase();   // иначе эффект наведения вернёт стрелку назад
+        }
+        Move(row.left, ValueShift);
+        Move(row.value, ValueShift + ValueExtra * 0.5f);
+        Move(row.right, ValueShift + ValueExtra);
+        if (row.value != null)
+        {
+            var v = row.value.rectTransform; v.sizeDelta += new Vector2(ValueExtra, 0f);
+            row.value.enableAutoSizing = true; row.value.fontSizeMax = row.value.fontSize; row.value.fontSizeMin = row.value.fontSize * 0.7f;
+            row.value.textWrappingMode = TextWrappingModes.NoWrap;
+        }
+        if (lbl != null)
+        {
+            lbl.rectTransform.sizeDelta += new Vector2(ValueShift, 0f);
+            lbl.enableAutoSizing = true; lbl.fontSizeMax = lbl.fontSize; lbl.fontSizeMin = lbl.fontSize * 0.7f;
+            lbl.textWrappingMode = TextWrappingModes.NoWrap;
+        }
     }
 
     private static string L(string k) => Loc.T(k);

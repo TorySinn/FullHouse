@@ -84,7 +84,7 @@ public class PauseMenu : MonoBehaviour
         var win = new GameObject("Window", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
         win.SetParent(group, false); win.SetAsFirstSibling();
         win.anchorMin = win.anchorMax = win.pivot = new Vector2(0.5f, 0.5f);
-        win.anchoredPosition = Vector2.zero; win.sizeDelta = new Vector2(700f, 600f);
+        win.anchoredPosition = Vector2.zero; win.sizeDelta = new Vector2(820f, 600f);   // шире: «Начать комнату заново» впритык к борту
         var wi = win.GetComponent<Image>(); MenuArt.Apply(wi, art.pauseWindow); wi.raycastTarget = false;
 
         var title = group.Find("Title") as RectTransform;
@@ -100,11 +100,12 @@ public class PauseMenu : MonoBehaviour
         {
             if (buttons[i] == null) continue;
             var rt = (RectTransform)buttons[i].transform;
-            Center(rt, top - i * step, new Vector2(520f, 80f));
+            Center(rt, top - i * step, new Vector2(660f, 80f));
             var lbl = buttons[i].GetComponentInChildren<TMPro.TMP_Text>();
             if (lbl != null)
             {
-                lbl.alignment = TMPro.TextAlignmentOptions.Center; lbl.fontSize = 52f; lbl.enableAutoSizing = false;
+                lbl.alignment = TMPro.TextAlignmentOptions.Center; lbl.fontSize = 52f; lbl.enableAutoSizing = true; lbl.fontSizeMax = 52f; lbl.fontSizeMin = 34f;
+                lbl.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
                 var lrt = lbl.rectTransform; lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one; lrt.offsetMin = lrt.offsetMax = Vector2.zero;
             }
             var h = buttons[i].GetComponent<MenuButtonHover>();
