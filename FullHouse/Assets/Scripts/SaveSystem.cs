@@ -11,7 +11,7 @@ public static class SaveSystem
 {
     public const int Slots = 4;
     public const string FirstRoom = "SampleScene";
-    public static readonly string[] Rooms = { "SampleScene", "Room2_Casino", "Room3_Backroom", "Room4_Apartment" };
+    public static readonly string[] Rooms = { "SampleScene", "Room2_Casino", "Room3_Backroom", "Room4_Apartment", "Room5_Exit" };
 
     [Serializable]
     public class Data

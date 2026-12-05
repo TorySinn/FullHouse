@@ -29,6 +29,9 @@ public static class PlayRoom
     [MenuItem("Tools/FullHouse/Играть с... Комнаты 4 (квартира)", false, 5)]
     private static void Room4() => Play("Assets/Scenes/Room4_Apartment.unity", "KS,KH,KD");
 
+    [MenuItem("Tools/FullHouse/Играть с... Комнаты 5 (выход)", false, 6)]
+    private static void Room5() => Play("Assets/Scenes/Room5_Exit.unity", "KS,KH,KD,7C");
+
     private static void Play(string scenePath, string cards)
     {
         if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
