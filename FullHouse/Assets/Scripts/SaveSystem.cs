@@ -20,15 +20,17 @@ public static class SaveSystem
         public string[] cards = new string[0];
         public float playTime;
         public string savedAt = "";     // ISO-дата последнего сохранения
+        public bool completed;          // игра пройдена (финал досмотрен)
     }
 
     // Ячейка текущей игры; −1 — игра запущена не из меню (Tools → Играть с…), тогда ничего не пишем.
     public static int Current { get; private set; } = -1;
     public static float PlayTime;
     private static string currentScene = FirstRoom;
+    private static bool completed;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() { Current = -1; PlayTime = 0f; currentScene = FirstRoom; roomEntryCards = null; }
+    private static void ResetStatics() { Current = -1; PlayTime = 0f; currentScene = FirstRoom; completed = false; roomEntryCards = null; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Init()
@@ -73,12 +75,14 @@ public static class SaveSystem
             GameProgress.NewGame();
             PlayTime = 0f;
             currentScene = FirstRoom;
+            completed = false;
             Write();                       // ячейка сразу занята: «Камера, 0:00»
             return introScene;
         }
         GameProgress.LoadCards(d.cards);
         PlayTime = d.playTime;
         currentScene = d.scene;
+        completed = d.completed;
         return d.scene;
     }
 
@@ -102,6 +106,9 @@ public static class SaveSystem
     // Выход в меню / из игры — дописать время, комната та же.
     public static void Touch() { if (Current >= 0) Write(); }
 
+    // Финал досмотрен: ячейка помечается «Пройдено» (продолжение — снова комната «Выход» и финал).
+    public static void Complete() { completed = true; if (Current >= 0) Write(); }
+
     private static void OnSceneLoaded(Scene s, LoadSceneMode mode)
     {
         if (IsRoom(s.name)) SnapshotRoom();
@@ -117,7 +124,8 @@ public static class SaveSystem
             scene = currentScene,
             cards = GameProgress.CollectedCards.ToArray(),
             playTime = PlayTime,
-            savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm")
+            savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
+            completed = completed
         };
         try { File.WriteAllText(PathOf(Current), JsonUtility.ToJson(d, true)); }
         catch (Exception e) { Debug.LogWarning("[Save] не записать ячейку " + (Current + 1) + ": " + e.Message); }

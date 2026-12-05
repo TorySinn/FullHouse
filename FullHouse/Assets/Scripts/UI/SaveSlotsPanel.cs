@@ -154,7 +154,7 @@ public class SaveSlotsPanel : MonoBehaviour
         }
         else
         {
-            s.title.text = Loc.T("save.room_" + d.scene);
+            s.title.text = d.completed ? Loc.T("save.completed") : Loc.T("save.room_" + d.scene);
             string cards = d.cards != null && d.cards.Length > 0 ? string.Join(" ", Array.ConvertAll(d.cards, Cards.Display)) : Loc.T("save.no_cards");
             string when = DateTime.TryParse(d.savedAt, out var dt) ? dt.ToString("dd.MM.yy HH:mm") : d.savedAt;
             s.details.text = Loc.F("save.details", cards, when);

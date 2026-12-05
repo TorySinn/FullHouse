@@ -14,7 +14,8 @@ public class ExitDoorLock : MonoBehaviour
     public GameObject cardPrefab;                 // модель игральной карты (PlayingCard)
     public float cardScale = 1f;
     public string[] order = { "KS", "KH", "KD", "7C", "7H" };
-    public string nextScene = "";                 // финал; пусто — остаёмся у открытой двери
+    public string nextScene = "";                 // пусто — остаёмся у открытой двери
+    public FinaleCutscene finale;                 // студия за дверью (финал в этой же сцене)
     public float nextDelay = 2.5f;
 
     public static readonly Color LampOn = new Color(1f, 0.72f, 0.35f) * 2.5f;
@@ -96,6 +97,7 @@ public class ExitDoorLock : MonoBehaviour
             yield return null;
         }
         Sfx.Applause();
+        if (finale != null) finale.Arm();
         if (!string.IsNullOrEmpty(nextScene))
         {
             yield return new WaitForSeconds(nextDelay);
