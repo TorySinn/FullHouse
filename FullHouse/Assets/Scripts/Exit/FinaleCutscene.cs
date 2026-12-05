@@ -82,6 +82,18 @@ public class FinaleCutscene : MonoBehaviour
         screenMats = new Material[screens != null ? screens.Length : 0];
         for (int i = 0; i < screenMats.Length; i++) if (screens[i] != null) screenMats[i] = screens[i].material;
         if (check != null) check.gameObject.SetActive(true);
+        // Пока дверь «Выход» закрыта, студию не видно, а рисовать её — почти миллион треугольников и 16 зрителей
+        // со скиннингом. Прячем рендеры до Reveal (дверь начинает открываться).
+        foreach (var r in GetComponentsInChildren<Renderer>())
+            if (r.enabled) { r.enabled = false; hidden.Add(r); }
+    }
+
+    private readonly List<Renderer> hidden = new List<Renderer>();
+
+    public void Reveal()
+    {
+        foreach (var r in hidden) if (r != null) r.enabled = true;
+        hidden.Clear();
     }
 
     void OnDestroy()
@@ -94,6 +106,7 @@ public class FinaleCutscene : MonoBehaviour
     {
         if (armed) return;
         armed = true;
+        Reveal();
         if (onAir != null) onAir.SetActive(true);
         Sfx.Play("light_on", onAir != null ? onAir.transform.position : transform.position, 0.6f);
         // на мониторах — помехи: тусклые кадры

@@ -88,6 +88,7 @@ public class ExitDoorLock : MonoBehaviour
             yield return null;
         }
         yield return new WaitForSeconds(0.5f);
+        if (finale != null) finale.Reveal();       // студия за дверью — теперь её видно
         Sfx.Play("door_creak", this);
         Quaternion d0 = door.localRotation, d1 = d0 * Quaternion.Euler(0f, -80f, 0f);
         foreach (var c in door.GetComponentsInChildren<Collider>()) c.enabled = false;

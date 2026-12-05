@@ -150,6 +150,8 @@
     `Textures/Finale/Replay_01..12` — «скрытые камеры» всех комнат), конфетти, музыка, титры `credits.*` (пропуск —
     пробел/Enter/Esc) → `SaveSystem.Complete()` (ячейка «Фулл-хаус — пройдено», `save.completed`) → меню.
     Для проверки: `FinaleCutscene.DebugStart()`.
+    **Пока дверь «Выход» закрыта, рендеры студии выключены** (`FinaleCutscene.Start`, ~900k треугольников) —
+    включает их `Reveal()` из `ExitDoorLock.Open`. Новые объекты студии класть под `Studio`. Зрители без теней.
 - В редакторе Play всегда стартует с MainMenu (`Assets/Scripts/Editor/PlayFromMainMenu.cs`,
   отключается в меню Tools → FullHouse → Play From Main Menu).
 
