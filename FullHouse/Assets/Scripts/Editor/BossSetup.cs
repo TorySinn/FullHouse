@@ -101,7 +101,7 @@ public static class BossSetup
         Debug.Log("Boss: built " + PrefabFolder + "Boss.prefab and BossChair.prefab");
     }
 
-    // GunGrip: +Z along the barrel (out past the knuckles), +Y the top of the gun (thumb side). CigarGrip: +Z along the cigar, +Y out of the back of the hand.
+    // GunGrip: +Z along the barrel (out past the knuckles), +Y the top of the gun (thumb side). CigarGrip: +Z along the cigar, out of the back of the hand; +Y toward the fingertips.
     public static void OrientGrips(Transform root)
     {
         var t = Bones(root);
@@ -109,9 +109,9 @@ public static class BossSetup
         var along = (t["RightMiddleProximal"].position - hand.position).normalized;
         var thumb = Vector3.ProjectOnPlane(t["RightIndexProximal"].position - t["RightLittleProximal"].position, along).normalized;
         t["GunGrip"].rotation = Quaternion.LookRotation(along, thumb);
-        var back = Vector3.Cross(along, thumb);
-        if (Vector3.Dot(back, t["RightLittleProximal"].position - root.position) < 0) back = -back;
-        t["CigarGrip"].rotation = Quaternion.LookRotation(thumb, back);              // lies across the fingers, lit end out past the index finger
+        var back = Vector3.Cross(along, thumb).normalized;
+        if (back.x * hand.position.x < 0) back = -back;                               // at rest the palm faces the thigh, the back of the hand faces out
+        t["CigarGrip"].rotation = Quaternion.LookRotation(back, along);              // through the gap between index and middle finger, lit end out of the back of the hand
     }
 
     public static Dictionary<string, Transform> Bones(Transform root)
