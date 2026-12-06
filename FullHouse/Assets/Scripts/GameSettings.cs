@@ -288,7 +288,7 @@ public class GraphicsApplier : MonoBehaviour
     public void ApplyScene()
     {
         // сглаживание и поле зрения — на камерах сцены
-        foreach (var cam in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+        foreach (var cam in FindObjectsByType<Camera>())
         {
             var data = cam.GetComponent<UniversalAdditionalCameraData>();
             if (data != null && cam.targetTexture == null)
@@ -305,7 +305,7 @@ public class GraphicsApplier : MonoBehaviour
         grain.intensity.overrideState = !GameSettings.FilmGrain; grain.intensity.value = 0f;
         // яркость — добавка к экспозиции сцены
         float baseExposure = 0f;
-        foreach (var v in FindObjectsByType<Volume>(FindObjectsSortMode.None))
+        foreach (var v in FindObjectsByType<Volume>())
         {
             if (v == overrideVolume || v.sharedProfile == null || !v.isGlobal) continue;
             if (v.sharedProfile.TryGet<ColorAdjustments>(out var ca) && ca.postExposure.overrideState) baseExposure = ca.postExposure.value;

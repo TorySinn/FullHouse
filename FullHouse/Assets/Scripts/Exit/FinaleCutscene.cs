@@ -377,8 +377,8 @@ public class FinaleCutscene : MonoBehaviour
         OnAir(false);
         for (int i = 0; i < screenMats.Length; i++) Show(i, null, 0f);
         if (liveCam != null) liveCam.enabled = false;
-        foreach (var a in FindObjectsByType<AmbientSound>(FindObjectsSortMode.None)) a.gameObject.SetActive(false);
-        foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None)) l.enabled = false;
+        foreach (var a in FindObjectsByType<AmbientSound>()) a.gameObject.SetActive(false);
+        foreach (var l in FindObjectsByType<Light>()) l.enabled = false;
         if (ScreenFader.Instance != null) ScreenFader.Instance.SetBlack(true);
         Sfx.Play2D("light_off", 0.8f);
     }

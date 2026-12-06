@@ -178,7 +178,7 @@ public class SlotMachinePuzzle : MonoBehaviour
     private IEnumerator Siren()
     {
         var round = BackroomRound.Instance;
-        var lights = FindObjectsByType<Light>(FindObjectsSortMode.None);
+        var lights = FindObjectsByType<Light>();
         var saved = new float[lights.Length];
         for (int i = 0; i < lights.Length; i++) { saved[i] = lights[i].intensity; lights[i].intensity = 0f; }
         Color amb = RenderSettings.ambientLight;

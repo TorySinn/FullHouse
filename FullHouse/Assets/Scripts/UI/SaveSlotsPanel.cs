@@ -195,7 +195,7 @@ public class SaveSlotsPanel : MonoBehaviour
         rt.anchoredPosition = pos; rt.sizeDelta = box;
         var t = go.AddComponent<TextMeshProUGUI>(); if (font != null) t.font = font;
         t.fontSize = size; t.color = c; t.alignment = align; t.raycastTarget = false;
-        t.enableWordWrapping = false; t.overflowMode = TextOverflowModes.Ellipsis;
+        t.textWrappingMode = TextWrappingModes.NoWrap; t.overflowMode = TextOverflowModes.Ellipsis;
         if (key != null) { t.text = Loc.T(key); go.AddComponent<LocalizedText>().key = key; }
         return t;
     }
