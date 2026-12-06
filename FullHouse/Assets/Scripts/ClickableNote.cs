@@ -37,7 +37,7 @@ public class ClickableNote : MonoBehaviour
         {
             Ray ray = InteractionInput.GetPointerRay(cam);
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f) && hit.collider.gameObject == gameObject)
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f) && hit.collider.GetComponentInParent<ClickableNote>() == this)
             {
                 Collect();
             }
