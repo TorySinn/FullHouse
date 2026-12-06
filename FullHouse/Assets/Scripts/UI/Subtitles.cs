@@ -32,6 +32,15 @@ public class Subtitles : MonoBehaviour
     // Ничего не показано и ничего не ждёт — радио пускает «филлер» только тогда.
     public static bool Idle => Instance == null || (!Instance.current.HasValue && Instance.queue.Count == 0);
 
+    // Катсцены ждут саму реплику на экране, а не считают её длину заново (иначе действия уезжают от субтитров).
+    public static bool IsCurrent(string lineKey) => Instance != null && Instance.current.HasValue && Instance.current.Value.key == lineKey;
+    public static float Remaining => Instance != null && Instance.current.HasValue ? Instance.hideAt - Time.time : 0f;
+    public static void Clear()
+    {
+        if (Instance == null) return;
+        Instance.queue.Clear(); Instance.current = null; Instance.hideAt = 0f; Instance.Render();
+    }
+
     // speakerKey == null — мысль героя (курсив без подписи).
     public static void Say(string speakerKey, string lineKey)
     {
