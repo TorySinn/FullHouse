@@ -373,7 +373,7 @@ public static class Loc
         { "hero.home_click",  new[] { "A lock clicked. Somewhere behind the wall — not the front door.", "Щёлкнул замок. Где-то за стеной — не входная дверь." } },
         { "hero.home_card",   new[] { "The card's mine. But how do I get out? The front door is a dummy.", "Карта у меня. Но как отсюда выйти? Входная дверь — муляж." } },
         { "hero.home_noise",  new[] { "Knocking? From the bathroom… Someone's behind that wall.", "Стук? Из ванной… За стеной кто-то есть." } },
-        { "hero.home_noise_nopoker", new[] { "The bathroom wall again. It's plywood — I need something heavy. There was a poker in the hallway.", "Опять стена в ванной. Там фанера — нужно что-то тяжёлое. В прихожей стояла кочерга." } },
+        { "hero.home_noise_nopoker", new[] { "The bathroom wall again. It's plywood — I need something heavy. There was a poker by the front door.", "Опять стена в ванной. Там фанера — нужно что-то тяжёлое. У входной двери стояла кочерга." } },
         { "hero.home_noise_poker", new[] { "The bathroom wall. I've got the poker — time to see who's knocking.", "Стена в ванной. Кочерга у меня — пора посмотреть, кто там стучит." } },
         { "hero.wall_swing",  new[] { "Sorry, neighbors.", "Простите, соседи." } },
         { "hero.wall_broken", new[] { "There are no neighbors. Behind the wall… a film set?", "Никаких соседей. За стеной… съёмочный павильон?" } },
