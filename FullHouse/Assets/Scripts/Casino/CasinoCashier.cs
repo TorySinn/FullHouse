@@ -12,6 +12,7 @@ public class CasinoCashier : MonoBehaviour
     public ClickTarget doorTarget;
     public string lockedLineKey = "hero.cashier_locked";
     public string openLineKey = "hero.cashier_open";
+    public bool heardFromAfar;           // засов и скрип слышны по всей комнате (квартира: дверь далеко, за стеной)
 
     private bool open;
 
@@ -33,6 +34,7 @@ public class CasinoCashier : MonoBehaviour
         var hinge = transform.TransformPoint(hingeLocal);
         Sfx.Play("latch", hinge + Vector3.up);
         Sfx.Play("door_open", hinge + Vector3.up);
+        if (heardFromAfar) { Sfx.Play2D("bolt_slide", 0.9f, 0.8f); Sfx.Play2D("door_creak", 0.55f, 0.85f); }
         float done = 0f;
         while (done < 1f)
         {
