@@ -273,10 +273,10 @@ public class SettingsPanel : MonoBehaviour
         // --- Звук ---
         NewPage("Page_Audio");
         Row("set.vol.master", () => Pct(GameSettings.Volume), d => GameSettings.Volume = StepF(GameSettings.Volume, 0.05f, 0f, 1f, d), false);
-        Row("set.vol.music", () => Pct(GameSettings.MusicVolume), d => GameSettings.MusicVolume = StepF(GameSettings.MusicVolume, 0.05f, 0f, 1f, d), false);
-        Row("set.vol.sfx", () => Pct(GameSettings.EffectsVolume), d => GameSettings.EffectsVolume = StepF(GameSettings.EffectsVolume, 0.05f, 0f, 1f, d), false);
-        Row("set.vol.amb", () => Pct(GameSettings.AmbienceVolume), d => GameSettings.AmbienceVolume = StepF(GameSettings.AmbienceVolume, 0.05f, 0f, 1f, d), false);
-        Row("set.vol.ui", () => Pct(GameSettings.UIVolume), d => GameSettings.UIVolume = StepF(GameSettings.UIVolume, 0.05f, 0f, 1f, d), false);
+        Row("set.vol.music", () => Pct(GameSettings.MusicVolume), d => { GameSettings.MusicVolume = StepF(GameSettings.MusicVolume, 0.05f, 0f, 1f, d); Sfx.Preview(Sfx.Group.Music); }, false);
+        Row("set.vol.sfx", () => Pct(GameSettings.EffectsVolume), d => { GameSettings.EffectsVolume = StepF(GameSettings.EffectsVolume, 0.05f, 0f, 1f, d); Sfx.Preview(Sfx.Group.Effects); }, false);
+        Row("set.vol.amb", () => Pct(GameSettings.AmbienceVolume), d => { GameSettings.AmbienceVolume = StepF(GameSettings.AmbienceVolume, 0.05f, 0f, 1f, d); Sfx.Preview(Sfx.Group.Ambience); }, false);
+        Row("set.vol.ui", () => Pct(GameSettings.UIVolume), d => { GameSettings.UIVolume = StepF(GameSettings.UIVolume, 0.05f, 0f, 1f, d); Sfx.Preview(Sfx.Group.UI); }, false);
 
         // --- Управление ---
         NewPage("Page_Controls");

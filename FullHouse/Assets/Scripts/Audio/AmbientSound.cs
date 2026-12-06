@@ -29,9 +29,10 @@ public class AmbientSound : MonoBehaviour
         if (maxDistance > 0f) Source.maxDistance = maxDistance;
         if (lowPass > 0f) Source.gameObject.AddComponent<AudioLowPassFilter>().cutoffFrequency = lowPass;
         if (highPass > 0f) Source.gameObject.AddComponent<AudioHighPassFilter>().cutoffFrequency = highPass;
-        float target = Source.volume;
-        for (float t = 0f; t < fadeIn; t += Time.deltaTime) { if (Source == null) yield break; Source.volume = target * t / fadeIn; yield return null; }
-        if (Source != null) Source.volume = target;
+        // громкость берём каждый кадр заново: настройки могли поменять, пока звук нарастает
+        var group = Source.GetComponent<SfxGroupVolume>();
+        for (float t = 0f; t < fadeIn; t += Time.deltaTime) { if (Source == null) yield break; Source.volume = group.Full * t / fadeIn; yield return null; }
+        if (Source != null) Source.volume = group.Full;
     }
 
     public void FadeOut(float time = 1f) { if (isActiveAndEnabled) StartCoroutine(Fade(time)); }

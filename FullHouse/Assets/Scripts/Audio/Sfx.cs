@@ -115,7 +115,7 @@ public static class Sfx
         src.clip = clip; src.loop = true; src.volume = d.vol * volume * GroupVolume(grp);
         if (randomStart) src.time = Random.Range(0f, clip.length * 0.9f);
         src.Play();
-        go.AddComponent<SfxGroupVolume>().Init(src, grp);
+        go.AddComponent<SfxGroupVolume>().Init(src, grp, d.vol * volume);
         return src;
     }
 
@@ -127,6 +127,20 @@ public static class Sfx
         s.minDistance = d.minDist; s.maxDistance = d.maxDist;
         s.dopplerLevel = 0f;
         s.ignoreListenerPause = d.ui;
+    }
+
+    // Пробный звук для настроек: слышно, как изменилась громкость группы (играет и на паузе).
+    public static void Preview(Group g)
+    {
+        string id = g == Group.Music ? "chime" : g == Group.Ambience ? "clock_tick" : g == Group.UI ? "ui_tick" : "chip_lay";
+        var clip = Pick(id);
+        if (clip == null) return;
+        var go = new GameObject("Sfx_preview");
+        var src = go.AddComponent<AudioSource>();
+        src.playOnAwake = false; src.spatialBlend = 0f; src.ignoreListenerPause = true;
+        src.clip = clip; src.volume = D(id).vol * GroupVolume(g);
+        src.Play();
+        Object.Destroy(go, Mathf.Min(clip.length, 1.5f) + 0.2f);
     }
 
     // Аплодисменты «за стеной» после решённой загадки (признак шоу): с каждой комнатой громче и ближе.
@@ -162,16 +176,19 @@ public class FadeAndDie : MonoBehaviour
 // громкость пересчитывается на лету (с учётом затуханий, которые меняют её сами).
 public class SfxGroupVolume : MonoBehaviour
 {
-    private AudioSource src; private Sfx.Group group; private float applied = 1f;
-    public void Init(AudioSource s, Sfx.Group g) { src = s; group = g; applied = Mathf.Max(0.0001f, Sfx.GroupVolume(g)); }
+    private AudioSource src; private Sfx.Group group; private float applied = 1f, raw = 1f;
+    public void Init(AudioSource s, Sfx.Group g, float baseVolume) { src = s; group = g; applied = Sfx.GroupVolume(g); raw = baseVolume; }
+    public float Full => raw * applied;      // полная громкость петли при нынешних настройках
     void OnEnable() { GameSettings.AudioChanged += Refresh; }
     void OnDisable() { GameSettings.AudioChanged -= Refresh; }
     private void Refresh()
     {
         if (src == null) return;
         float now = Sfx.GroupVolume(group);
-        float raw = src.volume / applied;          // громкость без множителя группы
-        applied = Mathf.Max(0.0001f, now);
-        src.volume = raw * now;
+        // Обычно просто масштабируем — так сохраняются затухания, которые меняют громкость сами.
+        // От нуля масштабировать нечего: ставим исходную громкость петли (раньше после «0 %» музыка и фон
+        // оставались немыми до перезагрузки комнаты).
+        src.volume = applied > 0.001f ? src.volume * now / applied : raw * now;
+        applied = now;
     }
 }
