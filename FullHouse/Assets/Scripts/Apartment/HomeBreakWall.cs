@@ -17,6 +17,19 @@ public class HomeBreakWall : MonoBehaviour
     public float maxDistance = 3f;
 
     private bool brokenDone, busy;
+    public bool Broken => brokenDone;
+
+    // Стук с той стороны (рабочие павильона) — подсказка, куда идти, когда карта уже у героя.
+    public IEnumerator KnockFromBehind()
+    {
+        Vector3 c = panel.transform.position + Vector3.up;
+        for (int i = 0; i < 3 && !brokenDone; i++)
+        {
+            Sfx.Play("wood_knock", c, 1.6f, 0.55f);
+            Sfx.Play2D("wood_knock", 0.25f, 0.55f);      // слышно и из комнаты, но глухо
+            yield return new WaitForSeconds(0.45f);
+        }
+    }
     private int knocks;
     private GameObject click, blockTop, blockL, blockR;
     private Camera cam;

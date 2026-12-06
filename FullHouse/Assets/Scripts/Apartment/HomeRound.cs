@@ -78,6 +78,28 @@ public class HomeRound : MonoBehaviour
     {
         if (!keyReported && Has("father_key")) { keyReported = true; OnKeyFound(); }
         if (!pokerReported && Has("poker")) { pokerReported = true; Hero.Think("hero.poker_take"); }
+        if (!exitHints && GameProgress.HasCard("7C")) { exitHints = true; StartCoroutine(ExitHints()); }
+    }
+
+    private bool exitHints;
+
+    // Карта 7♣ у героя, а выхода не видно (входная дверь — муляж). Ведём его к стене ванной: мысль, потом
+    // стук из-за стены — и так, пока стена не пробита; со второго раза мысль прямо называет кочергу.
+    private IEnumerator ExitHints()
+    {
+        var wall = FindAnyObjectByType<HomeBreakWall>();
+        if (wall == null) yield break;
+        yield return new WaitForSeconds(5f);
+        if (wall.Broken) yield break;
+        Hero.Think("hero.home_card");
+        yield return new WaitForSeconds(7f);
+        for (int n = 0; !wall.Broken; n++)
+        {
+            yield return wall.KnockFromBehind();
+            if (wall.Broken) yield break;
+            Hero.Think(n == 0 ? "hero.home_noise" : Has("poker") ? "hero.home_noise_poker" : "hero.home_noise_nopoker");
+            yield return new WaitForSeconds(n == 0 ? 20f : 30f);
+        }
     }
 
     public string Code

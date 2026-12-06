@@ -47011,7 +47011,7 @@ MonoBehaviour:
   openAngle: 100
   doorTarget: {fileID: 559896719}
   lockedLineKey: hero.exit_locked
-  openLineKey: hero.exit_open
+  openLineKey: hero.home_click
 --- !u!1 &1611280372
 GameObject:
   m_ObjectHideFlags: 0
